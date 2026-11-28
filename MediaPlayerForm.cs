@@ -935,11 +935,16 @@ namespace SwewolfMediaPlayer
             }
         }
 
-        // The file has no cover art of its own: show the picture of its folder (FolderCoverFinder, the same as the explorer shows).
+        // The file has no cover art inside it: show its picture file, else the picture of its folder (FolderCoverFinder, the same as the explorer shows).
         // Looked for in the background: the folder may be on a slow drive.
         private async Task ShowFolderCoverAsync(string path)
         {
-            Bitmap? cover = await Task.Run(() => FolderCoverFinder.Find(path));
+            // The file's own picture (chosen in the explorer, or <name>.jpg beside it) comes before the folder's.
+            Bitmap? cover = await Task.Run(() =>
+            {
+                Bitmap? own = FolderCoverFinder.FindForFile(path, out bool noPicture);
+                return own ?? (noPicture ? null : FolderCoverFinder.Find(path));
+            });
             if (cover == null)
             {
                 return;

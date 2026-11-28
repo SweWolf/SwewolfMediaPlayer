@@ -17,6 +17,7 @@
 // When the explorer's rules change, change them here too.
 //
 // History:
+//   2026-11-28  FindForFile: the picture of the file itself (the user's choice, a picture beside it named like it) comes before the folder's.
 //   2026-11-23  WebP pictures count too (the explorer's list has .webp): decoded by FFmpeg, since System.Drawing can't read
 //               WebP; without FFmpeg such a picture is silently skipped.
 //   2026-10-25  The icon of the folder's desktop.ini as the last fallback, except for the standard Windows folders.
@@ -37,6 +38,48 @@ namespace SwewolfMediaPlayer
 
         private static readonly System.Text.RegularExpressions.Regex WmpArt =
             new(@"^AlbumArt_(\{[0-9A-Fa-f-]+\})_(Large|Small)$", System.Text.RegularExpressions.RegexOptions.Compiled);
+
+        // The picture of the FILE itself, which comes before the folder's picture (the explorer's PreviewPictureFinder, steps 1 and 3):
+        // the picture the user chose for this file in the explorer, else a picture beside it named like it:
+        // <name>-poster.png/.jpg/.jpeg, <name>.png/.jpg/.jpeg, <name>-poster.webp, <name>.webp, <name>-poster.gif, <name>.gif.
+        // "No picture" chosen for the file in the explorer gives null with noPicture = true: then nothing is shown, not even the folder's picture.
+        public static Bitmap? FindForFile(string musicFile, out bool noPicture)
+        {
+            noPicture = false;
+            try
+            {
+                LibraryStore.PreviewChoice? choice = LibraryStore.GetPreviewChoice(musicFile);
+                if (choice is { None: true })
+                {
+                    noPicture = true;
+                    return null;
+                }
+                if (choice is { Picture: { } chosen } && File.Exists(chosen) && Load(chosen) is { } picked)
+                {
+                    return picked;   // a chosen file that is gone counts as not chosen
+                }
+
+                string? folder = Path.GetDirectoryName(Path.GetFullPath(musicFile));
+                if (folder == null)
+                {
+                    return null;
+                }
+                string baseName = Path.GetFileNameWithoutExtension(musicFile);
+                foreach (string suffix in new[] { "-poster.png", "-poster.jpg", "-poster.jpeg", ".png", ".jpg", ".jpeg", "-poster.webp", ".webp", "-poster.gif", ".gif" })
+                {
+                    string side = Path.Combine(folder, baseName + suffix);
+                    if (File.Exists(side) && Load(side) is { } image)
+                    {
+                        return image;
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                // No access, damaged picture: the folder's picture is tried.
+            }
+            return null;
+        }
 
         // The picture for the folder of musicFile, or null.
         public static Bitmap? Find(string musicFile)
