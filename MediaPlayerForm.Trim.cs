@@ -1184,9 +1184,10 @@ namespace SwewolfMediaPlayer
                 return;
             }
 
-            const string replaceNote = "Replace the File: the file is changed in place. SplitMediaFiles keeps the original in its folder "
-                + "for original files (\"_old\" next to the file, unless it is set otherwise there). The player lets go "
-                + "of the file meanwhile and opens it again afterwards.\n\n"
+            const string replaceNote = "Replace the File: the trimmed file takes the place of this file. The untrimmed original is moved "
+                + "to a subfolder named \"_old\", inside the folder where this file is (the name can be changed in the SplitMediaFiles settings). "
+                + "That subfolder is hidden by default, so you only see it in Windows Explorer if Show Hidden Items is turned on. "
+                + "The player closes the file meanwhile and opens it again afterwards.\n\n"
                 + "Save as a New File: SplitMediaFiles opens with these values filled in. You choose the name and "
                 + "the folder there, and start it yourself. The original file is not changed.";
             string fileName = Path.GetFileName(_filePath);
