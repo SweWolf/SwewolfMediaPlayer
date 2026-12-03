@@ -11,6 +11,7 @@
 //
 // History:
 //   2026-10-20  First version (protocol 1).
+//   2026-12-03  The play command has an optional "edit" (the explorer's Edit): the file opens in edit mode. Older programs simply leave it out.
 
 using System.IO.Pipes;
 using System.Security.Principal;
@@ -21,7 +22,7 @@ namespace SwewolfMediaPlayer
 {
     /// <summary>A command from the explorer. Names are in camelCase in the JSON ("cmd", "path", "libraryPath", ...).</summary>
     internal sealed record PipeCommand(string Cmd, string? Path = null, string? LibraryPath = null, long StartMs = 0,
-                                       bool NoResume = false, bool Front = false, bool Playlist = false, bool StartPaused = false);
+                                       bool NoResume = false, bool Front = false, bool Playlist = false, bool StartPaused = false, bool Edit = false);
 
     internal sealed class PlayerPipe : IDisposable
     {

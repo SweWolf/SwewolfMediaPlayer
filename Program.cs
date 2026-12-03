@@ -53,8 +53,14 @@ namespace SwewolfMediaPlayer
             long startAtMs = 0;       // --start-at <ms> / --no-resume: from the explorer's Demo Play and Intro Play
             bool noResume = false;
             bool startPaused = false; // --start-paused (as in VLC): stop on the first picture
+            bool edit = false;        // --edit: edit mode (maximized, Trim/Remove/Split open, no autoplay, last frame at the end)
             for (int i = 0; i < args.Length; i++)
             {
+                if (args[i].Equals("--edit", StringComparison.OrdinalIgnoreCase) || args[i].Equals("/edit", StringComparison.OrdinalIgnoreCase))
+                {
+                    edit = true;
+                    continue;
+                }
                 if (args[i].Equals("--no-resume", StringComparison.OrdinalIgnoreCase))
                 {
                     noResume = true;
@@ -98,7 +104,7 @@ namespace SwewolfMediaPlayer
                     // PlayerPipe.cs) and ends. If no player answers, this one goes on as a player of its own.
                     using var oneWindow = new Mutex(true, PlayerPipe.MutexName, out bool first);
                     if (!first && PlayerPipe.TrySend(new PipeCommand("play", fullPath,
-                            string.IsNullOrEmpty(libraryPath) ? null : libraryPath, StartMs: startAtMs, NoResume: noResume, Front: true, StartPaused: startPaused)))
+                            string.IsNullOrEmpty(libraryPath) ? null : libraryPath, StartMs: startAtMs, NoResume: noResume, Front: true, StartPaused: startPaused, Edit: edit)))
                     {
                         OpenTimingLog.Write("Main: the file was handed to the player that is running");
                         return;
@@ -109,8 +115,9 @@ namespace SwewolfMediaPlayer
                     // Load the video engine while the window is being made (the main window does the same).
                     _ = MediaPlayerForm.PreloadAsync();
                     var window = new MediaPlayerForm(fullPath, string.IsNullOrEmpty(libraryPath) ? null : libraryPath) { Icon = LoadIcon() };
-                    window.SetFirstFileOptions(startAtMs, noResume, startPaused);
+                    window.SetFirstFileOptions(startAtMs, noResume, startPaused, edit);
                     window.UseCloseWhenEnds();   // started with a file (e.g. from the explorer): close at the end, not saved
+                    if (edit) window.UseLastFrameWhenEnds();   // edit mode stays on the last frame instead (not saved either)
                     PlayerPipe? pipe = first ? new PlayerPipe() : null;
                     window.AttachPipe(pipe);
                     pipe?.Start();

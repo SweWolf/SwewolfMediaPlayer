@@ -29,11 +29,30 @@ namespace SwewolfMediaPlayer
         private PipeCommand? _pendingPlay;                // a play command that came before the video engine was ready
 
         /// <summary>The first file of a player the explorer started (command line --start-at / --no-resume).</summary>
-        internal void SetFirstFileOptions(long startMs, bool noResume, bool startPaused = false)
+        internal void SetFirstFileOptions(long startMs, bool noResume, bool startPaused = false, bool edit = false)
         {
             _startAtOnceMs = startMs;
             _noResumeOnce = noResume;
-            _startPausedOnce = startPaused;
+            _startPausedOnce = startPaused || edit;   // edit mode never autoplays
+            _editOnce = edit;
+        }
+
+        private bool _editOnce;                           // the next StartMedia opens the file in edit mode (--edit, or the pipe's "edit")
+
+        /// <summary>
+        /// Edit mode (--edit, the explorer's Edit): the window is maximized (not full screen), Trim/Remove/Split is open, and the end of the
+        /// file stays on the last frame. Nothing of this is saved: only what the user changes afterwards by hand is.
+        /// </summary>
+        private void ApplyEditMode()
+        {
+            UseLastFrameWhenEnds();
+            if (_fullScreen) SetFullScreen(false);
+            if (WindowState != FormWindowState.Maximized) WindowState = FormWindowState.Maximized;
+            // Not for a stream, a GIF, a WebP or a DVD, and not when SplitMediaFiles is missing (the same rules as Controls > Show Trim/Remove/Split).
+            if (!_isStream && !IsGifFile && !IsWebpFile && !IsDvd && FindSplitMediaFiles() != null)
+            {
+                SetTrimVisible(true);
+            }
         }
 
         // The two quick settings of the main window's Media menu (Play Media Files Automatically, Always Play from Start) apply to the next file
@@ -148,7 +167,9 @@ namespace SwewolfMediaPlayer
             SetControlled(command.Playlist);
             _noResumeOnce = command.NoResume;   // the explorer says: a file that follows another one in a playlist starts from the beginning
             _startAtOnceMs = command.StartMs;   // Demo Play
-            _startPausedOnce = command.StartPaused;
+            _startPausedOnce = command.StartPaused || command.Edit;
+            _editOnce = command.Edit;
+            if (command.Edit) UseLastFrameWhenEnds();   // (the line above made it "close at the end")
             await OpenAnotherAsync(path, command.LibraryPath ?? path);
             if (command.Front) BringToFrontNow();
         }

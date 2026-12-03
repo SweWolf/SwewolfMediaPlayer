@@ -403,6 +403,16 @@ Add `--start-paused` (the same switch as in VLC) to stop on the first picture un
 SwewolfMediaPlayer.exe --start-paused "C:\Videos\My Video.mp4"
 ```
 
+Add `--edit` to open the file in edit mode: the window is maximized (not full screen), the
+**Trim/Remove/Split** group box is open, the video does not start playing, and at the end of the file
+the player stays on the last frame instead of closing. None of this is saved: only what you change
+yourself afterward is. Edit mode needs SweWolf Split Media Files; without it the group box stays
+closed. It does not apply to web addresses, GIF or WebP pictures, or DVDs.
+
+```
+SwewolfMediaPlayer.exe --edit "C:\Videos\My Video.mp4"
+```
+
 ## Keyboard Shortcuts
 
 | Key | What it does |

@@ -427,7 +427,7 @@ namespace SwewolfMediaPlayer
             base.OnShown(e);
             OpenTimingLog.Write($"Player window shown, preload {(_loadTask == null ? "NOT started yet" : _loadTask.IsCompleted ? "already done" : "still running")}");
 
-            if (_settings.StartFullScreenForVideo && !IsAudioFile(_filePath))
+            if (_settings.StartFullScreenForVideo && !IsAudioFile(_filePath) && !_editOnce)   // edit mode is never full screen
             {
                 SetFullScreen(true);
             }
@@ -808,6 +808,11 @@ namespace SwewolfMediaPlayer
             if ((IsGifFile || IsWebpFile || IsDvd) && _trimVisible)
             {
                 SetTrimVisible(false);   // a GIF or a DVD is not trimmed
+            }
+            if (!restart && _editOnce)
+            {
+                _editOnce = false;
+                ApplyEditMode();   // MediaPlayerForm.Pipe.cs
             }
             // The disc menus need the mouse; everything else keeps the right-click menu of the video area.
             _player.EnableMouseInput = IsDvd;

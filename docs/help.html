@@ -490,6 +490,14 @@ is handed to that one. A file that does not exist is reported.</p>
 <p>Add <code>--start-paused</code> (the same switch as in VLC) to stop
 on the first picture until you press Play:</p>
 <pre><code>SwewolfMediaPlayer.exe --start-paused &quot;C:\Videos\My Video.mp4&quot;</code></pre>
+<p>Add <code>--edit</code> to open the file in edit mode: the window is
+maximized (not full screen), the <strong>Trim/Remove/Split</strong>
+group box is open, the video does not start playing, and at the end of
+the file the player stays on the last frame instead of closing. None of
+this is saved: only what you change yourself afterward is. Edit mode
+needs SweWolf Split Media Files; without it the group box stays closed.
+It does not apply to web addresses, GIF or WebP pictures, or DVDs.</p>
+<pre><code>SwewolfMediaPlayer.exe --edit &quot;C:\Videos\My Video.mp4&quot;</code></pre>
 <h2 id="keyboard-shortcuts">Keyboard Shortcuts</h2>
 <table>
 <colgroup>

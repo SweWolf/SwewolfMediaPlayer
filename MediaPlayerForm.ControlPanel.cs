@@ -78,6 +78,21 @@ namespace SwewolfMediaPlayer
             }
         }
 
+        // Edit mode: stay on the last frame when the file ends. Not saved, like UseCloseWhenEnds.
+        public void UseLastFrameWhenEnds()
+        {
+            _settingEndActionByCode = true;
+            try
+            {
+                _whenEnds = EndAction.LastFrame;
+                cboWhenEnds.SelectedIndex = (int)EndAction.LastFrame;
+            }
+            finally
+            {
+                _settingEndActionByCode = false;
+            }
+        }
+
         private void cboWhenEnds_SelectedIndexChanged(object? sender, EventArgs e)
         {
             if (_settingEndActionByCode)
