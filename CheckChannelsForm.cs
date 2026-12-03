@@ -12,6 +12,7 @@
 //   2026-11-18  First version.
 //   2026-11-22  Text no longer cut off (the labels are measured). "Hide Long-Failing Channels": hides the channels whose run of failures began 14 days
 //               or more ago (no success since), from the history.
+//   2026-12-04  The long tooltips are split into three lines.
 //   2026-12-02  Works on any list of the IPTV menu (the window names it), not only the one of iptv-org.
 //   2026-11-19  The check box "Check the Hidden Channels Instead" asks only the hidden channels (of this list), and afterwards the button offers a list of
 //               the ones that answer, to bring back (UnhideForm: all are ticked, Select All / Select None).
@@ -101,14 +102,17 @@ namespace SwewolfMediaPlayer
                     _btnHide.Text = _chkHidden.Checked ? "Bring Back Channels That Work" : "Hide Channels That Failed";
                 }
             };
-            new ToolTip().SetToolTip(_chkHidden, "Asks only the channels you have hidden. Afterwards you can bring back the ones that answer.");
+            new ToolTip().SetToolTip(_chkHidden, "Asks only the channels you have hidden.\n" +
+                "Afterwards the button offers a list of the ones that answer,\n" +
+                "so you can bring them back.");
 
             _btnStart.Text = "Start";
             _btnStop.Text = "Stop";
             _btnHide.Text = "Hide Channels That Failed";
             _btnLong.Text = "Hide Long-Failing Channels";
-            new ToolTip().SetToolTip(_btnLong, "Hides the channels that have not answered for 14 days or more: the checks and your own clicks have not found them working since " +
-                "the day they started to fail, and that was at least 14 days ago.");
+            new ToolTip().SetToolTip(_btnLong, "Hides the channels that have not answered for 14 days or more.\n" +
+                "The checks and your own clicks have not found them working\n" +
+                "since the day they started to fail, at least 14 days ago.");
             _btnClose.Text = "Close";
             foreach (Button b in new[] { _btnStart, _btnStop, _btnHide, _btnLong, _btnClose })
             {

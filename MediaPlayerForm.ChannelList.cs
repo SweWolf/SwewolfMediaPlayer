@@ -12,6 +12,7 @@
 //   2026-11-13  "Recently Watched" in the group drop-down: the last 10 channels that really played, newest first (RecentChannels.cs).
 //   2026-11-18  Channel history (ChannelHistory.cs): a tooltip on each row says when the channel last worked or since when it fails, and after
 //               three failures in a row (the first at least a day ago) the user is offered to hide the channel.
+//   2026-12-04  The history tooltip says "Failing since" and, when nothing has worked, "Has not answered since it was first checked".
 //   2026-11-16  Hide Channel / Unhide Channel (right-click): hidden channels are left out of every view and are found in the last group,
 //               "Hidden Channels", which only exists while at least one channel is hidden (HiddenChannels.cs).
 //   2026-11-13  "Favorites" group (right-click: Add to Favorites / Remove from Favorites), before Recently Watched (FavoriteChannels.cs).
@@ -792,7 +793,7 @@ namespace SwewolfMediaPlayer
             ApplyChannelFilter();
         }
 
-        // The tooltip of a row: when the channel last worked, or since when it fails.
+        // The tooltip of a row: when the channel last worked, and since when it fails.
         private static string ChannelHistoryText(string url)
         {
             ChannelHistoryEntry? h = ChannelHistory.Get(url);
@@ -801,13 +802,18 @@ namespace SwewolfMediaPlayer
                 return "";
             }
             var lines = new List<string>();
-            if (h.FailingSince != null)
-            {
-                lines.Add($"Not working since {h.FailingSince:yyyy-MM-dd HH:mm} ({h.FailCount} {(h.FailCount == 1 ? "failure" : "failures")} in a row)");
-            }
+            // The date of a failure only means "since then": when nothing has worked, it is the first time the channel was checked,
+            // and the text says so (the history only goes back to when it was first made, so "never worked" would claim too much).
             if (h.LastWorked != null)
             {
                 lines.Add($"Last worked {h.LastWorked:yyyy-MM-dd HH:mm}");
+            }
+            if (h.FailingSince != null)
+            {
+                string failures = $"({h.FailCount} {(h.FailCount == 1 ? "failure" : "failures")} in a row)";
+                lines.Add(h.LastWorked != null
+                    ? $"Failing since {h.FailingSince:yyyy-MM-dd HH:mm} {failures}"
+                    : $"Has not answered since it was first checked, {h.FailingSince:yyyy-MM-dd HH:mm} {failures}");
             }
             return string.Join("\n", lines);
         }
