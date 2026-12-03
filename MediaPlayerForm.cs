@@ -710,8 +710,11 @@ namespace SwewolfMediaPlayer
         private System.Windows.Forms.Timer? _pressPlayTimer;
         private PressPlayFilter? _pressPlayFilter;
 
+        private bool _editFile;   // the file in the window was opened in edit mode (--edit)
+
         private void ShowPressPlayHint()
         {
+            if (_editFile) return;   // edit mode: the picture is the point, the message would only cover it
             ShowLoading("Press Play to start the media file", slowHint: false);
             _pressPlayVisible = true;
             if (_fullScreen)
@@ -809,10 +812,14 @@ namespace SwewolfMediaPlayer
             {
                 SetTrimVisible(false);   // a GIF or a DVD is not trimmed
             }
-            if (!restart && _editOnce)
+            if (!restart)
             {
-                _editOnce = false;
-                ApplyEditMode();   // MediaPlayerForm.Pipe.cs
+                _editFile = _editOnce;   // edit mode lasts for this file: no "Press Play" hint on its first picture
+                if (_editOnce)
+                {
+                    _editOnce = false;
+                    ApplyEditMode();   // MediaPlayerForm.Pipe.cs
+                }
             }
             // The disc menus need the mouse; everything else keeps the right-click menu of the video area.
             _player.EnableMouseInput = IsDvd;
