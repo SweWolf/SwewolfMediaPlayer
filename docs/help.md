@@ -70,7 +70,7 @@ The menus:
   [DVDs and Audio CDs](#dvds-and-audio-cds).
 - **Media > Recent Media Files**: the last nine files you opened, with **Clear List** (it asks
   first). Only the list is cleared, not the files.
-- **IPTV**: the public live TV channel list. See [Live TV Channels (IPTV)](#live-tv-channels-iptv).
+- **IPTV**: the public live TV channel lists (iptv-org, Free-TV and your own). See [Live TV Channels (IPTV)](#live-tv-channels-iptv).
 - **My Recordings** and **Unfinished Recordings**: they appear when there is something to show.
   See [My Recordings and Unfinished Recordings](#my-recordings-and-unfinished-recordings).
 - **Help**: this help (F1) and **About**.
@@ -261,9 +261,17 @@ track to the last. You can also give the player a DVD drive or folder, such as `
 
 ## Live TV Channels (IPTV)
 
-**IPTV > Open Playlist** opens the public channel list from
-[iptv-org](https://github.com/iptv-org/iptv), a free list of TV channels on the internet. The
-channels are streamed from their owners. Some of them stop working or change over time.
+The top of the **IPTV** menu has one item for each channel list. The player comes with two free
+public lists of TV channels on the internet: [iptv-org](https://github.com/iptv-org/iptv) (over
+11,000 channels) and [Free-TV](https://github.com/Free-TV/IPTV) (a smaller, curated list). Click a
+list to open it. The channels are streamed from their owners. Some of them stop working or change
+over time.
+
+**IPTV > Manage Lists** adds your own list (a name and a web address that starts with `http://` or
+`https://`, for example the address of an `.m3u` file), changes or removes a list, and brings back
+the two public lists with **Restore Public Lists**. Favorites, hidden channels and the results of
+**Check Channels** are kept by the address of the channel, so they are shared by all lists: a
+channel you hide in one list is hidden in the others too.
 
 ### The Channel List
 
@@ -282,15 +290,16 @@ the channel, its name and its group. Click a row to play it.
 - Choose **Quality** in the right-click menu if a channel offers several. **Auto** is the default;
   the others are **Highest**, **Lowest**, or a fixed top height such as 720p.
 
-**IPTV > Reset Channel List...** forgets the channels that the list owner has removed from the
-public list but that were kept here, and loads the list again as it is on the web now. It asks
-first.
+**IPTV > Reset Channel List...** forgets the channels that the list owner has removed from a list
+but that were kept here, and loads the list again as it is on the web now. It asks first. With more
+than one list, choose the list in the submenu.
 
 ### Check Channels
 
-**IPTV > Check Channels** goes through the whole list in the background and asks every channel
-whether it answers. The result is shown when you point at a channel. The list has over 11,000
-channels, so it can take a long time. You can stop it at any moment and continue later.
+**IPTV > Check Channels** goes through a whole list in the background (choose the list in the
+submenu) and asks every channel whether it answers. The result is shown when you point at a
+channel. A big list, such as iptv-org with over 11,000 channels, can take a long time. You can stop
+it at any moment and continue later. A channel that is in two lists and was checked in one of them is skipped in the other for 24 hours.
 
 The next run skips the channels that already have a result from the last 24 hours (a check box
 asks for all of them). Hidden channels, channels marked "[Geo-blocked]" and addresses that are not

@@ -12,6 +12,7 @@
 //   2026-11-18  First version.
 //   2026-11-22  Text no longer cut off (the labels are measured). "Hide Long-Failing Channels": hides the channels whose run of failures began 14 days
 //               or more ago (no success since), from the history.
+//   2026-12-02  Works on any list of the IPTV menu (the window names it), not only the one of iptv-org.
 //   2026-11-19  The check box "Check the Hidden Channels Instead" asks only the hidden channels (of this list), and afterwards the button offers a list of
 //               the ones that answer, to bring back (UnhideForm: all are ticked, Select All / Select None).
 
@@ -43,10 +44,14 @@ namespace SwewolfMediaPlayer
         private readonly ConcurrentBag<string> _failedUrls = new();
         private DateTime _lastOnlineCheck = DateTime.MinValue;
 
-        public CheckChannelsForm(string listUrl)
+        public string ListUrl => _listUrl;
+        public string ListName { get; }
+
+        public CheckChannelsForm(string listUrl, string listName)
         {
             _listUrl = listUrl;
-            Text = "Check Channels";
+            ListName = listName;
+            Text = "Check Channels: " + listName;
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             MinimizeBox = false;
@@ -56,7 +61,7 @@ namespace SwewolfMediaPlayer
             var info = new Label
             {
                 AutoSize = false,
-                Text = "Asks the channels of the public IPTV list, one after the other in the background, whether they answer, and remembers the result " +
+                Text = "Asks the channels of the list \"" + listName + "\", one after the other in the background, whether they answer, and remembers the result " +
                        "(point at a channel in the list to see it). It takes a while: you can stop it and continue later.\n\n" +
                        "Skipped: hidden channels, channels named [Geo-blocked], and channels checked in the last 24 hours.",
                 Dock = DockStyle.Top,

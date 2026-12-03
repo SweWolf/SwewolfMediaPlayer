@@ -114,7 +114,9 @@ CDs</a>.</li>
 <li><strong>Media &gt; Recent Media Files</strong>: the last nine files
 you opened, with <strong>Clear List</strong> (it asks first). Only the
 list is cleared, not the files.</li>
-<li><strong>IPTV</strong>: the public live TV channel list. See <a href="#live-tv-channels-iptv">Live TV Channels (IPTV)</a>.</li>
+<li><strong>IPTV</strong>: the public live TV channel lists (iptv-org,
+Free-TV and your own). See <a href="#live-tv-channels-iptv">Live TV
+Channels (IPTV)</a>.</li>
 <li><strong>My Recordings</strong> and <strong>Unfinished
 Recordings</strong>: they appear when there is something to show. See <a href="#my-recordings-and-unfinished-recordings">My Recordings and
 Unfinished Recordings</a>.</li>
@@ -332,10 +334,20 @@ computer, so a disc you have played before is known at once, also
 without internet.</li>
 </ul>
 <h2 id="live-tv-channels-iptv">Live TV Channels (IPTV)</h2>
-<p><strong>IPTV &gt; Open Playlist</strong> opens the public channel
-list from <a href="https://github.com/iptv-org/iptv">iptv-org</a>, a
-free list of TV channels on the internet. The channels are streamed from
-their owners. Some of them stop working or change over time.</p>
+<p>The top of the <strong>IPTV</strong> menu has one item for each
+channel list. The player comes with two free public lists of TV channels
+on the internet: <a href="https://github.com/iptv-org/iptv">iptv-org</a>
+(over 11,000 channels) and <a href="https://github.com/Free-TV/IPTV">Free-TV</a> (a smaller, curated
+list). Click a list to open it. The channels are streamed from their
+owners. Some of them stop working or change over time.</p>
+<p><strong>IPTV &gt; Manage Lists</strong> adds your own list (a name
+and a web address that starts with <code>http://</code> or
+<code>https://</code>, for example the address of an <code>.m3u</code>
+file), changes or removes a list, and brings back the two public lists
+with <strong>Restore Public Lists</strong>. Favorites, hidden channels
+and the results of <strong>Check Channels</strong> are kept by the
+address of the channel, so they are shared by all lists: a channel you
+hide in one list is hidden in the others too.</p>
 <h3 id="the-channel-list">The Channel List</h3>
 <p>The list is shown beside the picture (press <strong>F8</strong> to
 hide or show it). Each row has the logo of the channel, its name and its
@@ -364,15 +376,17 @@ offers several. <strong>Auto</strong> is the default; the others are
 such as 720p.</li>
 </ul>
 <p><strong>IPTV &gt; Reset Channel List…</strong> forgets the channels
-that the list owner has removed from the public list but that were kept
-here, and loads the list again as it is on the web now. It asks
-first.</p>
+that the list owner has removed from a list but that were kept here, and
+loads the list again as it is on the web now. It asks first. With more
+than one list, choose the list in the submenu.</p>
 <h3 id="check-channels">Check Channels</h3>
-<p><strong>IPTV &gt; Check Channels</strong> goes through the whole list
-in the background and asks every channel whether it answers. The result
-is shown when you point at a channel. The list has over 11,000 channels,
-so it can take a long time. You can stop it at any moment and continue
-later.</p>
+<p><strong>IPTV &gt; Check Channels</strong> goes through a whole list
+in the background (choose the list in the submenu) and asks every
+channel whether it answers. The result is shown when you point at a
+channel. A big list, such as iptv-org with over 11,000 channels, can
+take a long time. You can stop it at any moment and continue later. A
+channel that is in two lists and was checked in one of them is skipped
+in the other for 24 hours.</p>
 <p>The next run skips the channels that already have a result from the
 last 24 hours (a check box asks for all of them). Hidden channels,
 channels marked “[Geo-blocked]” and addresses that are not

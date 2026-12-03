@@ -17,6 +17,7 @@ namespace SwewolfMediaPlayer
             RefreshRecordingsMenu();   // there only when a recording has been made
             RefreshRecentMenu();
             RefreshLocalPlaylistsMenu();   // IPTV > Local Playlists
+            RefreshIptvListsMenu();   // IPTV > the channel lists
             AppSettings quick = AppSettings.Load();
             menuPlayAutomatically.Checked = quick.PlayAutomatically;
             menuAlwaysFromStart.Checked = quick.AlwaysPlayFromStart;
@@ -106,41 +107,6 @@ namespace SwewolfMediaPlayer
         {
             using var form = new SettingsForm();
             form.ShowDialog(this);
-        }
-
-        // The public channel list of the iptv-org project. For now it is the one list in the menu. It opens like an address typed in the
-        // box and opened, but the box is left as it is (the list is kept on disk and checked for changes, see M3uPlaylist.cs).
-        private const string IptvPlaylistUrl = "https://iptv-org.github.io/iptv/index.m3u";
-
-        private void menuOpenPlaylist_Click(object? sender, EventArgs e)
-        {
-            OpenMedia(IptvPlaylistUrl);
-        }
-
-        private CheckChannelsForm? _checkChannels;
-
-        private void menuCheckChannels_Click(object? sender, EventArgs e)
-        {
-            if (_checkChannels == null || _checkChannels.IsDisposed)
-            {
-                _checkChannels = new CheckChannelsForm(IptvPlaylistUrl) { Icon = Icon };
-                _checkChannels.Show(this);
-            }
-            else
-            {
-                _checkChannels.Activate();
-            }
-        }
-
-        private void menuResetList_Click(object? sender, EventArgs e)
-        {
-            if (MessageBox.Show(this, "Channels that the owner has removed from the public IPTV list, but that are still kept here, will be forgotten.\n\n"
-                + "The list is then loaded again as it is on the web now. Do you want to continue?", AppName,
-                MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
-            {
-                ChannelMaster.Reset(IptvPlaylistUrl);
-                OpenMedia(IptvPlaylistUrl);
-            }
         }
 
         private void menuViewHelp_Click(object? sender, EventArgs e) => HelpFiles.OpenHelp(AppName);
