@@ -267,11 +267,14 @@ public lists of TV channels on the internet: [iptv-org](https://github.com/iptv-
 list to open it. The channels are streamed from their owners. Some of them stop working or change
 over time.
 
-**IPTV > Manage Lists** adds your own list (a name and a web address that starts with `http://` or
-`https://`, for example the address of an `.m3u` file), changes or removes a list, and brings back
-the two public lists with **Restore Public Lists**. Favorites, hidden channels and the results of
-**Check Channels** are kept by the address of the channel, so they are shared by all lists: a
-channel you hide in one list is hidden in the others too.
+**IPTV > List Manager** opens the IPTV List Manager window. Select a list and use the buttons beside it:
+**Open** (a double-click does the same), **Check Channels** and **Reset Channel List...**. Under
+the list, **Add** adds your own list (a name and a web address that starts with `http://` or
+`https://`, for example the address of an `.m3u` file), **Change** and **Remove** work on the
+selected list, and **Restore Public Lists** brings back iptv-org and Free-TV. Changes are saved at
+once. Favorites, hidden channels and the results of **Check Channels** are kept by the address of
+the channel, so they are shared by all lists: a channel you hide in one list is hidden in the others
+too.
 
 ### The Channel List
 
@@ -290,16 +293,18 @@ the channel, its name and its group. Click a row to play it.
 - Choose **Quality** in the right-click menu if a channel offers several. **Auto** is the default;
   the others are **Highest**, **Lowest**, or a fixed top height such as 720p.
 
-**IPTV > Reset Channel List...** forgets the channels that the list owner has removed from a list
-but that were kept here, and loads the list again as it is on the web now. It asks first. With more
-than one list, choose the list in the submenu.
+**Reset Channel List...** (in the IPTV List Manager window) forgets the channels that the list owner has
+removed from the selected list but that were kept here, and loads the list again as it is on the
+web now. It asks first.
 
 ### Check Channels
 
-**IPTV > Check Channels** goes through a whole list in the background (choose the list in the
-submenu) and asks every channel whether it answers. The result is shown when you point at a
-channel. A big list, such as iptv-org with over 11,000 channels, can take a long time. You can stop
-it at any moment and continue later. A channel that is in two lists and was checked in one of them is skipped in the other for 24 hours.
+**Check Channels** (in the IPTV List Manager window, **IPTV > List Manager**) goes through the whole selected
+list in the background and asks every channel whether it answers. The result is shown when you
+point at a channel. A big list, such as iptv-org with over 11,000 channels, can take a long time.
+You can stop it at any moment and continue later, and the IPTV List Manager window can be closed while it
+runs. A channel that is in two lists and was checked in one of them is skipped in the other for 24
+hours.
 
 The next run skips the channels that already have a result from the last 24 hours (a check box
 asks for all of them). Hidden channels, channels marked "[Geo-blocked]" and addresses that are not
@@ -457,7 +462,7 @@ video files. See [What You Need](#what-you-need).
 open the file again.
 
 **A channel does not play.** Channels on the internet come and go. Try another quality, or use
-**IPTV > Check Channels** to find the ones that work. A channel that has failed for a long time can
+**Check Channels** (**IPTV > List Manager**) to find the ones that work. A channel that has failed for a long time can
 be hidden.
 
 **A file does not play at all.** The player uses the VLC engine, which plays nearly everything. If

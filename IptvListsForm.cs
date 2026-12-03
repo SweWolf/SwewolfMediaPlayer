@@ -1,24 +1,37 @@
-// ManageIptvListsForm.cs: IPTV > Manage Lists. The channel lists of the IPTV menu (IptvLists.cs): add one (a name and a web address), change or
-// remove the selected one, or bring back the two public lists. Nothing is saved until OK.
+// IptvListsForm.cs: IPTV > List Manager. The channel lists of the IPTV menu (IptvLists.cs). Right of the list: what to do with the selected list (Open,
+// Check Channels, Reset Channel List...). Under the Name and Address boxes: Add, Change, Remove and Restore Public Lists. Changes are saved at
+// once, so there is only a Close button.
+//
+// Open and Reset Channel List... close the window and leave the choice in Command and Chosen for MainForm to carry out (both load a list into
+// the player). Check Channels does not close it: the check window it opens is not a child of this one, so it stays when this one is closed.
 //
 // History:
-//   2026-12-02  First version.
+//   2026-12-02  First version, as Manage Lists (add, change, remove, restore; OK / Cancel).
+//   2026-12-04  Named IPTV List Manager (menu: List Manager). The three buttons right of the list are equally wide; Close is wider.
+//   2026-12-03  Renamed Lists: Open, Check Channels and Reset Channel List... moved here from the IPTV menu; changes are saved at once.
 
 namespace SwewolfMediaPlayer
 {
-    internal sealed class ManageIptvListsForm : Form
+    internal enum IptvListCommand { None, Open, Reset }
+
+    internal sealed class IptvListsForm : Form
     {
         private readonly List<IptvList> _lists;
+        private readonly Action<IptvList> _check;
         private readonly ListView _view = new();
         private readonly TextBox _txtName = new(), _txtUrl = new();
-        private readonly Button _btnAdd = new(), _btnChange = new(), _btnRemove = new(), _btnDefaults = new(), _btnOk = new(), _btnCancel = new();
+        private readonly Button _btnOpen = new(), _btnCheck = new(), _btnReset = new();
+        private readonly Button _btnAdd = new(), _btnChange = new(), _btnRemove = new(), _btnDefaults = new(), _btnClose = new();
 
-        public List<IptvList> Lists => _lists;
+        public IptvListCommand Command { get; private set; }
+        public IptvList? Chosen { get; private set; }
 
-        public ManageIptvListsForm(List<IptvList> lists)
+        // check: opens the Check Channels window for a list (MainForm owns that window).
+        public IptvListsForm(Action<IptvList> check)
         {
-            _lists = lists.Select(l => new IptvList { Name = l.Name, Url = l.Url }).ToList();
-            Text = "Manage Lists";
+            _check = check;
+            _lists = IptvLists.Load();
+            Text = "IPTV List Manager";
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             MinimizeBox = false;
@@ -29,18 +42,19 @@ namespace SwewolfMediaPlayer
 
             var table = new TableLayoutPanel
             {
-                Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 6, Padding = new Padding(12), AutoSize = true,
+                Dock = DockStyle.Fill, ColumnCount = 3, RowCount = 6, Padding = new Padding(12), AutoSize = true,
             };
             table.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
             table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+            table.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
 
             var info = new Label
             {
                 Text = "The channel lists in the IPTV menu. Favorites, hidden channels and the results of Check Channels are shared by all lists.",
-                AutoSize = true, MaximumSize = new Size(620, 0), Margin = new Padding(0, 0, 0, 8),
+                AutoSize = true, MaximumSize = new Size(760, 0), Margin = new Padding(0, 0, 0, 8),
             };
             table.Controls.Add(info, 0, 0);
-            table.SetColumnSpan(info, 2);
+            table.SetColumnSpan(info, 3);
 
             _view.View = View.Details;
             _view.FullRowSelect = true;
@@ -49,10 +63,22 @@ namespace SwewolfMediaPlayer
             _view.Columns.Add("Name", 190);
             _view.Columns.Add("Address", 430);
             _view.Size = new Size(626, 170);
-            _view.Margin = new Padding(0, 0, 0, 8);
+            _view.Margin = new Padding(0, 0, 8, 8);
             _view.SelectedIndexChanged += (_, _) => ShowSelected();
+            _view.DoubleClick += (_, _) => DoCommand(IptvListCommand.Open);
             table.Controls.Add(_view, 0, 1);
             table.SetColumnSpan(_view, 2);
+
+            _btnOpen.Text = "Open";
+            _btnCheck.Text = "Check Channels";
+            _btnReset.Text = "Reset Channel List...";
+            var tips = new ToolTip();
+            tips.SetToolTip(_btnOpen, "Open the selected list in the player.");
+            tips.SetToolTip(_btnCheck, "Find out which channels of the selected list answer, in the background. The result is shown when you point at a channel.");
+            tips.SetToolTip(_btnReset, "Forget the channels that were removed from the selected list and load the list again, as it is on the web now.");
+            var actions = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoSize = true, Margin = new Padding(0, 0, 0, 8) };
+            actions.Controls.AddRange(new Control[] { _btnOpen, _btnCheck, _btnReset });
+            table.Controls.Add(actions, 2, 1);
 
             AddRow(table, 2, "Name:", _txtName);
             AddRow(table, 3, "Address:", _txtUrl);
@@ -63,46 +89,70 @@ namespace SwewolfMediaPlayer
             _btnChange.Text = "Change";
             _btnRemove.Text = "Remove";
             _btnDefaults.Text = "Restore Public Lists";
-            new ToolTip().SetToolTip(_btnDefaults, "Adds iptv-org and Free-TV again if you have removed them.");
-            _btnOk.Text = "OK";
-            _btnCancel.Text = "Cancel";
-            _btnOk.DialogResult = DialogResult.OK;
-            _btnCancel.DialogResult = DialogResult.Cancel;
-            foreach (Button b in new[] { _btnAdd, _btnChange, _btnRemove, _btnDefaults, _btnOk, _btnCancel })
+            tips.SetToolTip(_btnDefaults, "Adds iptv-org and Free-TV again if you have removed them.");
+            _btnClose.Text = "Close";
+            _btnClose.DialogResult = DialogResult.Cancel;
+            foreach (Button b in new[] { _btnOpen, _btnCheck, _btnReset, _btnAdd, _btnChange, _btnRemove, _btnDefaults, _btnClose })
             {
                 b.AutoSize = true;
                 b.AutoSizeMode = AutoSizeMode.GrowAndShrink;
                 b.MinimumSize = new Size(80, 28);
-                b.Margin = new Padding(0, 0, 8, 0);
+                b.Margin = new Padding(0, 0, 8, 6);
+            }
+            _btnClose.MinimumSize = new Size(100, 28);   // wider than the others (they are 80)
+            // The three buttons right of the list are all as wide as the widest of them.
+            int actionWidth = new[] { _btnOpen, _btnCheck, _btnReset }.Max(b => b.GetPreferredSize(Size.Empty).Width);
+            foreach (Button b in new[] { _btnOpen, _btnCheck, _btnReset })
+            {
+                b.AutoSize = false;
+                b.Size = new Size(actionWidth, 28);
             }
             var editButtons = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = new Padding(0, 4, 0, 8) };
             editButtons.Controls.AddRange(new Control[] { _btnAdd, _btnChange, _btnRemove, _btnDefaults });
             table.Controls.Add(editButtons, 1, 4);
-            var okButtons = new FlowLayoutPanel { AutoSize = true, WrapContents = false, FlowDirection = FlowDirection.RightToLeft, Dock = DockStyle.Right };
-            okButtons.Controls.AddRange(new Control[] { _btnCancel, _btnOk });
-            table.Controls.Add(okButtons, 0, 5);
-            table.SetColumnSpan(okButtons, 2);
+            var closeButtons = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Dock = DockStyle.Right };
+            closeButtons.Controls.Add(_btnClose);
+            table.Controls.Add(closeButtons, 0, 5);
+            table.SetColumnSpan(closeButtons, 3);
 
             Controls.Add(table);
             AutoSize = true;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            AcceptButton = _btnOk;
-            CancelButton = _btnCancel;
+            CancelButton = _btnClose;
 
+            _btnOpen.Click += (_, _) => DoCommand(IptvListCommand.Open);
+            _btnReset.Click += (_, _) => DoCommand(IptvListCommand.Reset);
+            _btnCheck.Click += (_, _) =>
+            {
+                if (Selected is IptvList list)
+                {
+                    _check(list);
+                }
+            };
             _btnAdd.Click += (_, _) => AddList();
             _btnChange.Click += (_, _) => ChangeList();
             _btnRemove.Click += (_, _) => RemoveList();
             _btnDefaults.Click += (_, _) => RestoreDefaults();
 
-            FillView(null);
+            FillView(_lists.FirstOrDefault());
         }
 
         private static void AddRow(TableLayoutPanel table, int row, string label, TextBox box)
         {
             table.Controls.Add(new Label { Text = label, AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(0, 0, 8, 0) }, 0, row);
             box.Dock = DockStyle.Fill;
-            box.Margin = new Padding(0, 2, 0, 2);
+            box.Margin = new Padding(0, 2, 8, 2);
             table.Controls.Add(box, 1, row);
+        }
+
+        private void DoCommand(IptvListCommand command)
+        {
+            if (Selected is IptvList list)
+            {
+                Command = command;
+                Chosen = list;
+                DialogResult = DialogResult.OK;
+            }
         }
 
         private void FillView(IptvList? select)
@@ -117,6 +167,11 @@ namespace SwewolfMediaPlayer
                 _view.Items.Add(item);
             }
             _view.EndUpdate();
+            if (_view.SelectedItems.Count == 0)
+            {
+                _txtName.Clear();
+                _txtUrl.Clear();
+            }
             UpdateButtons();
         }
 
@@ -135,7 +190,7 @@ namespace SwewolfMediaPlayer
 
         private void UpdateButtons()
         {
-            _btnChange.Enabled = _btnRemove.Enabled = Selected != null;
+            _btnOpen.Enabled = _btnCheck.Enabled = _btnReset.Enabled = _btnChange.Enabled = _btnRemove.Enabled = Selected != null;
         }
 
         // The name and address as typed, or null (with a message) when they cannot be used.
@@ -173,7 +228,7 @@ namespace SwewolfMediaPlayer
                 return;
             }
             _lists.Add(list);
-            FillView(list);
+            Changed(list);
         }
 
         private void ChangeList()
@@ -186,7 +241,7 @@ namespace SwewolfMediaPlayer
             }
             old.Name = list.Name;
             old.Url = list.Url;
-            FillView(old);
+            Changed(old);
         }
 
         private void RemoveList()
@@ -195,7 +250,7 @@ namespace SwewolfMediaPlayer
             if (old != null)
             {
                 _lists.Remove(old);
-                FillView(null);
+                Changed(null);
             }
         }
 
@@ -208,7 +263,14 @@ namespace SwewolfMediaPlayer
                     _lists.Add(list);
                 }
             }
-            FillView(null);
+            Changed(null);
+        }
+
+        // Saved at once. The IPTV menu is refreshed by MainForm when this window is closed.
+        private void Changed(IptvList? select)
+        {
+            IptvLists.Save(_lists);
+            FillView(select);
         }
     }
 }

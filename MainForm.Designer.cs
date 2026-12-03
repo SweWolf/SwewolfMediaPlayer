@@ -47,8 +47,6 @@
             menuNewVersion = new ToolStripMenuItem();
             menuIptv = new ToolStripMenuItem();
             menuManageLists = new ToolStripMenuItem();
-            menuCheckChannels = new ToolStripMenuItem();
-            menuResetList = new ToolStripMenuItem();
             menuMyRecordings = new ToolStripMenuItem();
             menuUnfinished = new ToolStripMenuItem();
             lblFile = new Label();
@@ -134,7 +132,7 @@
             //
             // menuIptv
             //
-            menuIptv.DropDownItems.AddRange(new ToolStripItem[] { menuCheckChannels, menuResetList, new ToolStripSeparator(), menuManageLists });
+            menuIptv.DropDownItems.AddRange(new ToolStripItem[] { menuManageLists });
             menuIptv.Name = "menuIptv";
             menuIptv.Size = new Size(41, 20);
             menuIptv.Text = "IPTV";
@@ -143,23 +141,9 @@
             //
             menuManageLists.Name = "menuManageLists";
             menuManageLists.Size = new Size(180, 22);
-            menuManageLists.Text = "Manage Lists";
-            menuManageLists.ToolTipText = "Add, change or remove the channel lists in this menu.";
+            menuManageLists.Text = "List Manager";
+            menuManageLists.ToolTipText = "Open, check, reset, add, change or remove the channel lists in this menu.";
             menuManageLists.Click += menuManageLists_Click;
-            //
-            // menuCheckChannels
-            //
-            menuCheckChannels.Name = "menuCheckChannels";
-            menuCheckChannels.Size = new Size(180, 22);
-            menuCheckChannels.Text = "Check Channels";
-            menuCheckChannels.ToolTipText = "Find out which channels of a list answer, in the background. The result is shown when you point at a channel.";
-            //
-            // menuResetList
-            //
-            menuResetList.Name = "menuResetList";
-            menuResetList.Size = new Size(180, 22);
-            menuResetList.Text = "Reset Channel List...";
-            menuResetList.ToolTipText = "Forget the channels that were removed from a list and load the list again, as it is on the web now.";
             //
             // menuMyRecordings
             //
@@ -304,8 +288,6 @@
         private ToolStripMenuItem menuNewVersion;
         private ToolStripMenuItem menuIptv;
         private ToolStripMenuItem menuManageLists;
-        private ToolStripMenuItem menuCheckChannels;
-        private ToolStripMenuItem menuResetList;
         private ToolStripMenuItem menuMyRecordings;
         private ToolStripMenuItem menuUnfinished;
         private ToolStripMenuItem menuHelp;

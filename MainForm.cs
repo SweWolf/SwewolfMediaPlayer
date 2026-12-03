@@ -16,7 +16,7 @@ namespace SwewolfMediaPlayer
             MediaPlayerForm.StyleMenu(menuStrip);   // the same dark menus as the player (clearer lines between groups)
             RefreshRecordingsMenu();   // there only when a recording has been made
             RefreshRecentMenu();
-            RefreshLocalPlaylistsMenu();   // IPTV > Local Playlists
+            RefreshLocalPlaylistsMenu();   // IPTV > Local Lists
             RefreshIptvListsMenu();   // IPTV > the channel lists
             AppSettings quick = AppSettings.Load();
             menuPlayAutomatically.Checked = quick.PlayAutomatically;

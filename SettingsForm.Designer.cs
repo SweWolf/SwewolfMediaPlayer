@@ -287,7 +287,7 @@ namespace SwewolfMediaPlayer
             lblPlaylistFolder.Location = new Point(10, 114);
             lblPlaylistFolder.Name = "lblPlaylistFolder";
             lblPlaylistFolder.TabIndex = 4;
-            lblPlaylistFolder.Text = "Folder for Saved IPTV &Playlists";
+            lblPlaylistFolder.Text = "Folder for Saved I&PTV Lists";
             //
             // txtPlaylistFolder
             //
@@ -295,7 +295,7 @@ namespace SwewolfMediaPlayer
             txtPlaylistFolder.Name = "txtPlaylistFolder";
             txtPlaylistFolder.Size = new Size(260, 23);
             txtPlaylistFolder.TabIndex = 5;
-            toolTip.SetToolTip(txtPlaylistFolder, "The folder where you keep the IPTV playlists (M3U files) that you have downloaded to this computer.\r\nLeave it blank if you have no such folder.");
+            toolTip.SetToolTip(txtPlaylistFolder, "The folder where you keep the IPTV lists (M3U files) that you have downloaded to this computer.\r\nLeave it blank if you have no such folder.");
             //
             // btnBrowsePlaylists
             //
@@ -314,7 +314,7 @@ namespace SwewolfMediaPlayer
             lblPlaylistHint.Name = "lblPlaylistHint";
             lblPlaylistHint.Size = new Size(340, 28);
             lblPlaylistHint.TabIndex = 7;
-            lblPlaylistHint.Text = "The M3U playlists you have downloaded.";
+            lblPlaylistHint.Text = "The M3U lists you have downloaded.";
             //
             // grpResume
             //

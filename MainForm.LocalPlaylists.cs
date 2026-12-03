@@ -1,5 +1,5 @@
-// MainForm.LocalPlaylists.cs: IPTV > Local Playlists, the last item of the IPTV menu (after a separator). Its submenu lists the playlists
-// (.m3u and .m3u8 files) in the folder chosen in Tools > Settings (Folder for Saved IPTV Playlists), in alphabetical order, without the extension.
+// MainForm.LocalPlaylists.cs: IPTV > Local Lists, the last item of the IPTV menu (after a separator). Its submenu lists the playlists
+// (.m3u and .m3u8 files) in the folder chosen in Tools > Settings (Folder for Saved IPTV Lists), in alphabetical order, without the extension.
 // A click opens the playlist like the Open button does. The item is there only when that folder is set; it is greyed out when the folder
 // holds no playlists (or cannot be read).
 //
@@ -8,6 +8,7 @@
 //
 // History:
 //   2026-11-26  First version.
+//   2026-12-04  Called Local Lists (a channel list is not played from one channel to the next, so it is not a "playlist").
 
 namespace SwewolfMediaPlayer
 {
@@ -56,9 +57,9 @@ namespace SwewolfMediaPlayer
             files.Sort((a, b) => string.Compare(Path.GetFileNameWithoutExtension(a), Path.GetFileNameWithoutExtension(b), StringComparison.CurrentCultureIgnoreCase));
 
             _localPlaylistsSeparator = new ToolStripSeparator();
-            _menuLocalPlaylists = new ToolStripMenuItem("Local Playlists")
+            _menuLocalPlaylists = new ToolStripMenuItem("Local Lists")
             {
-                ToolTipText = "The playlists in your folder for saved IPTV playlists (Tools > Settings).",
+                ToolTipText = "The lists in your folder for saved IPTV lists (Tools > Settings).",
                 Enabled = files.Count > 0,
             };
             foreach (string file in files)

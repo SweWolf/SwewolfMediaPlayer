@@ -1,5 +1,5 @@
 // IptvLists.cs: the channel lists in the IPTV menu (name and web address). The player starts with two public lists (iptv-org and Free-TV);
-// the user can rename or remove them, add others (IPTV > Manage Lists) and bring the two back.
+// the user can rename or remove them, add others (IPTV > List Manager) and bring the two back.
 //
 // Kept in %AppData%\SweWolfSoftware\SwewolfMediaPlayer\iptv-lists.json (the user would miss it). Only the lists are here: what is known about the
 // channels (Favorites, Hidden Channels, the history of Check Channels) is kept by stream address, once for all lists.

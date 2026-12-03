@@ -21,7 +21,7 @@ It is built on the VLC engine (LibVLC), so it plays nearly every format. It work
 - **Chapters**: **N** and **P** jump to the next and previous chapter of files that have them
 - **Audio, video and subtitle tracks**: pick them in the right-click menu or press **C** to turn subtitles on or off. Your choice is remembered for each file
 - **Playlists**: open an `.m3u` or `.m3u8` playlist of files on your disks. Double-click a row to jump to it. A file that cannot be played is skipped with a short message
-- **Live TV channels (IPTV)**: the **IPTV** menu opens the public channel lists [iptv-org](https://github.com/iptv-org/iptv) and [Free-TV](https://github.com/Free-TV/IPTV), and **Manage Lists** adds your own. Filter the list, mark favorites, hide channels you don't want, choose the picture quality, and use **Check Channels** to find out which channels answer
+- **Live TV channels (IPTV)**: the **IPTV** menu opens the public channel lists [iptv-org](https://github.com/iptv-org/iptv) and [Free-TV](https://github.com/Free-TV/IPTV), and **IPTV > List Manager** adds your own. Filter the list, mark favorites, hide channels you don't want, choose the picture quality, and use **Check Channels** (in **IPTV > List Manager**) to find out which channels answer
 - **Record a stream**: the red button records the channel you watch and saves it as an MP4 file when you stop (needs FFmpeg). Recordings are listed under **My Recordings**, and **Unfinished Recordings** helps after a crash
 - **DVD and audio CD**: **Media > Open DVD/CD** plays the disc in the drive. For an audio CD, the artist, title, album and cover come from MusicBrainz
 - **Music with several tunes**: Commodore 64 music (SID files) with tune buttons, the tune lengths, and a list of tunes

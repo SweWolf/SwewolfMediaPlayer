@@ -15,6 +15,7 @@
 //   2026-11-10  Open a Media File group: Default Start Folder for Browsing (text box, Browse, grey hint; blank = the last folder used).
 //   2026-11-12  Side of the Tune and Channel Lists (Right / Left) in the Player group.
 //   2026-11-26  Folder for Saved IPTV Playlists (Open a Media File group); the groups scroll when the window would be taller than the screen.
+//   2026-12-04  Folder for Saved IPTV Lists (was Playlists).
 //   2026-10-26  "Turn On Subtitles When a Video Opens" (the default for videos with no choice of their own) in the Player group.
 
 namespace SwewolfMediaPlayer
@@ -55,7 +56,7 @@ namespace SwewolfMediaPlayer
 
         private void btnBrowsePlaylists_Click(object? sender, EventArgs e)
         {
-            BrowseFolder(txtPlaylistFolder, "Choose the folder where you keep your downloaded IPTV playlists.");
+            BrowseFolder(txtPlaylistFolder, "Choose the folder where you keep your downloaded IPTV lists.");
         }
 
         private void BrowseFolder(TextBox box, string description)
