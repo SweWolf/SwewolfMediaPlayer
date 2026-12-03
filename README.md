@@ -13,15 +13,17 @@ It is built on the VLC engine (LibVLC), so it plays nearly every format. It work
 ## Features
 
 - **Plays almost anything**: video, music, animated GIFs and WebP pictures (WebP needs FFmpeg), DVDs (with their menus), audio CDs, and web streams
-- **Frame stepping**: while a video is paused, **Left** and **Right** move one frame back or forward
+- **Frame stepping**: while a video is paused, **Left** and **Right** move one frame back or forward. With FFmpeg the steps are exact: every frame is the one whose time is shown
 - **Save Frame**: **S** (or the camera button) saves the picture on screen as an image file, also the very last frame of a video. Choose a default folder in the settings, or save without being asked
 - **Seek bar thumbnails**: point at the seek bar and a small picture of that moment pops up (needs FFmpeg)
 - **Resume**: video files continue where you stopped (you can choose to be asked first, or to just continue). Audio files, such as audio books and podcasts, can do the same when they are long enough
+- **Trim, Remove and Split**: cut a video or audio file from the right-click menu, with fades, previews and **Fine Tune** to the nearest scene change. It needs the sibling program SweWolf Split Media Files, which does the cutting
+- **Aspect ratio**: force a shape for a stretched picture (**A** key or right-click menu)
 - **Playback speed**: from slow motion to fast, with a box next to the time, the `+` and `-` keys, or the mouse wheel. **Backspace** goes back to normal speed. Every new file starts at normal speed
 - **Chapters**: **N** and **P** jump to the next and previous chapter of files that have them
 - **Audio, video and subtitle tracks**: pick them in the right-click menu or press **C** to turn subtitles on or off. Your choice is remembered for each file
 - **Playlists**: open an `.m3u` or `.m3u8` playlist of files on your disks. Double-click a row to jump to it. A file that cannot be played is skipped with a short message
-- **Live TV channels (IPTV)**: the **IPTV** menu opens the public channel lists [iptv-org](https://github.com/iptv-org/iptv) and [Free-TV](https://github.com/Free-TV/IPTV), and **IPTV > List Manager** adds your own. Filter the list, mark favorites, hide channels you don't want, choose the picture quality, and use **Check Channels** (in **IPTV > List Manager**) to find out which channels answer
+- **Live TV channels (IPTV)**: the **IPTV** menu opens the public channel lists [iptv-org](https://github.com/iptv-org/iptv) and [Free-TV](https://github.com/Free-TV/IPTV), and **IPTV > List Manager** adds your own. **IPTV > Local Lists** shows the lists you have saved in a folder of your own. Filter the list, mark favorites, hide channels you don't want, choose the picture quality, and use **Check Channels** (in **IPTV > List Manager**) to find out which channels answer
 - **Record a stream**: the red button records the channel you watch and saves it as an MP4 file when you stop (needs FFmpeg). Recordings are listed under **My Recordings**, and **Unfinished Recordings** helps after a crash
 - **DVD and audio CD**: **Media > Open DVD/CD** plays the disc in the drive. For an audio CD, the artist, title, album and cover come from MusicBrainz
 - **Music with several tunes**: Commodore 64 music (SID files) with tune buttons, the tune lengths, and a list of tunes
@@ -30,7 +32,7 @@ It is built on the VLC engine (LibVLC), so it plays nearly every format. It work
 - **Full screen** (**F** or **Alt+Enter**): a control bar and a title bar appear when you move the mouse
 - **Bookmarks**: **Ctrl+D** adds a bookmark at the current spot, to be found again in SweWolf File Explorer
 - **Recent Media Files**: the last nine files, in the **Media** menu
-- **Settings** (**Tools > Settings**): full screen for video, thumbnails, subtitles, resume, the look of the buttons, the side of the lists, the saved-frames folder, the start folder for browsing, and checking for a new version at startup
+- **Settings** (**Tools > Settings**): full screen for video, thumbnails, subtitles, resume, the look of the buttons, the side of the lists, the saved-frames folder, the start folder for browsing, the folder for your own IPTV lists, and checking for a new version at startup
 - **Create Shortcut** (**Tools > Create Shortcut...**): add the program to your Desktop, Start Menu or Send To menu
 - **Drag and drop**: drop a file on the window, or use **Open with**
 - **Help** (**Help > SweWolf Media Player Help**, F1): a complete user guide
@@ -50,6 +52,7 @@ It is built on the VLC engine (LibVLC), so it plays nearly every format. It work
 | M | Mute or unmute |
 | C | Subtitles on or off |
 | N / P | Next / previous chapter |
+| A | Next aspect ratio |
 | + / - (or ] / [) | Faster / slower |
 | Backspace | Normal speed |
 | Page Up / Page Down | Previous / next tune or track |
@@ -89,6 +92,8 @@ Add `--start-paused` (the same switch as in VLC) to stop on the first picture un
 ```
 SwewolfMediaPlayer.exe --start-paused "C:\Videos\My Video.mp4"
 ```
+
+Add `--edit` to open the file ready for cutting: maximized, with the Trim/Remove/Split box open and the video paused (needs SweWolf Split Media Files).
 
 ---
 

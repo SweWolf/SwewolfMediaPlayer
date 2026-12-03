@@ -14,6 +14,7 @@ frame as a picture.
   - [Full Screen](#full-screen)
   - [When the Media File Ends](#when-the-media-file-ends)
 - [Frame Stepping and Saving Frames](#frame-stepping-and-saving-frames)
+- [Trim, Remove and Split](#trim-remove-and-split)
 - [Resuming Where You Stopped](#resuming-where-you-stopped)
 - [Audio, Video and Subtitle Tracks](#audio-video-and-subtitle-tracks)
 - [Chapters](#chapters)
@@ -22,6 +23,7 @@ frame as a picture.
 - [Playlists](#playlists)
 - [DVDs and Audio CDs](#dvds-and-audio-cds)
 - [Live TV Channels (IPTV)](#live-tv-channels-iptv)
+  - [Local Lists](#local-lists)
   - [The Channel List](#the-channel-list)
   - [Check Channels](#check-channels)
   - [Recording a Channel](#recording-a-channel)
@@ -70,7 +72,15 @@ The menus:
   [DVDs and Audio CDs](#dvds-and-audio-cds).
 - **Media > Recent Media Files**: the last nine files you opened, with **Clear List** (it asks
   first). Only the list is cleared, not the files.
-- **IPTV**: the public live TV channel lists (iptv-org, Free-TV and your own). See [Live TV Channels (IPTV)](#live-tv-channels-iptv).
+- **Media > Play Media Files Automatically** (new in version 1.1.0): with the check mark a file you open here
+  starts to play by itself. Without it the player stops on the first picture until you press Play.
+- **Media > Always Play from Start** (new in version 1.1.0): a file you open here always starts from the
+  beginning, without the question about continuing where you stopped. Where you stop is still
+  remembered.
+  Neither setting applies to a file that another program starts or that is given on the command
+  line: such a file always plays (add `--start-paused` to stop it) and still asks about resuming.
+- **IPTV**: the live TV channel lists (iptv-org, Free-TV and your own), the **List Manager** and
+  your **Local Lists**. See [Live TV Channels (IPTV)](#live-tv-channels-iptv).
 - **My Recordings** and **Unfinished Recordings**: they appear when there is something to show.
   See [My Recordings and Unfinished Recordings](#my-recordings-and-unfinished-recordings).
 - **Help**: this help (F1) and **About**.
@@ -112,6 +122,11 @@ Right-click the video or the control bar. Which items you see depends on the fil
 - **Chapters**, for files that have them.
 - **Tune**, for files with several tunes.
 - **Quality**, for live channels that offer several qualities.
+- **Aspect Ratio** (new in version 1.1.0): forces a shape for the picture (**Default**, 16:9, 4:3, 16:10, 21:9,
+  5:4, 1:1). It helps when a stream sends a stretched picture, for example 4:3 sent as 16:9.
+  **Default** is what the file or stream says. The choice is not remembered: every new file or
+  channel starts with **Default**. Press **A** to step through the shapes.
+- **Show Trim/Remove/Split** (new in version 1.1.0): see [Trim, Remove and Split](#trim-remove-and-split).
 - **Visualization**, for music: moving graphics instead of the cover picture. Press **Esc** to turn
   it off. It is not remembered: a new player window starts without one.
 - **Control Panel**: shows the **Control Panel** under the control bar.
@@ -154,9 +169,59 @@ Folder** to skip the question and save with a ready-made name.
 At the very end of a video, **Save Frame** saves the real last frame of the file. This needs
 FFmpeg.
 
+### Exact Frame Stepping
+
+*(New in version 1.1.0.)* VLC cannot say which frame it shows, so stepping with VLC can land a frame or two away from the
+expected one, and the time shown is an estimate. The **Control Panel** (right-click menu >
+**Control Panel**) has a drop-down, **Frame Stepping when Paused**:
+
+- **Exact (FFmpeg)**: FFmpeg decodes the frames around the position, so every frame is the one
+  whose time is shown. This is the default when FFmpeg is found. The same exact time is used by
+  Save Frame, the seek bar and the **Now** buttons of the Trim/Remove/Split box.
+- **Normal (VLC)**: steps with VLC, as before.
+
+The choice is not remembered. Exact stepping is for video files only: not for music, GIF
+pictures, DVDs or streams, and it needs FFmpeg.
+
 **Set as Preview Picture...** (right-click the Save Frame button) saves the frame as a PNG file
 named after the video with `-poster` added (for example `My Video-poster.png`), in the same
 folder as the video, as a preview picture for it.
+
+## Trim, Remove and Split
+
+*(New in version 1.1.0.)* Cut a video or an audio file without leaving the player. This needs the sibling program **SweWolf
+Split Media Files**, which does the cutting: the player looks for it next to itself, or in a folder
+`SplitMediaFiles` beside the player's folder. Without it the item is not shown. It is also not shown
+for web addresses, GIF or WebP pictures and DVDs.
+
+Right-click the control bar and choose **Show Trim/Remove/Split**. The group box opens under the
+control bar. The drop-down at its start chooses what to do:
+
+- **Trim** keeps the part between **Start at** and **End at**. **Fade in (s)** and **Fade out (s)**
+  fade the picture and sound at the start and the end.
+- **Remove** cuts out the part between **Remove From** and **Remove To**, and joins what is left.
+  Both times are needed.
+- **Split** cuts the file at one or two times, **Split at**, into two or three files. There are
+  no fades.
+
+Type the times, or click **Now** to take the player's position. The two small buttons next to the
+boxes jump to the previous or the next time you have typed. The seek bar shows what will happen:
+triangles for split cuts, a shaded band for the part that Trim keeps or Remove cuts out.
+
+- **Preview** plays the result from where the seek bar is, with the fades. **Quick Preview** plays
+  only the places where something happens, a few seconds around each. When you split, the preview
+  pauses at every cut.
+- **Fine Tune** moves the time in the boxes that is nearest to the seek bar to the closest scene
+  change within 3 seconds, so a cut falls on a change of picture. It needs FFmpeg.
+- **Start** does it. For **Trim** and **Remove** the player asks: **Replace the File** (the cut
+  file takes the place of this file, and the original is moved to a subfolder named `_old`, hidden
+  by default) or **Save as a New File** (SweWolf Split Media Files opens with the values filled in,
+  and you choose the name). For **Split** the choices are **Split Now** (the files are made next to
+  the original, named "part1", "part2" and so on) and **Open in SplitMediaFiles**.
+
+While the box is open the video stays on its last frame at the end. The small X in its corner
+closes the box. It is not remembered: the player starts without it, unless you use `--edit` (see
+[Command Line](#command-line)).
 
 ## Resuming Where You Stopped
 
@@ -261,13 +326,14 @@ track to the last. You can also give the player a DVD drive or folder, such as `
 
 ## Live TV Channels (IPTV)
 
-The top of the **IPTV** menu has one item for each channel list. The player comes with two free
+The top of the **IPTV** menu has one item for each channel list (the choice of lists is new in
+version 1.1.0; before, there was only iptv-org). The player comes with two free
 public lists of TV channels on the internet: [iptv-org](https://github.com/iptv-org/iptv) (over
 11,000 channels) and [Free-TV](https://github.com/Free-TV/IPTV) (a smaller, curated list). Click a
 list to open it. The channels are streamed from their owners. Some of them stop working or change
 over time.
 
-**IPTV > List Manager** opens the IPTV List Manager window. Select a list and use the buttons beside it:
+**IPTV > List Manager** (new in version 1.1.0) opens the IPTV List Manager window. Select a list and use the buttons beside it:
 **Open** (a double-click does the same), **Check Channels** and **Reset Channel List...**. Under
 the list, **Add** adds your own list (a name and a web address that starts with `http://` or
 `https://`, for example the address of an `.m3u` file), **Change** and **Remove** work on the
@@ -275,6 +341,14 @@ selected list, and **Restore Public Lists** brings back iptv-org and Free-TV. Ch
 once. Favorites, hidden channels and the results of **Check Channels** are kept by the address of
 the channel, so they are shared by all lists: a channel you hide in one list is hidden in the others
 too.
+
+### Local Lists
+
+*(New in version 1.1.0.)* **IPTV > Local Lists** is the last item of the menu. It lists the channel lists you have saved as
+`.m3u` or `.m3u8` files in your own folder, in alphabetical order. Choose the folder in **Tools >
+Settings > Open a Media File > Folder for Saved IPTV Lists**. The item only appears when a folder is
+chosen, and it is greyed out when the folder has no lists. The folder is read when the program
+starts and again when the settings are closed with OK.
 
 ### The Channel List
 
@@ -291,7 +365,8 @@ the channel, its name and its group. Click a row to play it.
 - Point at a row to see when the channel last worked, or since when it does not.
 - After a channel has failed three times in a row, the player offers to hide it.
 - Choose **Quality** in the right-click menu if a channel offers several. **Auto** is the default;
-  the others are **Highest**, **Lowest**, or a fixed top height such as 720p.
+  the others are **Highest**, **Lowest**, or a fixed top height such as 720p. The label left of
+  **LIVE** shows the picture size that plays now, for example "Auto 720p".
 
 **Reset Channel List...** (in the IPTV List Manager window) forgets the channels that the list owner has
 removed from the selected list but that were kept here, and loads the list again as it is on the
@@ -368,6 +443,8 @@ bookmark of a video opens the video from the beginning.
 - **Default Start Folder for Browsing**: the folder where **Browse...** starts. The Windows
   Videos folder is the default. Leave it blank to start in the last folder you used, also after
   the program has been closed.
+- **Folder for Saved IPTV Lists** (new in version 1.1.0): the folder with your own channel lists, shown in **IPTV >
+  Local Lists**. Leave it blank if you have none.
 
 ### Resume
 
