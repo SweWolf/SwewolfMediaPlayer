@@ -657,16 +657,17 @@ namespace SwewolfMediaPlayer
             });
             _player.LengthChanged += (s, a) => Post(() =>
             {
-                if (_paused && _stepTimeMs >= 0 && _lengthMs > 0 && !IsRecordingPlayback)
+                if ((_paused && _stepTimeMs >= 0 || _skipHolding) && _lengthMs > 0 && !IsRecordingPlayback)
                 {
-                    return;   // stepping a paused MP3 without a seek table: LibVLC's length estimate changes with every seek, the length shown stays
+                    return;   // stepping a paused MP3 (or scanning with a skip button) without a seek table: LibVLC's length estimate changes with every seek, the length shown stays
                 }
+                bool lengthKnown = _lengthMs > 0;
                 _lengthMs = IsRecordingPlayback ? RecordedMs() : a.Length;   // the growing .ts file: LibVLC only knows its length from when it was opened
                 if (!_restoringEnd)
                 {
                     // A paused MP3 without a seek table gets a new length estimate while it is stepped through: keep showing the
                     // stepped position then, not 0 (the label is not driven by LibVLC while paused).
-                    UpdateTime(_paused && _stepTimeMs >= 0 ? _stepTimeMs : 0);
+                    UpdateTime(_paused && _stepTimeMs >= 0 ? _stepTimeMs : lengthKnown ? _labelTimeMs : 0);   // (a new length for a file that plays: the position stays)
                 }
             });
             // While paused the label is driven by seeking and frame stepping, not by LibVLC.
