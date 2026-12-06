@@ -102,7 +102,7 @@ From left to right, the buttons you will normally use:
 
 - **Play/Pause** (Space): plays, or pauses. While a video is paused you can step frame by frame.
 - **Stop**: stops and goes back to the beginning.
-- **Skip Back 1 Minute** and **Skip Ahead 1 Minute**: shown for files you can jump around in.
+- **Skip Back** and **Skip Ahead**: shown for files you can jump around in. A click jumps 1 minute in a video and 30 seconds in a music file. In a video you can also hold the button down: after half a second **Skip Ahead** plays the video at 10x speed without sound, and **Skip Back** rewinds in quick jumps (the speed box shows 10x or -10x). When you let go, the speed and sound are as they were, and a video that was paused is paused again.
 - **Previous** and **Next**: shown for files with several tunes, for a playlist, and for the
   playlist of SweWolf File Explorer (Page Up and Page Down).
 - **Record**: shown for live TV channels. See [Recording a Channel](#recording-a-channel).

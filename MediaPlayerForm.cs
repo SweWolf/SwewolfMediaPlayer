@@ -785,8 +785,10 @@ namespace SwewolfMediaPlayer
                 return;
             }
 
+            EndSkipHold();   // a new start never begins in the middle of a fast play
             HideExact();
             UpdateFrameSteppingVisible();   // not for audio files
+            UpdateSkipTips();
             _liveBaseMs = -1;   // a live stream counts its time from here (see UpdateTime)
             OpenTimingLog.Write($"StartMedia: {OpenTimingLog.Describe(_filePath, _isStream)}{(restart ? " (restart)" : "")}");
             var stepWatch = System.Diagnostics.Stopwatch.StartNew();

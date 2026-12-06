@@ -7,21 +7,204 @@
 // History:
 //   2026-11-08  First version: a fixed 1 minute. To be made configurable later.
 //   2026-11-11  Hidden instead of greyed out when the file cannot be sought in.
+//   2026-12-06  30 seconds for an audio file (1 minute for video). Video: holding a button down for half a second fast-forwards at 10x with the
+//               sound off (fast forward), or jumps back 1.5 s ten times a second (rewind: LibVLC cannot play backwards); letting go goes back
+//               to the speed and sound as they were, and to paused if the video was paused. A short press still skips. Audio has no hold yet.
+
+using LibVLCSharp.Shared;
 
 namespace SwewolfMediaPlayer
 {
     public partial class MediaPlayerForm
     {
-        private const int SkipSeconds = 60;
+        // 30 s for music (a minute is very long there), a minute for video.
+        private int SkipSeconds => !string.IsNullOrEmpty(_filePath) && IsAudioFile(_filePath) ? 30 : 60;
+
+        private const int HoldAfterMs = 500;        // how long the button is held before the fast play starts
+        private const float HoldRate = 10f;         // fast forward speed
+        private const int HoldTickMs = 150;         // rewind: one jump this often
+        private const long HoldBackJumpMs = 1500;   // ... this far (10x: 150 ms of the clock is 1.5 s of the video)
 
         private IconButton? btnSkipBack;
         private IconButton? btnSkipForward;
 
         private void InitSkipButtons()
         {
-            btnSkipBack = NewTuneButton(IconKind.Rewind, "Skip Back 1 Minute", () => Skip(-SkipSeconds));
-            btnSkipForward = NewTuneButton(IconKind.FastForward, "Skip Ahead 1 Minute", () => Skip(+SkipSeconds));
+            // The skip is done when the button is let go (a short press), as holding it down does something else: no Click handler.
+            btnSkipBack = NewTuneButton(IconKind.Rewind, "", () => { });
+            btnSkipForward = NewTuneButton(IconKind.FastForward, "", () => { });
+            WireSkipButton(btnSkipBack, -1);
+            WireSkipButton(btnSkipForward, +1);
+            UpdateSkipTips();
             btnSkipBack.Visible = btnSkipForward.Visible = _skipShown;   // ApplySeekState shows and hides them
+        }
+
+        // The tips follow the file: audio skips 30 seconds, and only video has the hold.
+        private void UpdateSkipTips()
+        {
+            if (btnSkipBack == null || btnSkipForward == null)
+            {
+                return;
+            }
+            bool audio = !string.IsNullOrEmpty(_filePath) && IsAudioFile(_filePath);
+            string length = audio ? "30 Seconds" : "1 Minute";
+            toolTip.SetToolTip(btnSkipBack, $"Skip Back {length}" + (audio ? "" : ". Hold down to rewind fast."));
+            toolTip.SetToolTip(btnSkipForward, $"Skip Ahead {length}" + (audio ? "" : ". Hold down to play fast (10x) without sound."));
+        }
+
+        // The same position that Save Frame uses.
+        private long CurrentSkipPositionMs()
+        {
+            return _pendingSeekMs >= 0 ? _pendingSeekMs
+                : IsAtEnd() ? _lengthMs
+                : _paused && _stepTimeMs >= 0 ? _stepTimeMs
+                : _player?.Time ?? 0;
+        }
+
+        // ---- Holding a button down (video) ----
+
+        private System.Windows.Forms.Timer? _skipHoldTimer;   // half a second after the button went down
+        private System.Windows.Forms.Timer? _skipTickTimer;   // while holding: rewind jumps, and a check that the button is still down
+        private int _skipHoldDir;
+        private bool _skipHolding;
+        private bool _skipHoldWasPaused;
+        private long _skipHoldPosMs;
+
+        private void WireSkipButton(IconButton button, int direction)
+        {
+            button.MouseDown += (_, e) =>
+            {
+                if (e.Button == MouseButtons.Left)
+                {
+                    BeginSkipPress(direction);
+                }
+            };
+            button.MouseUp += (_, e) =>
+            {
+                if (e.Button == MouseButtons.Left)
+                {
+                    EndSkipPress(direction, button.ClientRectangle.Contains(e.Location));
+                }
+            };
+        }
+
+        private bool HoldAllowed => _player != null && CanSeek && _lengthMs > 0 && !_isStream && !IsDvd && !IsAudioFile(_filePath)
+            && !_trimming && !_previewing && !_restoringEnd && !PlayerBusy && !IsStopped(_player);
+
+        private void BeginSkipPress(int direction)
+        {
+            _skipHoldDir = direction;
+            if (!HoldAllowed)
+            {
+                return;   // audio (and the rest): only the short press
+            }
+            if (_skipHoldTimer == null)
+            {
+                _skipHoldTimer = new System.Windows.Forms.Timer { Interval = HoldAfterMs };
+                _skipHoldTimer.Tick += (_, _) =>
+                {
+                    _skipHoldTimer!.Stop();
+                    StartSkipHold();
+                };
+            }
+            _skipHoldTimer.Start();
+        }
+
+        private void EndSkipPress(int direction, bool inside)
+        {
+            _skipHoldTimer?.Stop();
+            if (_skipHolding)
+            {
+                EndSkipHold();
+                return;
+            }
+            if (inside)
+            {
+                Skip(direction * SkipSeconds);
+            }
+        }
+
+        private void StartSkipHold()
+        {
+            MediaPlayer? player = _player;
+            if (player == null || !HoldAllowed || (MouseButtons & MouseButtons.Left) == 0)
+            {
+                return;
+            }
+
+            _skipHolding = true;
+            _skipHoldWasPaused = !player.IsPlaying;
+            player.Mute = true;   // a video at 10x (or in jumps) has no sound worth hearing
+            if (_skipHoldDir > 0)
+            {
+                if (_skipHoldWasPaused)
+                {
+                    player.SetPause(false);
+                }
+                player.SetRate(HoldRate);
+            }
+            else
+            {
+                _skipHoldPosMs = CurrentSkipPositionMs();
+            }
+            if (speedBox != null)
+            {
+                speedBox.ValueText = _skipHoldDir > 0 ? "10x" : "-10x";
+                speedBox.Highlight = true;
+            }
+
+            _skipTickTimer ??= new System.Windows.Forms.Timer { Interval = HoldTickMs };
+            _skipTickTimer.Tick -= SkipHoldTick;
+            _skipTickTimer.Tick += SkipHoldTick;
+            _skipTickTimer.Start();
+        }
+
+        private void SkipHoldTick(object? sender, EventArgs e)
+        {
+            if (!_skipHolding)
+            {
+                _skipTickTimer?.Stop();
+                return;
+            }
+            if ((MouseButtons & MouseButtons.Left) == 0 || _player == null || PlayerBusy)
+            {
+                EndSkipHold();   // the button went up without us hearing (or the player is gone)
+                return;
+            }
+            if (_skipHoldDir < 0 && _skipHoldPosMs > 0)
+            {
+                _skipHoldPosMs = Math.Max(0, _skipHoldPosMs - HoldBackJumpMs);
+                SeekTo(_skipHoldPosMs);
+            }
+        }
+
+        // Speed and sound as they were; a video that was paused is paused again, where it is now.
+        private void EndSkipHold()
+        {
+            if (!_skipHolding)
+            {
+                return;
+            }
+            _skipHolding = false;
+            _skipTickTimer?.Stop();
+            MediaPlayer? player = _player;
+            if (player != null)
+            {
+                try
+                {
+                    player.SetRate((float)SpeedSteps[_speedIndex]);
+                    player.Mute = _muted;
+                    if (_skipHoldDir > 0 && _skipHoldWasPaused && !IsStopped(player) && player.IsPlaying)
+                    {
+                        player.SetPause(true);
+                    }
+                }
+                catch (Exception)
+                {
+                    // The player was being replaced: the new one starts with its own speed and sound.
+                }
+            }
+            UpdateSpeedBox();
         }
 
         // What Visible was set to (the getter says false while the whole control bar is hidden).
@@ -34,11 +217,7 @@ namespace SwewolfMediaPlayer
                 return;
             }
 
-            // The same position that Save Frame uses.
-            long now = _pendingSeekMs >= 0 ? _pendingSeekMs
-                : IsAtEnd() ? _lengthMs
-                : _paused && _stepTimeMs >= 0 ? _stepTimeMs
-                : _player.Time;
+            long now = CurrentSkipPositionMs();
 
             long target = now + seconds * 1000L;
             if (target < 0)

@@ -76,7 +76,7 @@ namespace SwewolfMediaPlayer
         private void CheckSpeed()
         {
             MediaPlayer? player = _player;
-            if (player == null || !player.IsPlaying)
+            if (player == null || !player.IsPlaying || _skipHolding)   // (a hold on a skip button plays at its own speed)
             {
                 return;
             }
