@@ -658,7 +658,9 @@ namespace SwewolfMediaPlayer
                 _lengthMs = IsRecordingPlayback ? RecordedMs() : a.Length;   // the growing .ts file: LibVLC only knows its length from when it was opened
                 if (!_restoringEnd)
                 {
-                    UpdateTime(0);
+                    // A paused MP3 without a seek table gets a new length estimate while it is stepped through: keep showing the
+                    // stepped position then, not 0 (the label is not driven by LibVLC while paused).
+                    UpdateTime(_paused && _stepTimeMs >= 0 ? _stepTimeMs : 0);
                 }
             });
             // While paused the label is driven by seeking and frame stepping, not by LibVLC.
@@ -778,6 +780,7 @@ namespace SwewolfMediaPlayer
             }
 
             HideExact();
+            UpdateFrameSteppingVisible();   // not for audio files
             _liveBaseMs = -1;   // a live stream counts its time from here (see UpdateTime)
             OpenTimingLog.Write($"StartMedia: {OpenTimingLog.Describe(_filePath, _isStream)}{(restart ? " (restart)" : "")}");
             var stepWatch = System.Diagnostics.Stopwatch.StartNew();

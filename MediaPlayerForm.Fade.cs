@@ -72,7 +72,7 @@ namespace SwewolfMediaPlayer
         private void PositionFade()
         {
             // (not cboFrameStepping.Visible: that is false while the whole Control Panel is hidden; the drop-down is there when FFmpeg is, see InitFrameStepping)
-            int left = (FfmpegPath.Value != null ? cboFrameStepping.Right : cboWhenEnds.Right) + LogicalToDeviceUnits(32);
+            int left = (FrameSteppingShown ? cboFrameStepping.Right : cboWhenEnds.Right) + LogicalToDeviceUnits(32);
             chkFade.Left = left;
             chkFade.Top = cboWhenEnds.Top + (cboWhenEnds.Height - chkFade.Height) / 2;
         }

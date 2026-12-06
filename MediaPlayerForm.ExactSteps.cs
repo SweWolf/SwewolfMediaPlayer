@@ -41,6 +41,15 @@ namespace SwewolfMediaPlayer
 
         private bool ExactMode => cboFrameStepping.SelectedIndex == 1 && ExactStepAvailable;
 
+        // The setting is shown when FFmpeg is there and the file is not audio (an audio file has no frames to step through).
+        private bool FrameSteppingShown => FfmpegPath.Value != null && (string.IsNullOrEmpty(_filePath) || !IsAudioFile(_filePath));   // (no file yet at startup)
+
+        private void UpdateFrameSteppingVisible()
+        {
+            lblFrameStepping.Visible = cboFrameStepping.Visible = FrameSteppingShown;
+            PositionFrameStepping();
+        }
+
         private void InitFrameStepping()
         {
             bool hasFfmpeg = FfmpegPath.Value != null;
