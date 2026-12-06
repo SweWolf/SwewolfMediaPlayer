@@ -17,7 +17,7 @@
 //   2026-11-26  Folder for Saved IPTV Playlists (Open a Media File group); the groups scroll when the window would be taller than the screen.
 //   2026-12-04  Folder for Saved IPTV Lists (was Playlists).
 //   2026-10-26  "Turn On Subtitles When a Video Opens" (the default for videos with no choice of their own) in the Player group.
-//   2026-12-06  Fade group: the master switch (also in the player's Control Panel), closing the window, switching tracks, switching channels, video too.
+//   2026-12-06  Fade group: the master switch (also in the player's Playback options), closing the window, switching tracks, switching channels, video too.
 //   2026-12-06  Fade-out length and Fade-in length (Short / Medium / Long).
 //   2026-12-06  Tabs (DarkTabControl); new SettingsForm(fadeOnly: true) opens on the Fade tab with the other tabs disabled.
 
@@ -25,7 +25,7 @@ namespace SwewolfMediaPlayer
 {
     internal partial class SettingsForm : Form
     {
-        // fadeOnly: opened from the Control Panel (right-click the fade check box): the Fade tab is shown and the other tabs are disabled.
+        // fadeOnly: opened from the Playback options (right-click the fade check box): the Fade tab is shown and the other tabs are disabled.
         public SettingsForm(bool fadeOnly = false)
         {
             InitializeComponent();

@@ -112,7 +112,8 @@ From left to right, the buttons you will normally use:
 - The **seek bar**, with the time. Click or drag it to jump. Point at it to see a small picture of
   that moment (needs FFmpeg; turn it off in the settings).
 - The **speed box**: see [Playback speed](#playback-speed).
-- **More options**: the same menu as the right-click menu.
+- The **...** button at the right end: opens the menu with **Trim/remove/split**, **Playback options** and
+  **Stream info**, the same menu as the right-click menu of the control bar.
 
 ### The right-click menu
 
@@ -127,13 +128,15 @@ Right-click the video or the control bar. Which items you see depends on the fil
   5:4, 1:1). It helps when a stream sends a stretched picture, for example 4:3 sent as 16:9.
   **Default** is what the file or stream says. The choice is not remembered: every new file or
   channel starts with **Default**. Press **A** to step through the shapes.
-- **Show trim/remove/split** (new in version 1.1.0): see [Trim, remove and split](#trim-remove-and-split).
+- **Trim/remove/split** (new in version 1.1.0): see [Trim, remove and split](#trim-remove-and-split).
 - **Visualization**, for music: moving graphics instead of the cover picture. Press **Esc** to turn
   it off. It is not remembered: a new player window starts without one.
-- **Control panel**: shows the **Control panel** under the control bar.
+- **Playback options**: shows the **Playback options** group box under the control bar.
+  A check mark in front of **Trim/remove/split**, **Playback options** or **Stream info** means its group box is
+  shown; click the item again to hide it.
 
-Right-click the **Save frame** button for **Set as preview picture...**, **Save Without Asking
-for a Folder** and **Open folder**.
+Right-click the **Save frame** button for **Set as preview picture...**, **Save without asking
+for a folder** and **Open folder**.
 
 ### Full screen
 
@@ -146,8 +149,8 @@ full screen.
 
 ### When the media file ends
 
-The **Control panel** has a drop-down, **When the media file ends** (for a playlist it says **When
-the Playlist Ends**). The choices are:
+The **Playback options** group box has a drop-down, **When the media file ends** (for a playlist it says **When
+the playlist ends**). The choices are:
 
 - **Show the last frame**: the video stays on its last picture. This is the default.
 - **Show a black screen**.
@@ -171,7 +174,7 @@ It works the same from the buttons, the keyboard and the media keys. If you pres
 **Pause** or **Stop** is still fading out, the sound turns around from where it is and the
 playback goes on.
 
-The **Control panel** has a check box, **Fade on pause, stop and resume**, to turn it all on or off. It is on by
+The **Playback options** group box has a check box, **Fade on pause, stop and resume**, to turn it all on or off. It is on by
 default. The same check box is in **Tools > Settings** (tab **Fade**), which also lets you choose
 when the fade is used: when closing the window, when switching tracks (Next, Previous, or another
 file from a playlist or SweWolf File Explorer), when switching channels, and for video, and how long
@@ -199,8 +202,8 @@ FFmpeg.
 ### Exact frame stepping
 
 *(New in version 1.1.0.)* VLC cannot say which frame it shows, so stepping with VLC can land a frame or two away from the
-expected one, and the time shown is an estimate. The **Control panel** (right-click menu >
-**Control panel**) has a drop-down, **Frame stepping when paused**:
+expected one, and the time shown is an estimate. The **Playback options** group box (right-click menu >
+**Playback options**) has a drop-down, **Frame stepping when paused**:
 
 - **Exact (FFmpeg)**: FFmpeg decodes the frames around the position, so every frame is the one
   whose time is shown. This is the default when FFmpeg is found. The same exact time is used by
@@ -221,7 +224,7 @@ Split Media Files**, which does the cutting: the player looks for it next to its
 `SplitMediaFiles` beside the player's folder. Without it the item is not shown. It is also not shown
 for web addresses, GIF or WebP pictures and DVDs.
 
-Right-click the control bar and choose **Show trim/remove/split**. The group box opens under the
+Right-click the control bar and choose **Trim/remove/split**. The group box opens under the
 control bar. The drop-down at its start chooses what to do:
 
 - **Trim** keeps the part between **Start at** and **End at**. **Fade in (s)** and **Fade out (s)**
@@ -474,7 +477,7 @@ See [Resuming where you stopped](#resuming-where-you-stopped).
 (new in version 1.2.0) See [Fading the sound](#fading-the-sound).
 
 - **Fade on pause, stop and resume**: the master switch. It is the same check box as in the
-  **Control panel**. The four options below only count while it is on.
+  **Playback options**. The four options below only count while it is on.
 - **Fade when closing the window**: the sound fades out first, then the window closes. On by default.
 - **Fade when switching tracks**: Next, Previous, or another file while something plays. Off by
   default, because the next file starts a fraction of a second later.

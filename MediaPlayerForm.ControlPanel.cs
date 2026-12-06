@@ -1,4 +1,4 @@
-// MediaPlayerForm.ControlPanel.cs: the "Control Panel" group box of MediaPlayerForm.
+// MediaPlayerForm.ControlPanel.cs: the "Playback options" group box of MediaPlayerForm.
 //
 // Like the Trim group box it is hidden at start (that is not remembered, the options in it are):
 // the right-click menu on the control bar shows it. It holds player options; for now only what happens when a video has
@@ -65,7 +65,7 @@ namespace SwewolfMediaPlayer
 
         // A player started with a file on the command line (another program, e.g. the File Explorer, plays a file or a playlist)
         // always closes when the file ends, so it is never stuck on a repeat or on the last frame. This is not saved:
-        // only a choice the user makes in the Control Panel is.
+        // only a choice the user makes in the Playback options is.
         public void UseCloseWhenEnds()
         {
             _settingEndActionByCode = true;

@@ -1,9 +1,9 @@
 // MediaPlayerForm.Pipe.cs: the player takes commands from SweWolf File Explorer through PlayerPipe.cs.
 //
 // - "play": plays another file in this window (the same as dropping a file on it). With "playlist" the explorer runs a playlist: the end of a file
-//   is then only reported ("ended") and the explorer sends the next one, so the end actions of the Control Panel (close, repeat) are not used.
+//   is then only reported ("ended") and the explorer sends the next one, so the end actions of the Playback options (close, repeat) are not used.
 //   Resume: only when the explorer does not say noResume (the first file of a list the user opened); the list itself always starts from the beginning.
-// - "pause", "resume", "front" (bring the window to the front), "release" (the explorer's playlist is over: the Control Panel decides again), "close".
+// - "pause", "resume", "front" (bring the window to the front), "release" (the explorer's playlist is over: the Playback options decides again), "close".
 // - Events: "ended" (a file played to its end), "closed" (the window closes), "error".
 //
 // History:

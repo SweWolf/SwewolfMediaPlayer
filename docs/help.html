@@ -177,8 +177,10 @@ slider.</li>
 jump. Point at it to see a small picture of that moment (needs FFmpeg;
 turn it off in the settings).</li>
 <li>The <strong>speed box</strong>: see <a href="#playback-speed">Playback speed</a>.</li>
-<li><strong>More options</strong>: the same menu as the right-click
-menu.</li>
+<li>The <strong>…</strong> button at the right end: opens the menu with
+<strong>Trim/remove/split</strong>, <strong>Playback options</strong>
+and <strong>Stream info</strong>, the same menu as the right-click menu
+of the control bar.</li>
 </ul>
 <h3 id="the-right-click-menu">The right-click menu</h3>
 <p>Right-click the video or the control bar. Which items you see depends
@@ -199,17 +201,19 @@ sent as 16:9. <strong>Default</strong> is what the file or stream says.
 The choice is not remembered: every new file or channel starts with
 <strong>Default</strong>. Press <strong>A</strong> to step through the
 shapes.</li>
-<li><strong>Show trim/remove/split</strong> (new in version 1.1.0): see
-<a href="#trim-remove-and-split">Trim, remove and split</a>.</li>
+<li><strong>Trim/remove/split</strong> (new in version 1.1.0): see <a href="#trim-remove-and-split">Trim, remove and split</a>.</li>
 <li><strong>Visualization</strong>, for music: moving graphics instead
 of the cover picture. Press <strong>Esc</strong> to turn it off. It is
 not remembered: a new player window starts without one.</li>
-<li><strong>Control panel</strong>: shows the <strong>Control
-panel</strong> under the control bar.</li>
+<li><strong>Playback options</strong>: shows the <strong>Playback
+options</strong> group box under the control bar. A check mark in front
+of <strong>Trim/remove/split</strong>, <strong>Playback options</strong>
+or <strong>Stream info</strong> means its group box is shown; click the
+item again to hide it.</li>
 </ul>
 <p>Right-click the <strong>Save frame</strong> button for <strong>Set as
-preview picture…</strong>, <strong>Save Without Asking for a
-Folder</strong> and <strong>Open folder</strong>.</p>
+preview picture…</strong>, <strong>Save without asking for a
+folder</strong> and <strong>Open folder</strong>.</p>
 <h3 id="full-screen">Full screen</h3>
 <p>Press <strong>F</strong> (or <strong>Alt+Enter</strong>, or
 double-click the video). Move the mouse to the bottom edge to show the
@@ -218,9 +222,9 @@ button. Press <strong>Esc</strong> to leave full screen.</p>
 <p>In <strong>Tools &gt; Settings</strong> you can choose to open every
 video in full screen. Music never opens in full screen.</p>
 <h3 id="when-the-media-file-ends">When the media file ends</h3>
-<p>The <strong>Control panel</strong> has a drop-down, <strong>When the
-media file ends</strong> (for a playlist it says <strong>When the
-Playlist Ends</strong>). The choices are:</p>
+<p>The <strong>Playback options</strong> group box has a drop-down,
+<strong>When the media file ends</strong> (for a playlist it says
+<strong>When the playlist ends</strong>). The choices are:</p>
 <ul>
 <li><strong>Show the last frame</strong>: the video stays on its last
 picture. This is the default.</li>
@@ -248,16 +252,17 @@ volume.</li>
 If you press <strong>Play</strong> while a <strong>Pause</strong> or
 <strong>Stop</strong> is still fading out, the sound turns around from
 where it is and the playback goes on.</p>
-<p>The <strong>Control panel</strong> has a check box, <strong>Fade on
-pause, stop and resume</strong>, to turn it all on or off. It is on by
-default. The same check box is in <strong>Tools &gt; Settings</strong>
-(tab <strong>Fade</strong>), which also lets you choose when the fade is
-used: when closing the window, when switching tracks (Next, Previous, or
-another file from a playlist or SweWolf File Explorer), when switching
-channels, and for video, and how long the fade-out and the fade-in take
-(<strong>Short</strong>, <strong>Medium</strong> or
-<strong>Long</strong>). Moving the volume slider during a fade ends it,
-and the slider decides. There is no fade while the sound is muted.</p>
+<p>The <strong>Playback options</strong> group box has a check box,
+<strong>Fade on pause, stop and resume</strong>, to turn it all on or
+off. It is on by default. The same check box is in <strong>Tools &gt;
+Settings</strong> (tab <strong>Fade</strong>), which also lets you
+choose when the fade is used: when closing the window, when switching
+tracks (Next, Previous, or another file from a playlist or SweWolf File
+Explorer), when switching channels, and for video, and how long the
+fade-out and the fade-in take (<strong>Short</strong>,
+<strong>Medium</strong> or <strong>Long</strong>). Moving the volume
+slider during a fade ends it, and the slider decides. There is no fade
+while the sound is muted.</p>
 <p>Right-click the check box and choose <strong>Settings</strong> to
 open the Fade settings at once. Only the <strong>Fade</strong> tab can
 be used then; the other tabs are greyed out.</p>
@@ -284,9 +289,9 @@ real last frame of the file. This needs FFmpeg.</p>
 <h3 id="exact-frame-stepping">Exact frame stepping</h3>
 <p><em>(New in version 1.1.0.)</em> VLC cannot say which frame it shows,
 so stepping with VLC can land a frame or two away from the expected one,
-and the time shown is an estimate. The <strong>Control panel</strong>
-(right-click menu &gt; <strong>Control panel</strong>) has a drop-down,
-<strong>Frame stepping when paused</strong>:</p>
+and the time shown is an estimate. The <strong>Playback options</strong>
+group box (right-click menu &gt; <strong>Playback options</strong>) has
+a drop-down, <strong>Frame stepping when paused</strong>:</p>
 <ul>
 <li><strong>Exact (FFmpeg)</strong>: FFmpeg decodes the frames around
 the position, so every frame is the one whose time is shown. This is the
@@ -309,9 +314,9 @@ Media Files</strong>, which does the cutting: the player looks for it
 next to itself, or in a folder <code>SplitMediaFiles</code> beside the
 player’s folder. Without it the item is not shown. It is also not shown
 for web addresses, GIF or WebP pictures and DVDs.</p>
-<p>Right-click the control bar and choose <strong>Show
-trim/remove/split</strong>. The group box opens under the control bar.
-The drop-down at its start chooses what to do:</p>
+<p>Right-click the control bar and choose
+<strong>Trim/remove/split</strong>. The group box opens under the
+control bar. The drop-down at its start chooses what to do:</p>
 <ul>
 <li><strong>Trim</strong> keeps the part between <strong>Start
 at</strong> and <strong>End at</strong>. <strong>Fade in (s)</strong>
@@ -611,8 +616,8 @@ stopped</a>.</p>
 sound</a>.</p>
 <ul>
 <li><strong>Fade on pause, stop and resume</strong>: the master switch.
-It is the same check box as in the <strong>Control panel</strong>. The
-four options below only count while it is on.</li>
+It is the same check box as in the <strong>Playback options</strong>.
+The four options below only count while it is on.</li>
 <li><strong>Fade when closing the window</strong>: the sound fades out
 first, then the window closes. On by default.</li>
 <li><strong>Fade when switching tracks</strong>: Next, Previous, or

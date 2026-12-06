@@ -28,7 +28,7 @@ namespace SwewolfMediaPlayer
             {
                 pnlControls.Visible = false;
                 pnlControls.Dock = DockStyle.None;
-                btnMore.Visible = false;   // its menu (Trim, Control Panel) does not apply in full screen
+                btnMore.Visible = false;   // its menu (Trim, Playback options) does not apply in full screen
                 videoView.SizeChanged += VideoViewResized;
                 videoView.LocationChanged += VideoViewResized;
                 _barShown = false;
@@ -39,10 +39,10 @@ namespace SwewolfMediaPlayer
                 videoView.LocationChanged -= VideoViewResized;
                 _barShown = false;
                 // WinForms docks the control with the highest index first, so the one that goes last in the list sits at the very bottom edge,
-                // with the Trim, Control Panel and Stream Info group boxes above it. (A remembered index is not enough: group boxes that are
+                // with the Trim, Playback options and Stream Info group boxes above it. (A remembered index is not enough: group boxes that are
                 // created later, like Stream Info, are put in between.)
                 // WinForms works out the index of a control again from the order of the real windows, and a control that has not been shown yet
-                // has no window (the Trim and Control Panel group boxes, until they are shown the first time): it would not be counted, and the bar
+                // has no window (the Trim and Playback options group boxes, until they are shown the first time): it would not be counted, and the bar
                 // would end up in front of them. So they get their windows first.
                 foreach (Control control in Controls)
                 {

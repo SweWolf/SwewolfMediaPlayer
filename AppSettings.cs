@@ -126,7 +126,7 @@ namespace SwewolfMediaPlayer
         public bool CheckForUpdatesOnStartup { get; set; } = true;
 
         // A short fade (see MediaPlayerForm.Fade.cs): the sound fades out when pausing, stopping or closing and fades in when resuming after a pause.
-        // FadeEnabled is the master switch (the Control Panel and Tools > Settings show the same value); the others only count while it is on.
+        // FadeEnabled is the master switch (the Playback options and Tools > Settings show the same value); the others only count while it is on.
         public bool FadeEnabled { get; set; } = true;
         public bool FadeOnClose { get; set; } = true;
         public bool FadeOnTrackSwitch { get; set; }

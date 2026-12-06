@@ -1,8 +1,8 @@
-// MediaPlayerForm.StreamInfo.cs: the "Stream Info" group box of MediaPlayerForm (a third one, beside Trim and Control Panel).
+// MediaPlayerForm.StreamInfo.cs: the "Stream Info" group box of MediaPlayerForm (a third one, beside Trim and Playback options).
 //
 // A debug view for now: it shows everything the player knows about what plays (the channel list entry, the tracks and their codecs, the
 // quality choices of an adaptive stream, the metadata and the statistics of LibVLC), refreshed once a second while the box is open, so a
-// quality that changes during playback shows up. It is opened from the right-click menu of the control bar (like Control Panel).
+// quality that changes during playback shows up. It is opened from the right-click menu of the control bar (like Playback options).
 // Nothing is remembered. It may be removed, or become a smaller info display, once it is known which of the values are interesting.
 //
 // History:
@@ -31,7 +31,10 @@ namespace SwewolfMediaPlayer
 
         private void InitStreamInfo()
         {
-            _mnuShowStreamInfo = new ToolStripMenuItem("Stream info");
+            _mnuShowStreamInfo = new ToolStripMenuItem("Stream info")
+            {
+                ToolTipText = "Details about the video and audio streams, and the quality while it plays.\r\nA check mark means the group box is shown.\r\nClick again to hide it."
+            };
             _mnuShowStreamInfo.Click += (_, _) => SetStreamInfoVisible(!_streamInfoVisible);
             menuControls.Items.Add(_mnuShowStreamInfo);
         }

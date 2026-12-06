@@ -1,4 +1,4 @@
-// CloseXButton.cs: the small X in the upper right corner of the Control Panel and Trim group boxes.
+// CloseXButton.cs: the small X in the upper right corner of the Playback options and Trim group boxes.
 // It draws its own X, dark like the other buttons, and turns red while the pointer is over it.
 // It never takes the focus (TabStop is false), so it does not change where the keyboard goes.
 //

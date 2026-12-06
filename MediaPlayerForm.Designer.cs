@@ -157,7 +157,7 @@ namespace SwewolfMediaPlayer
             btnMore.Name = "btnMore";
             btnMore.Size = new Size(40, 32);
             btnMore.TabIndex = 7;
-            toolTip.SetToolTip(btnMore, "More options");
+            toolTip.SetToolTip(btnMore, "Show or hide more group boxes:\r\nTrim/remove/split, Playback options and Stream info.");
             btnMore.UseVisualStyleBackColor = false;
             btnMore.Click += btnMore_Click;
             // 
@@ -375,7 +375,7 @@ namespace SwewolfMediaPlayer
             btnCloseControlPanel.Name = "btnCloseControlPanel";
             btnCloseControlPanel.Size = new Size(22, 20);
             btnCloseControlPanel.TabIndex = 2;
-            toolTip.SetToolTip(btnCloseControlPanel, "Close control panel");
+            toolTip.SetToolTip(btnCloseControlPanel, "Close playback options");
             btnCloseControlPanel.UseVisualStyleBackColor = false;
             btnCloseControlPanel.Click += btnCloseControlPanel_Click;
             // 
@@ -505,14 +505,16 @@ namespace SwewolfMediaPlayer
             // 
             mnuShowTrim.Name = "mnuShowTrim";
             mnuShowTrim.Size = new Size(177, 22);
-            mnuShowTrim.Text = "Show trim/remove/split";
+            mnuShowTrim.Text = "Trim/remove/split";
+            mnuShowTrim.ToolTipText = "Trim a file, remove a part of it, or split it, with SplitMediaFiles.\r\nA check mark means the group box is shown.\r\nClick again to hide it.";
             mnuShowTrim.Click += mnuShowTrim_Click;
             // 
             // mnuShowControlPanel
             // 
             mnuShowControlPanel.Name = "mnuShowControlPanel";
             mnuShowControlPanel.Size = new Size(177, 22);
-            mnuShowControlPanel.Text = "Control panel";
+            mnuShowControlPanel.Text = "Playback options";
+            mnuShowControlPanel.ToolTipText = "What happens when the media file ends, frame stepping while paused, and fade.\r\nA check mark means the group box is shown.\r\nClick again to hide it.";
             mnuShowControlPanel.Click += mnuShowControlPanel_Click;
             // 
             // grpControlPanel
@@ -530,7 +532,7 @@ namespace SwewolfMediaPlayer
             grpControlPanel.Size = new Size(1178, 62);
             grpControlPanel.TabIndex = 3;
             grpControlPanel.TabStop = false;
-            grpControlPanel.Text = "Control panel";
+            grpControlPanel.Text = "Playback options";
             grpControlPanel.Visible = false;
             // 
             // lblWhenEnds

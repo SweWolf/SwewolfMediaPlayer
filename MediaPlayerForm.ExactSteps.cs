@@ -1,4 +1,4 @@
-// MediaPlayerForm.ExactSteps.cs: exact frame stepping while paused ("Frame Stepping when Paused" in the Control Panel).
+// MediaPlayerForm.ExactSteps.cs: exact frame stepping while paused ("Frame Stepping when Paused" in the Playback options).
 //
 // Normal (VLC): the mouse wheel and the Left / Right keys seek one frame length from a tracked time (StepFrame in MediaPlayerForm.cs).
 // LibVLC lands up to a few frames away from the time asked for and never says which frame it shows, so the frame and the time shown are

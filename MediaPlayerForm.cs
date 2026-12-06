@@ -1615,7 +1615,7 @@ namespace SwewolfMediaPlayer
                 return;
             }
 
-            // The Control Panel decides what happens at the end (not while a preview plays).
+            // The Playback options decides what happens at the end (not while a preview plays).
             if (!_previewing && EffectiveEndAction == EndAction.Repeat)
             {
                 RestartPlayback();

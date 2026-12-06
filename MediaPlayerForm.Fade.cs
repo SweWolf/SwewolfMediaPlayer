@@ -9,7 +9,7 @@
 // - The main risk is a sound left at zero. Every start resets the factor (ResetFade), the slider and mute cancel a fade, and CheckPlayerState
 //   puts the factor back to 1 when no fade is running (EnsureFadeRestored).
 // - The settings are read through AppSettings.Current(), so a change made in Tools > Settings counts at once; the master switch is also
-//   a check box in the Control Panel (chkFade) that follows it. Plan and decisions: docs/fade-on-pause-stop.md.
+//   a check box in the Playback options (chkFade) that follows it. Plan and decisions: docs/fade-on-pause-stop.md.
 //
 // History:
 //   2026-12-06  First version: pause, resume, Stop, close, and track / channel switch (OpenAnotherAsync) with the settings of the Fade group.
@@ -59,7 +59,7 @@ namespace SwewolfMediaPlayer
         private bool _closeFaded;          // the fade for closing is done: the next close goes through
         private bool _settingFadeByCode;   // true while the program (not the user) sets the check box
 
-        // ---- Settings and the check box in the Control Panel ----
+        // ---- Settings and the check box in the Playback options ----
 
         private void InitFade()
         {
@@ -83,13 +83,13 @@ namespace SwewolfMediaPlayer
         // Right of the frame stepping drop-down (or of "When the media file ends" when there is none).
         private void PositionFade()
         {
-            // (not cboFrameStepping.Visible: that is false while the whole Control Panel is hidden; the drop-down is there when FFmpeg is, see InitFrameStepping)
+            // (not cboFrameStepping.Visible: that is false while the whole Playback options is hidden; the drop-down is there when FFmpeg is, see InitFrameStepping)
             int left = (FrameSteppingShown ? cboFrameStepping.Right : cboWhenEnds.Right) + LogicalToDeviceUnits(32);
             chkFade.Left = left;
             chkFade.Top = cboWhenEnds.Top + (cboWhenEnds.Height - chkFade.Height) / 2;
         }
 
-        // The master switch is the same value in the Control Panel and in Tools > Settings: follow a change made there.
+        // The master switch is the same value in the Playback options and in Tools > Settings: follow a change made there.
         private void SyncFadeCheckBox()
         {
             bool on = AppSettings.Current().FadeEnabled;

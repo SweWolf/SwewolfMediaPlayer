@@ -270,7 +270,7 @@ namespace SwewolfMediaPlayer
         {
             if (_fullScreen)
             {
-                e.Cancel = true;   // the Trim and Control Panel groups are not shown in full screen
+                e.Cancel = true;   // the Trim and Playback options groups are not shown in full screen
                 return;
             }
 

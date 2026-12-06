@@ -122,7 +122,7 @@ namespace SwewolfMediaPlayer
             RefreshNavButtons();
         }
 
-        // The drop-down of the Control Panel is about the file, or about the whole playlist.
+        // The drop-down of the Playback options is about the file, or about the whole playlist.
         private void UpdateEndLabel()
         {
             lblWhenEnds.Text = _playlistMode ? "When the playlist ends" : "When the media file ends";
