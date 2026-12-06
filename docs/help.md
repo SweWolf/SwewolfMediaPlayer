@@ -472,8 +472,8 @@ bookmark of a video opens the video from the beginning.
 - **Fade when switching channels**: choosing another channel in the channel list. Off by default.
 - **Fade for video too**: untick it to fade only audio files. On by default.
 - **Fade-out length** and **Fade-in length**: **Short**, **Medium** or **Long**, chosen separately.
-  Fading out takes 0.25, 0.6 or 1 second; fading in takes 0.15, 0.5 or 1 second. **Short** is the
-  default.
+  Fading out takes 0.25, 0.6 or 1 second; fading in takes 0.15, 0.5 or 1 second. The
+  default is **Medium** for both.
 
 ### Open a Media File
 

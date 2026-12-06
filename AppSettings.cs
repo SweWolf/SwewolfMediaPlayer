@@ -30,7 +30,7 @@
 //   2026-11-24  PlayAutomatically (on by default) and AlwaysPlayFromStart (off by default): the two check items at the bottom of the Media menu.
 //   2026-12-06  Fade settings (FadeEnabled, FadeOnClose, FadeOnTrackSwitch, FadeOnChannelSwitch, FadeVideo) and Current(): the settings as they are
 //               now, re-read only when the file has changed (the player asks at every pause, so it follows a change made in another window).
-//   2026-12-06  FadeOutLength and FadeInLength (Short / Medium / Long, Short by default).
+//   2026-12-06  FadeOutLength and FadeInLength (Short / Medium / Long). Medium by default: Short was so short it was barely noticeable.
 
 using System.Text.Json;
 
@@ -133,9 +133,9 @@ namespace SwewolfMediaPlayer
         public bool FadeOnChannelSwitch { get; set; }
         public bool FadeVideo { get; set; } = true;
 
-        // How long a full fade takes: 0 = Short (the default), 1 = Medium, 2 = Long. Separate for fading out and fading in (the times: MediaPlayerForm.Fade.cs).
-        public int FadeOutLength { get; set; }
-        public int FadeInLength { get; set; }
+        // How long a full fade takes: 0 = Short, 1 = Medium (the default), 2 = Long. Separate for fading out and fading in (the times: MediaPlayerForm.Fade.cs).
+        public int FadeOutLength { get; set; } = 1;
+        public int FadeInLength { get; set; } = 1;
 
         private static string FilePath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
             "SweWolfSoftware", AppFolder, "settings.json");
