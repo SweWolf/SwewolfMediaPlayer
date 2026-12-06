@@ -63,6 +63,7 @@ namespace SwewolfMediaPlayer
         {
             lblFrameStepping.Left = cboWhenEnds.Right + LogicalToDeviceUnits(32);
             cboFrameStepping.Left = lblFrameStepping.Right + LogicalToDeviceUnits(8);
+            PositionFade();   // the fade check box follows
         }
 
         private void cboFrameStepping_SelectedIndexChanged(object? sender, EventArgs e)

@@ -862,7 +862,7 @@ namespace SwewolfMediaPlayer
             }
             ShowVideoMessage($"Opening {channel.Name}...");
 
-            await OpenAnotherAsync(channel.Url, channel.Url, false);
+            await OpenAnotherAsync(channel.Url, channel.Url, false, isFile ? FadeKind.Track : FadeKind.Channel);
             if (isFile)
             {
                 return;   // a file is not watched like a stream: it plays, or LibVLC reports an error

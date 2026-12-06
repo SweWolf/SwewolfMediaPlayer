@@ -28,6 +28,8 @@
 //   2026-11-23  ShowChapterMarks (on by default).
 //   2026-11-26  PlaylistFolder (blank by default): the folder for downloaded IPTV playlists.
 //   2026-11-24  PlayAutomatically (on by default) and AlwaysPlayFromStart (off by default): the two check items at the bottom of the Media menu.
+//   2026-12-06  Fade settings (FadeEnabled, FadeOnClose, FadeOnTrackSwitch, FadeOnChannelSwitch, FadeVideo) and Current(): the settings as they are
+//               now, re-read only when the file has changed (the player asks at every pause, so it follows a change made in another window).
 
 using System.Text.Json;
 
@@ -122,8 +124,39 @@ namespace SwewolfMediaPlayer
         // Whether the main window asks GitHub for a newer version when it starts.
         public bool CheckForUpdatesOnStartup { get; set; } = true;
 
+        // A short fade (see MediaPlayerForm.Fade.cs): the sound fades out when pausing, stopping or closing and fades in when resuming after a pause.
+        // FadeEnabled is the master switch (the Control Panel and Tools > Settings show the same value); the others only count while it is on.
+        public bool FadeEnabled { get; set; } = true;
+        public bool FadeOnClose { get; set; } = true;
+        public bool FadeOnTrackSwitch { get; set; }
+        public bool FadeOnChannelSwitch { get; set; }
+        public bool FadeVideo { get; set; } = true;
+
         private static string FilePath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
             "SweWolfSoftware", AppFolder, "settings.json");
+
+        private static AppSettings? _current;
+        private static DateTime _currentStamp;
+
+        /// <summary>The settings as they are now. The file is read again only when it has changed since the last call, so this is cheap to call often.</summary>
+        public static AppSettings Current()
+        {
+            DateTime stamp;
+            try
+            {
+                stamp = File.Exists(FilePath) ? File.GetLastWriteTimeUtc(FilePath) : DateTime.MinValue;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                stamp = DateTime.MinValue;
+            }
+            if (_current == null || stamp != _currentStamp)
+            {
+                _current = Load();
+                _currentStamp = stamp;
+            }
+            return _current;
+        }
 
         public static AppSettings Load()
         {

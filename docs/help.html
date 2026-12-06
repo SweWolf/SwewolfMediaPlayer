@@ -43,6 +43,7 @@ picture.</p>
 <li><a href="#full-screen">Full Screen</a></li>
 <li><a href="#when-the-media-file-ends">When the Media File
 Ends</a></li>
+<li><a href="#fading-the-sound">Fading the Sound</a></li>
 </ul></li>
 <li><a href="#frame-stepping-and-saving-frames">Frame Stepping and
 Saving Frames</a></li>
@@ -222,6 +223,31 @@ playlist, from the first item).</li>
 <p>The choice is remembered. A player that was started with a file (for
 example from SweWolf File Explorer) always closes at the end, and does
 not save that choice.</p>
+<h3 id="fading-the-sound">Fading the Sound</h3>
+<p>(new in version 1.2.0) So that the sound does not stop with a hard
+cut, the player fades it for a very short time:</p>
+<ul>
+<li><strong>Pause</strong>, <strong>Stop</strong> and closing the window
+fade the sound out (about a quarter of a second).</li>
+<li><strong>Play</strong> after a <strong>Pause</strong> fades the sound
+in (a little faster).</li>
+<li>Starting something new never fades in: a new file, or
+<strong>Play</strong> after <strong>Stop</strong>, starts at full
+volume.</li>
+</ul>
+<p>It works the same from the buttons, the keyboard and the media keys.
+If you press <strong>Play</strong> while a <strong>Pause</strong> or
+<strong>Stop</strong> is still fading out, the sound turns around from
+where it is and the playback goes on.</p>
+<p>The <strong>Control Panel</strong> has a check box, <strong>Fade on
+pause, stop and resume</strong>, to turn it all on or off. It is on by
+default. The same check box is in <strong>Tools &gt; Settings</strong>
+(group <strong>Fade</strong>), which also lets you choose when the fade
+is used: when closing the window, when switching tracks (Next, Previous,
+or another file from a playlist or SweWolf File Explorer), when
+switching channels, and for video. Moving the volume slider during a
+fade ends it, and the slider decides. There is no fade while the sound
+is muted.</p>
 <h2 id="frame-stepping-and-saving-frames">Frame Stepping and Saving
 Frames</h2>
 <p>While a video is <strong>paused</strong>, press
@@ -554,6 +580,23 @@ the Previous and Next Buttons</strong>, <strong>Side of the Tune and
 Channel Lists</strong>: see <a href="#music">Music</a>. A player that is
 already open keeps its old look until it is opened again.</li>
 <li><strong>Seconds to Show a Playlist Error</strong>: see <a href="#playlists">Playlists</a>.</li>
+</ul>
+<h3 id="fade">Fade</h3>
+<p>(new in version 1.2.0) See <a href="#fading-the-sound">Fading the
+Sound</a>.</p>
+<ul>
+<li><strong>Fade on pause, stop and resume</strong>: the master switch.
+It is the same check box as in the <strong>Control Panel</strong>. The
+four options below only count while it is on.</li>
+<li><strong>Fade when closing the window</strong>: the sound fades out
+first, then the window closes. On by default.</li>
+<li><strong>Fade when switching tracks</strong>: Next, Previous, or
+another file while something plays. Off by default, because the next
+file starts a fraction of a second later.</li>
+<li><strong>Fade when switching channels</strong>: choosing another
+channel in the channel list. Off by default.</li>
+<li><strong>Fade for video too</strong>: untick it to fade only audio
+files. On by default.</li>
 </ul>
 <h3 id="open-a-media-file">Open a Media File</h3>
 <ul>

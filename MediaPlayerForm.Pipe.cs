@@ -170,7 +170,7 @@ namespace SwewolfMediaPlayer
             _startPausedOnce = command.StartPaused || command.Edit;
             _editOnce = command.Edit;
             if (command.Edit) UseLastFrameWhenEnds();   // (the line above made it "close at the end")
-            await OpenAnotherAsync(path, command.LibraryPath ?? path);
+            await OpenAnotherAsync(path, command.LibraryPath ?? path, fade: FadeKind.Track);
             if (command.Front) BringToFrontNow();
         }
 

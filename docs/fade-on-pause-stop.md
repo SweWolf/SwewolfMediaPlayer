@@ -1,6 +1,14 @@
 # Fade on pause, stop and close: plan
 
-Status: planned 2026-12-06 (revised the same day), not built. Nothing has been changed in the code yet.
+Status: built 2026-12-06 (the plan was revised the same day); in `MediaPlayerForm.Fade.cs`. Not yet tested by ear by the user, so the
+durations (250 / 150 ms), the curve and the track-switch default are still to be judged. Not covered: switching tunes in a SID file,
+and a CD track change (no fade there).
+
+Tested 2026-12-06 in a scratch build with a tone file and a video, driven by media-key messages (the fade log lines are in
+`open-timing.log`): pause, resume, Play during a fade-out (turns around), Stop then Play during the fade, Stop and Play again,
+close, track switch from a second launch, video with "Fade for video too" on and off, and the Control Panel check box and the
+Settings group (screenshots). Not tested: the Settings master switch changing a running player's check box (on activation), a hung stop
+during a fade, muted, slider moved during a fade, IPTV channel switch, playlist Next/Previous.
 
 ## Idea
 

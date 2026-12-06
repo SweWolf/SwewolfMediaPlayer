@@ -164,7 +164,7 @@ namespace SwewolfMediaPlayer
                 OnPlaylistItemFailed(index, problem);
                 return;
             }
-            await OpenAnotherAsync(item.Url, item.Url, false);
+            await OpenAnotherAsync(item.Url, item.Url, false, FadeKind.Track);
         }
 
         // Why a file cannot be played, found before LibVLC is asked; null when it looks fine.

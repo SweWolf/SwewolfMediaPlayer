@@ -17,6 +17,7 @@
 //   2026-11-19  The label reads "When the Media File Ends", or "When the Playlist Ends" while a playlist is open (UpdateEndLabel).
 //   2026-11-22  The drop-down follows the right edge of its label (PositionEndCombo): it overlapped the longer label.
 //   2026-11-26  "Frame Stepping when Paused" (Normal (VLC) / Exact (FFmpeg)), not remembered: MediaPlayerForm.ExactSteps.cs.
+//   2026-12-06  "Fade on pause, stop and resume" check box (the master switch, also in Tools > Settings): MediaPlayerForm.Fade.cs.
 
 namespace SwewolfMediaPlayer
 {
@@ -57,6 +58,7 @@ namespace SwewolfMediaPlayer
             picCover.SizeChanged += (_, _) => ApplyCoverSize();
             picCover.VisibleChanged += (_, _) => ApplyCoverSize();
             ApplyCoverSize();
+            InitFade();   // the check box for the fade (MediaPlayerForm.Fade.cs)
         }
 
         private bool _settingEndActionByCode;   // true while the program (not the user) sets the drop-down list: nothing is saved then

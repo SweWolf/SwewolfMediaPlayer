@@ -71,6 +71,7 @@ namespace SwewolfMediaPlayer
             cboWhenEnds = new ComboBox();
             lblFrameStepping = new Label();
             cboFrameStepping = new ComboBox();
+            chkFade = new CheckBox();
             grpTrim = new GroupBox();
             lblStartAt = new Label();
             lblEndAt = new Label();
@@ -521,6 +522,7 @@ namespace SwewolfMediaPlayer
             grpControlPanel.Controls.Add(cboWhenEnds);
             grpControlPanel.Controls.Add(lblFrameStepping);
             grpControlPanel.Controls.Add(cboFrameStepping);
+            grpControlPanel.Controls.Add(chkFade);
             grpControlPanel.Controls.Add(btnCloseControlPanel);
             grpControlPanel.Dock = DockStyle.Bottom;
             grpControlPanel.Location = new Point(0, 518);
@@ -574,6 +576,18 @@ namespace SwewolfMediaPlayer
             cboFrameStepping.TabIndex = 3;
             toolTip.SetToolTip(cboFrameStepping, "How the mouse wheel and the Left and Right keys step through the frames while paused. Normal (VLC) is what the player has always done: the frame can be a frame or two away from the expected one, and the time shown is an estimate. Exact (FFmpeg) shows the frames FFmpeg decodes, so every frame is the one whose time is shown, the same time that is used when cutting. It needs FFmpeg.");
             cboFrameStepping.SelectedIndexChanged += cboFrameStepping_SelectedIndexChanged;
+            //
+            // chkFade
+            //
+            chkFade.AutoSize = true;
+            chkFade.Location = new Point(700, 27);
+            chkFade.Name = "chkFade";
+            chkFade.Size = new Size(190, 19);
+            chkFade.TabIndex = 4;
+            chkFade.Text = "Fade on pause, stop and resume";
+            toolTip.SetToolTip(chkFade, "A short fade-out when you pause or stop (and when you close the window), and a short fade-in when you resume after a pause. Tools > Settings has more options for it.");
+            chkFade.UseVisualStyleBackColor = true;
+            chkFade.CheckedChanged += chkFade_CheckedChanged;
             // 
             // grpTrim
             // 
@@ -723,5 +737,6 @@ namespace SwewolfMediaPlayer
         private ComboBox cboWhenEnds;
         private Label lblFrameStepping;
         private ComboBox cboFrameStepping;
+        private CheckBox chkFade;
     }
 }

@@ -27,6 +27,12 @@ namespace SwewolfMediaPlayer
             cboButtonLook = new ComboBox();
             lblListSide = new Label();
             cboListSide = new ComboBox();
+            grpFade = new GroupBox();
+            chkFadeEnabled = new CheckBox();
+            chkFadeClose = new CheckBox();
+            chkFadeTrack = new CheckBox();
+            chkFadeChannel = new CheckBox();
+            chkFadeVideo = new CheckBox();
             grpOpen = new GroupBox();
             lblOpenFolder = new Label();
             txtOpenFolder = new TextBox();
@@ -61,6 +67,7 @@ namespace SwewolfMediaPlayer
             btnOK = new Button();
             btnCancel = new Button();
             grpPlayer.SuspendLayout();
+            grpFade.SuspendLayout();
             grpOpen.SuspendLayout();
             grpResume.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudRewind).BeginInit();
@@ -229,6 +236,76 @@ namespace SwewolfMediaPlayer
             nudNoticeSeconds.Value = new decimal(new int[] { 10, 0, 0, 0 });
             toolTip.SetToolTip(nudNoticeSeconds, "When an item of a playlist cannot be played (missing or damaged), a message tells why.\r\nThis many seconds later the next item starts by itself. Next or Skip Now does not wait.");
             //
+            // grpFade
+            //
+            grpFade.Controls.Add(chkFadeEnabled);
+            grpFade.Controls.Add(chkFadeClose);
+            grpFade.Controls.Add(chkFadeTrack);
+            grpFade.Controls.Add(chkFadeChannel);
+            grpFade.Controls.Add(chkFadeVideo);
+            grpFade.Location = new Point(12, 396);
+            grpFade.Name = "grpFade";
+            grpFade.Size = new Size(360, 158);
+            grpFade.TabIndex = 1;
+            grpFade.TabStop = false;
+            grpFade.Text = "Fade";
+            //
+            // chkFadeEnabled
+            //
+            chkFadeEnabled.AutoSize = true;
+            chkFadeEnabled.Location = new Point(10, 24);
+            chkFadeEnabled.Name = "chkFadeEnabled";
+            chkFadeEnabled.Size = new Size(240, 19);
+            chkFadeEnabled.TabIndex = 0;
+            chkFadeEnabled.Text = "Fade on pause, stop and resume";
+            toolTip.SetToolTip(chkFadeEnabled, "A short fade-out when you pause or stop, and a short fade-in\r\nwhen you resume after a pause, so the sound does not\r\nstop with a hard cut. Starting a new file never fades in.\r\nThe same check box is in the Control Panel of the player.");
+            chkFadeEnabled.UseVisualStyleBackColor = true;
+            chkFadeEnabled.CheckedChanged += chkFadeEnabled_CheckedChanged;
+            //
+            // chkFadeClose
+            //
+            chkFadeClose.AutoSize = true;
+            chkFadeClose.Location = new Point(30, 50);
+            chkFadeClose.Name = "chkFadeClose";
+            chkFadeClose.Size = new Size(240, 19);
+            chkFadeClose.TabIndex = 1;
+            chkFadeClose.Text = "Fade when closing the window";
+            toolTip.SetToolTip(chkFadeClose, "The sound fades out first, and the window closes\r\na fraction of a second later.");
+            chkFadeClose.UseVisualStyleBackColor = true;
+            //
+            // chkFadeTrack
+            //
+            chkFadeTrack.AutoSize = true;
+            chkFadeTrack.Location = new Point(30, 76);
+            chkFadeTrack.Name = "chkFadeTrack";
+            chkFadeTrack.Size = new Size(240, 19);
+            chkFadeTrack.TabIndex = 2;
+            chkFadeTrack.Text = "Fade when switching tracks";
+            toolTip.SetToolTip(chkFadeTrack, "Next, Previous, or another file from a playlist or the explorer\r\nwhile something plays: the old sound fades out first, and the\r\nnext file starts a fraction of a second later.\r\nA file that ends by itself has nothing to fade.");
+            chkFadeTrack.UseVisualStyleBackColor = true;
+            //
+            // chkFadeChannel
+            //
+            chkFadeChannel.AutoSize = true;
+            chkFadeChannel.Location = new Point(30, 102);
+            chkFadeChannel.Name = "chkFadeChannel";
+            chkFadeChannel.Size = new Size(240, 19);
+            chkFadeChannel.TabIndex = 3;
+            chkFadeChannel.Text = "Fade when switching channels";
+            toolTip.SetToolTip(chkFadeChannel, "Another channel is chosen in the channel list while one plays:\r\nthe old sound fades out first, and the new channel starts\r\na fraction of a second later.");
+            chkFadeChannel.UseVisualStyleBackColor = true;
+            //
+            // chkFadeVideo
+            //
+            chkFadeVideo.AutoSize = true;
+            chkFadeVideo.Location = new Point(30, 128);
+            chkFadeVideo.Name = "chkFadeVideo";
+            chkFadeVideo.Size = new Size(240, 19);
+            chkFadeVideo.TabIndex = 4;
+            chkFadeVideo.Text = "Fade for video too";
+            toolTip.SetToolTip(chkFadeVideo, "Also fade the sound of videos and channels.\r\nWhen this is off, only audio files fade.");
+            chkFadeVideo.UseVisualStyleBackColor = true;
+            //
             // grpOpen
             //
             grpOpen.Controls.Add(lblOpenFolder);
@@ -242,7 +319,7 @@ namespace SwewolfMediaPlayer
             grpOpen.Location = new Point(12, 256);
             grpOpen.Name = "grpOpen";
             grpOpen.Size = new Size(360, 194);
-            grpOpen.TabIndex = 1;
+            grpOpen.TabIndex = 2;
             grpOpen.TabStop = false;
             grpOpen.Text = "Open a Media File";
             //
@@ -332,7 +409,7 @@ namespace SwewolfMediaPlayer
             grpResume.Location = new Point(12, 108);
             grpResume.Name = "grpResume";
             grpResume.Size = new Size(360, 224);
-            grpResume.TabIndex = 2;
+            grpResume.TabIndex = 3;
             grpResume.TabStop = false;
             grpResume.Text = "Resume";
             //
@@ -448,7 +525,7 @@ namespace SwewolfMediaPlayer
             grpFrames.Location = new Point(12, 334);
             grpFrames.Name = "grpFrames";
             grpFrames.Size = new Size(360, 116);
-            grpFrames.TabIndex = 3;
+            grpFrames.TabIndex = 4;
             grpFrames.TabStop = false;
             grpFrames.Text = "Saved Frames";
             //
@@ -494,7 +571,7 @@ namespace SwewolfMediaPlayer
             grpUpdate.Location = new Point(12, 456);
             grpUpdate.Name = "grpUpdate";
             grpUpdate.Size = new Size(360, 90);
-            grpUpdate.TabIndex = 4;
+            grpUpdate.TabIndex = 5;
             grpUpdate.TabStop = false;
             grpUpdate.Text = "Updates";
             //
@@ -522,7 +599,7 @@ namespace SwewolfMediaPlayer
             btnOK.Location = new Point(216, 442);
             btnOK.Name = "btnOK";
             btnOK.Size = new Size(75, 27);
-            btnOK.TabIndex = 5;
+            btnOK.TabIndex = 6;
             btnOK.Text = "OK";
             btnOK.UseVisualStyleBackColor = true;
             btnOK.Click += btnOK_Click;
@@ -534,7 +611,7 @@ namespace SwewolfMediaPlayer
             btnCancel.Location = new Point(297, 442);
             btnCancel.Name = "btnCancel";
             btnCancel.Size = new Size(75, 27);
-            btnCancel.TabIndex = 6;
+            btnCancel.TabIndex = 7;
             btnCancel.Text = "Cancel";
             btnCancel.UseVisualStyleBackColor = true;
             btnCancel.Click += btnCancel_Click;
@@ -548,6 +625,7 @@ namespace SwewolfMediaPlayer
             ClientSize = new Size(384, 481);
             ControlBox = false;
             Controls.Add(grpPlayer);
+            Controls.Add(grpFade);
             Controls.Add(grpOpen);
             Controls.Add(grpResume);
             Controls.Add(grpFrames);
@@ -564,6 +642,8 @@ namespace SwewolfMediaPlayer
             Load += SettingsForm_Load;
             grpPlayer.ResumeLayout(false);
             grpPlayer.PerformLayout();
+            grpFade.ResumeLayout(false);
+            grpFade.PerformLayout();
             grpOpen.ResumeLayout(false);
             grpOpen.PerformLayout();
             grpResume.ResumeLayout(false);
@@ -591,6 +671,12 @@ namespace SwewolfMediaPlayer
         private ComboBox cboButtonLook;
         private Label lblListSide;
         private ComboBox cboListSide;
+        private GroupBox grpFade;
+        private CheckBox chkFadeEnabled;
+        private CheckBox chkFadeClose;
+        private CheckBox chkFadeTrack;
+        private CheckBox chkFadeChannel;
+        private CheckBox chkFadeVideo;
         private Label lblNoticeSeconds;
         private NumericUpDown nudNoticeSeconds;
         private GroupBox grpOpen;

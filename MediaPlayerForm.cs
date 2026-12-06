@@ -352,12 +352,13 @@ namespace SwewolfMediaPlayer
             }
 
             _quickSettingsOnce = true;   // dropped by hand: follows the quick settings of the Media menu
-            await OpenAnotherAsync(files[0], files[0]);
+            await OpenAnotherAsync(files[0], files[0], fade: FadeKind.Track);
         }
 
         // Plays another file in this window: a file dropped on it, or one the explorer sends through the pipe (MediaPlayerForm.Pipe.cs).
         // checkList: false for a channel the user clicked in the channel list (an .m3u8 address there is a stream, not another list).
-        internal async Task OpenAnotherAsync(string path, string libraryPath, bool checkList = true)
+        // fade: Track or Channel when the user switches away from something that plays (the sound fades out first, if the settings want it).
+        internal async Task OpenAnotherAsync(string path, string libraryPath, bool checkList = true, FadeKind fade = FadeKind.None)
         {
             MediaPlayer? player = _player;
             if (player == null || _trimming || _restoringEnd || BlockedByRecording(path))
@@ -372,6 +373,12 @@ namespace SwewolfMediaPlayer
                     return;
                 }
                 HideChannelList();   // something else is opened: the old list is of no use
+            }
+
+            await FadeBeforeSwitchAsync(player, fade);   // MediaPlayerForm.Fade.cs
+            if (_player != player || IsDisposed)
+            {
+                return;
             }
 
             EndPreview(false);
@@ -775,6 +782,7 @@ namespace SwewolfMediaPlayer
             OpenTimingLog.Write($"StartMedia: {OpenTimingLog.Describe(_filePath, _isStream)}{(restart ? " (restart)" : "")}");
             var stepWatch = System.Diagnostics.Stopwatch.StartNew();
             _audioStateApplied = 0;
+            ResetFade();   // a new start never begins with the sound down (MediaPlayerForm.Fade.cs)
             _knownLengthMs = 0;
             ResetTunes();
             ResetChapters();
@@ -988,7 +996,7 @@ namespace SwewolfMediaPlayer
             }
 
             _audioStateApplied++;
-            _player.Volume = trkVolume.Value;
+            _player.Volume = FadedVolume();   // (the slider value, unless a fade has the sound down)
             if (_audioKick)
             {
                 // After the restart that shows the last frame (OnEndReached) the sound stayed off until the user pressed Mute and
@@ -1007,6 +1015,7 @@ namespace SwewolfMediaPlayer
             if (_trimming)
             {
                 e.Cancel = true;
+                CancelCloseFade();
                 MessageBox.Show(this, "The file is being trimmed. Wait until SplitMediaFiles is ready, or cancel it there.", AppName,
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
@@ -1014,6 +1023,14 @@ namespace SwewolfMediaPlayer
 
             // A recording runs: ask first (it is stopped and saved before the window closes).
             if (CancelCloseWhileRecording())
+            {
+                e.Cancel = true;
+                CancelCloseFade();
+                return;
+            }
+
+            // The sound fades out first (MediaPlayerForm.Fade.cs); the window closes again when that is done.
+            if (FadeBeforeClose(e.CloseReason))
             {
                 e.Cancel = true;
                 return;
@@ -1897,6 +1914,11 @@ namespace SwewolfMediaPlayer
                 return;   // a stream cannot be paused (Stop is the way)
             }
 
+            if (TurnFadeAround())
+            {
+                return;   // a Pause or Stop was fading out: Play turned it around (or it is too late and the press is ignored)
+            }
+
             if (IsRecordingPlayback)
             {
                 _player.SetPause(_player.IsPlaying);   // pauses only what is on the screen: the recording goes on (the length of the growing file is not known)
@@ -1918,11 +1940,23 @@ namespace SwewolfMediaPlayer
             }
             else
             {
-                if (!_player.IsPlaying)
+                bool wasPlaying = _player.IsPlaying;
+                if (!wasPlaying)
                 {
                     LeaveExact(true);   // after exact stepping LibVLC goes on from the frame that is shown
                 }
-                _player.SetPause(_player.IsPlaying);
+                if (wasPlaying && FadeApplies(FadeKind.Transport))
+                {
+                    PauseWithFade(_player);   // MediaPlayerForm.Fade.cs
+                }
+                else if (!wasPlaying && FadeApplies(FadeKind.Transport, resuming: true))
+                {
+                    ResumeWithFade(_player);
+                }
+                else
+                {
+                    _player.SetPause(wasPlaying);
+                }
             }
         }
 
@@ -2571,6 +2605,8 @@ namespace SwewolfMediaPlayer
                 ShowPlayPause(_player.IsPlaying);
             }
 
+            EnsureFadeRestored();
+
             if (IsRecordingPlayback)
             {
                 _lengthMs = RecordedMs();   // the seek bar grows with the recording
@@ -2806,6 +2842,15 @@ namespace SwewolfMediaPlayer
             MediaPlayer? player = _player;
             if (player != null)
             {
+                if (_closeFading || _pendingFade == PendingFade.Switch || (_pendingFade == PendingFade.Stop && _fadeCommitted))
+                {
+                    return;   // a fade for closing or switching, or a Stop that is under way: nothing to add
+                }
+                if (FadeApplies(FadeKind.Transport))
+                {
+                    StopWithFade(player);   // MediaPlayerForm.Fade.cs
+                    return;
+                }
                 _ = StopPlayerTask(player);
             }
         }
@@ -2967,6 +3012,7 @@ namespace SwewolfMediaPlayer
             else if (trkVolume.Value == 0)
             {
                 trkVolume.Value = trkVolume.Maximum;
+                CancelFade();
                 _player.Volume = trkVolume.Value;
                 SetMuted(false);
                 ShowVolumeTip();
@@ -2984,6 +3030,7 @@ namespace SwewolfMediaPlayer
                 return;
             }
 
+            CancelFade();   // the slider decides now (MediaPlayerForm.Fade.cs)
             _player.Volume = trkVolume.Value;
             SetMuted(trkVolume.Value == 0);
             ShowVolumeTip();

@@ -17,6 +17,7 @@
 //   2026-11-26  Folder for Saved IPTV Playlists (Open a Media File group); the groups scroll when the window would be taller than the screen.
 //   2026-12-04  Folder for Saved IPTV Lists (was Playlists).
 //   2026-10-26  "Turn On Subtitles When a Video Opens" (the default for videos with no choice of their own) in the Player group.
+//   2026-12-06  Fade group: the master switch (also in the player's Control Panel), closing the window, switching tracks, switching channels, video too.
 
 namespace SwewolfMediaPlayer
 {
@@ -33,7 +34,7 @@ namespace SwewolfMediaPlayer
             // The groups sit in a panel that scrolls when they do not fit on the screen; OK and Cancel stay at the bottom.
             _scroll = new Panel { AutoScroll = true, Location = Point.Empty };
             SuspendLayout();
-            foreach (Control group in new Control[] { grpPlayer, grpOpen, grpResume, grpFrames, grpUpdate })
+            foreach (Control group in new Control[] { grpPlayer, grpFade, grpOpen, grpResume, grpFrames, grpUpdate })
             {
                 _scroll.Controls.Add(group);
             }
@@ -107,7 +108,8 @@ namespace SwewolfMediaPlayer
                 y += 30;
             }
 
-            grpOpen.Top = grpPlayer.Bottom + 12;
+            grpFade.Top = grpPlayer.Bottom + 12;
+            grpOpen.Top = grpFade.Bottom + 12;
             grpResume.Top = grpOpen.Bottom + 12;
             grpResume.Height = y + 6;
             grpFrames.Top = grpResume.Bottom + 12;
@@ -139,6 +141,12 @@ namespace SwewolfMediaPlayer
             chkChapterMarks.Checked = settings.ShowChapterMarks;
             chkShowSubtitles.Checked = settings.ShowSubtitles;
             chkTrackMenus.Checked = settings.TrackMenusOnlyWithChoice;
+            chkFadeEnabled.Checked = settings.FadeEnabled;
+            chkFadeClose.Checked = settings.FadeOnClose;
+            chkFadeTrack.Checked = settings.FadeOnTrackSwitch;
+            chkFadeChannel.Checked = settings.FadeOnChannelSwitch;
+            chkFadeVideo.Checked = settings.FadeVideo;
+            ShowFadeOptions();
             cboNewVersionCheck.SelectedItem = settings.CheckForUpdatesOnStartup ? "Yes" : "No";
             txtFramesFolder.Text = settings.SaveFramesFolder ?? "";
             txtOpenFolder.Text = settings.MediaStartFolder ?? "";
@@ -152,6 +160,17 @@ namespace SwewolfMediaPlayer
             cboAudioMode.SelectedIndex = Math.Clamp(settings.ResumeAudioMode, 0, 1);
             nudRewind.Value = Math.Clamp(settings.ResumeRewindSeconds, (int)nudRewind.Minimum, (int)nudRewind.Maximum);
             nudAudioMinutes.Value = Math.Clamp(settings.ResumeAudioMinMinutes, (int)nudAudioMinutes.Minimum, (int)nudAudioMinutes.Maximum);
+        }
+
+        // The four options under the master switch only count while it is on: they are greyed out otherwise.
+        private void chkFadeEnabled_CheckedChanged(object? sender, EventArgs e)
+        {
+            ShowFadeOptions();
+        }
+
+        private void ShowFadeOptions()
+        {
+            chkFadeClose.Enabled = chkFadeTrack.Enabled = chkFadeChannel.Enabled = chkFadeVideo.Enabled = chkFadeEnabled.Checked;
         }
 
         // The number of minutes only matters for "Resume Audio Files": otherwise it is not shown.
@@ -174,6 +193,11 @@ namespace SwewolfMediaPlayer
             settings.ShowChapterMarks = chkChapterMarks.Checked;
             settings.ShowSubtitles = chkShowSubtitles.Checked;
             settings.TrackMenusOnlyWithChoice = chkTrackMenus.Checked;
+            settings.FadeEnabled = chkFadeEnabled.Checked;
+            settings.FadeOnClose = chkFadeClose.Checked;
+            settings.FadeOnTrackSwitch = chkFadeTrack.Checked;
+            settings.FadeOnChannelSwitch = chkFadeChannel.Checked;
+            settings.FadeVideo = chkFadeVideo.Checked;
             settings.CheckForUpdatesOnStartup = cboNewVersionCheck.SelectedItem?.ToString() != "No";
             settings.SaveFramesFolder = txtFramesFolder.Text.Trim().Trim('"');
             settings.MediaStartFolder = txtOpenFolder.Text.Trim().Trim('"');

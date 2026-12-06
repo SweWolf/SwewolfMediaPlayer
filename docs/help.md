@@ -13,6 +13,7 @@ frame as a picture.
   - [The Right-Click Menu](#the-right-click-menu)
   - [Full Screen](#full-screen)
   - [When the Media File Ends](#when-the-media-file-ends)
+  - [Fading the Sound](#fading-the-sound)
 - [Frame Stepping and Saving Frames](#frame-stepping-and-saving-frames)
 - [Trim, Remove and Split](#trim-remove-and-split)
 - [Resuming Where You Stopped](#resuming-where-you-stopped)
@@ -155,6 +156,26 @@ the Playlist Ends**). The choices are:
 
 The choice is remembered. A player that was started with a file (for example from SweWolf File
 Explorer) always closes at the end, and does not save that choice.
+
+### Fading the Sound
+
+(new in version 1.2.0) So that the sound does not stop with a hard cut, the player fades it for a
+very short time:
+
+- **Pause**, **Stop** and closing the window fade the sound out (about a quarter of a second).
+- **Play** after a **Pause** fades the sound in (a little faster).
+- Starting something new never fades in: a new file, or **Play** after **Stop**, starts at full
+  volume.
+
+It works the same from the buttons, the keyboard and the media keys. If you press **Play** while a
+**Pause** or **Stop** is still fading out, the sound turns around from where it is and the
+playback goes on.
+
+The **Control Panel** has a check box, **Fade on pause, stop and resume**, to turn it all on or off. It is on by
+default. The same check box is in **Tools > Settings** (group **Fade**), which also lets you choose
+when the fade is used: when closing the window, when switching tracks (Next, Previous, or another
+file from a playlist or SweWolf File Explorer), when switching channels, and for video. Moving the volume slider
+during a fade ends it, and the slider decides. There is no fade while the sound is muted.
 
 ## Frame Stepping and Saving Frames
 
@@ -437,6 +458,18 @@ bookmark of a video opens the video from the beginning.
   **Side of the Tune and Channel Lists**: see [Music](#music). A player that is already open keeps
   its old look until it is opened again.
 - **Seconds to Show a Playlist Error**: see [Playlists](#playlists).
+
+### Fade
+
+(new in version 1.2.0) See [Fading the Sound](#fading-the-sound).
+
+- **Fade on pause, stop and resume**: the master switch. It is the same check box as in the
+  **Control Panel**. The four options below only count while it is on.
+- **Fade when closing the window**: the sound fades out first, then the window closes. On by default.
+- **Fade when switching tracks**: Next, Previous, or another file while something plays. Off by
+  default, because the next file starts a fraction of a second later.
+- **Fade when switching channels**: choosing another channel in the channel list. Off by default.
+- **Fade for video too**: untick it to fade only audio files. On by default.
 
 ### Open a Media File
 
