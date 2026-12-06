@@ -18,6 +18,7 @@
 //   2026-12-04  Folder for Saved IPTV Lists (was Playlists).
 //   2026-10-26  "Turn On Subtitles When a Video Opens" (the default for videos with no choice of their own) in the Player group.
 //   2026-12-06  Fade group: the master switch (also in the player's Control Panel), closing the window, switching tracks, switching channels, video too.
+//   2026-12-06  Fade-out length and Fade-in length (Short / Medium / Long).
 
 namespace SwewolfMediaPlayer
 {
@@ -146,6 +147,8 @@ namespace SwewolfMediaPlayer
             chkFadeTrack.Checked = settings.FadeOnTrackSwitch;
             chkFadeChannel.Checked = settings.FadeOnChannelSwitch;
             chkFadeVideo.Checked = settings.FadeVideo;
+            cboFadeOut.SelectedIndex = Math.Clamp(settings.FadeOutLength, 0, cboFadeOut.Items.Count - 1);
+            cboFadeIn.SelectedIndex = Math.Clamp(settings.FadeInLength, 0, cboFadeIn.Items.Count - 1);
             ShowFadeOptions();
             cboNewVersionCheck.SelectedItem = settings.CheckForUpdatesOnStartup ? "Yes" : "No";
             txtFramesFolder.Text = settings.SaveFramesFolder ?? "";
@@ -171,6 +174,7 @@ namespace SwewolfMediaPlayer
         private void ShowFadeOptions()
         {
             chkFadeClose.Enabled = chkFadeTrack.Enabled = chkFadeChannel.Enabled = chkFadeVideo.Enabled = chkFadeEnabled.Checked;
+            lblFadeOut.Enabled = cboFadeOut.Enabled = lblFadeIn.Enabled = cboFadeIn.Enabled = chkFadeEnabled.Checked;
         }
 
         // The number of minutes only matters for "Resume Audio Files": otherwise it is not shown.
@@ -198,6 +202,8 @@ namespace SwewolfMediaPlayer
             settings.FadeOnTrackSwitch = chkFadeTrack.Checked;
             settings.FadeOnChannelSwitch = chkFadeChannel.Checked;
             settings.FadeVideo = chkFadeVideo.Checked;
+            settings.FadeOutLength = Math.Max(0, cboFadeOut.SelectedIndex);
+            settings.FadeInLength = Math.Max(0, cboFadeIn.SelectedIndex);
             settings.CheckForUpdatesOnStartup = cboNewVersionCheck.SelectedItem?.ToString() != "No";
             settings.SaveFramesFolder = txtFramesFolder.Text.Trim().Trim('"');
             settings.MediaStartFolder = txtOpenFolder.Text.Trim().Trim('"');

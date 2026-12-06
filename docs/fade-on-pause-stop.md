@@ -39,6 +39,13 @@ the same.
 - **Video is included by default** (the user considered a hard cut for movies and a fade for music videos, then chose
   on-by-default for video too and will test it). The "Fade for video too" setting lets anyone limit the fade to audio.
 
+## Update 2026-12-06: the lengths became settings
+
+The user tested the fade, kept it, and asked for the lengths to be configurable, separately for out and in: Short / Medium / Long
+in the Settings Fade group (`FadeOutLength`, `FadeInLength`). Out: 0.25 / 0.6 / 1 s. In: 0.15 / 0.5 / 1 s. Short is the default (the old
+values). The times are the arrays `FadeOutTimesMs` and `FadeInTimesMs` in `MediaPlayerForm.Fade.cs`. This replaces "durations are
+hard-coded" below. Not tested in a running player yet (the Settings window was checked).
+
 ## Settings
 
 The master switch is the **same setting in two places**, bound to one stored value, so both controls always agree.

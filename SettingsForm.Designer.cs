@@ -33,6 +33,10 @@ namespace SwewolfMediaPlayer
             chkFadeTrack = new CheckBox();
             chkFadeChannel = new CheckBox();
             chkFadeVideo = new CheckBox();
+            lblFadeOut = new Label();
+            cboFadeOut = new ComboBox();
+            lblFadeIn = new Label();
+            cboFadeIn = new ComboBox();
             grpOpen = new GroupBox();
             lblOpenFolder = new Label();
             txtOpenFolder = new TextBox();
@@ -243,9 +247,13 @@ namespace SwewolfMediaPlayer
             grpFade.Controls.Add(chkFadeTrack);
             grpFade.Controls.Add(chkFadeChannel);
             grpFade.Controls.Add(chkFadeVideo);
+            grpFade.Controls.Add(lblFadeOut);
+            grpFade.Controls.Add(cboFadeOut);
+            grpFade.Controls.Add(lblFadeIn);
+            grpFade.Controls.Add(cboFadeIn);
             grpFade.Location = new Point(12, 396);
             grpFade.Name = "grpFade";
-            grpFade.Size = new Size(360, 158);
+            grpFade.Size = new Size(360, 224);
             grpFade.TabIndex = 1;
             grpFade.TabStop = false;
             grpFade.Text = "Fade";
@@ -305,6 +313,44 @@ namespace SwewolfMediaPlayer
             chkFadeVideo.Text = "Fade for video too";
             toolTip.SetToolTip(chkFadeVideo, "Also fade the sound of videos and channels.\r\nWhen this is off, only audio files fade.");
             chkFadeVideo.UseVisualStyleBackColor = true;
+            //
+            // lblFadeOut
+            //
+            lblFadeOut.AutoSize = true;
+            lblFadeOut.Location = new Point(10, 164);
+            lblFadeOut.Name = "lblFadeOut";
+            lblFadeOut.TabIndex = 5;
+            lblFadeOut.Text = "Fade-out length";
+            //
+            // cboFadeOut
+            //
+            cboFadeOut.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboFadeOut.FormattingEnabled = true;
+            cboFadeOut.Items.AddRange(new object[] { "Short (0.25 s)", "Medium (0.6 s)", "Long (1 s)" });
+            cboFadeOut.Location = new Point(10, 182);
+            cboFadeOut.Name = "cboFadeOut";
+            cboFadeOut.Size = new Size(160, 23);
+            cboFadeOut.TabIndex = 6;
+            toolTip.SetToolTip(cboFadeOut, "How long the sound takes to fade out when you pause, stop\r\nor close (and switch, if that is on above).");
+            //
+            // lblFadeIn
+            //
+            lblFadeIn.AutoSize = true;
+            lblFadeIn.Location = new Point(190, 164);
+            lblFadeIn.Name = "lblFadeIn";
+            lblFadeIn.TabIndex = 7;
+            lblFadeIn.Text = "Fade-in length";
+            //
+            // cboFadeIn
+            //
+            cboFadeIn.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboFadeIn.FormattingEnabled = true;
+            cboFadeIn.Items.AddRange(new object[] { "Short (0.15 s)", "Medium (0.5 s)", "Long (1 s)" });
+            cboFadeIn.Location = new Point(190, 182);
+            cboFadeIn.Name = "cboFadeIn";
+            cboFadeIn.Size = new Size(160, 23);
+            cboFadeIn.TabIndex = 8;
+            toolTip.SetToolTip(cboFadeIn, "How long the sound takes to fade in when you resume after a pause.");
             //
             // grpOpen
             //
@@ -677,6 +723,10 @@ namespace SwewolfMediaPlayer
         private CheckBox chkFadeTrack;
         private CheckBox chkFadeChannel;
         private CheckBox chkFadeVideo;
+        private Label lblFadeOut;
+        private ComboBox cboFadeOut;
+        private Label lblFadeIn;
+        private ComboBox cboFadeIn;
         private Label lblNoticeSeconds;
         private NumericUpDown nudNoticeSeconds;
         private GroupBox grpOpen;

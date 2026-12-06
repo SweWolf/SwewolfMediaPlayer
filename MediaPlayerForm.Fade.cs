@@ -13,6 +13,7 @@
 //
 // History:
 //   2026-12-06  First version: pause, resume, Stop, close, and track / channel switch (OpenAnotherAsync) with the settings of the Fade group.
+//   2026-12-06  The lengths are settings: Short / Medium / Long, separately for fading out and in (FadeOutTimesMs, FadeInTimesMs).
 
 using System.Diagnostics;
 using LibVLCSharp.Shared;
@@ -31,8 +32,13 @@ namespace SwewolfMediaPlayer
 
     public partial class MediaPlayerForm
     {
-        private const int FadeOutMs = 250;           // a full fade-out, from the slider volume to silence
-        private const int FadeInMs = 150;            // a full fade-in; a little shorter, so a resume does not feel late
+        // The time of a full fade (slider volume to silence and back) for Short / Medium / Long, chosen in Tools > Settings, separately for out and in.
+        // Short is a little shorter in: a slow fade-in feels like lag, because the user waits to hear the sound. Long is one second for both.
+        internal static readonly int[] FadeOutTimesMs = { 250, 600, 1000 };
+        internal static readonly int[] FadeInTimesMs = { 150, 500, 1000 };
+
+        private static int FadeOutMs => FadeOutTimesMs[Math.Clamp(AppSettings.Current().FadeOutLength, 0, FadeOutTimesMs.Length - 1)];
+        private static int FadeInMs => FadeInTimesMs[Math.Clamp(AppSettings.Current().FadeInLength, 0, FadeInTimesMs.Length - 1)];
         private const int FadeRestoreDelayMs = 120;  // after a pause the volume stays down this long, while LibVLC really pauses
 
         private enum PendingFade

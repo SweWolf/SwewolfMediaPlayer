@@ -174,7 +174,8 @@ playback goes on.
 The **Control Panel** has a check box, **Fade on pause, stop and resume**, to turn it all on or off. It is on by
 default. The same check box is in **Tools > Settings** (group **Fade**), which also lets you choose
 when the fade is used: when closing the window, when switching tracks (Next, Previous, or another
-file from a playlist or SweWolf File Explorer), when switching channels, and for video. Moving the volume slider
+file from a playlist or SweWolf File Explorer), when switching channels, and for video, and how long
+the fade-out and the fade-in take (**Short**, **Medium** or **Long**). Moving the volume slider
 during a fade ends it, and the slider decides. There is no fade while the sound is muted.
 
 ## Frame Stepping and Saving Frames
@@ -470,6 +471,9 @@ bookmark of a video opens the video from the beginning.
   default, because the next file starts a fraction of a second later.
 - **Fade when switching channels**: choosing another channel in the channel list. Off by default.
 - **Fade for video too**: untick it to fade only audio files. On by default.
+- **Fade-out length** and **Fade-in length**: **Short**, **Medium** or **Long**, chosen separately.
+  Fading out takes 0.25, 0.6 or 1 second; fading in takes 0.15, 0.5 or 1 second. **Short** is the
+  default.
 
 ### Open a Media File
 
