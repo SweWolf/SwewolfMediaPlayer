@@ -34,7 +34,7 @@ namespace SwewolfMediaPlayer
                 TabStop = false,
                 UseVisualStyleBackColor = false,
             };
-            toolTip.SetToolTip(btnBookmark, "Add Bookmark at This Point (Ctrl+D)");
+            toolTip.SetToolTip(btnBookmark, "Add bookmark at this point (Ctrl+D)");
             btnBookmark.Click += (_, _) => AddBookmark();
             pnlControls.Controls.Add(btnBookmark);
             LayoutControlBar();
@@ -235,7 +235,7 @@ namespace SwewolfMediaPlayer
             int buttonsTop = startPointText == null ? 68 : 106;
             using var dialog = new Form
             {
-                Text = "Add Bookmark",
+                Text = "Add bookmark",
                 FormBorderStyle = FormBorderStyle.FixedDialog,
                 StartPosition = FormStartPosition.CenterParent,
                 MaximizeBox = false,

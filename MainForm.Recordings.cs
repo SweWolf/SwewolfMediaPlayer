@@ -84,8 +84,8 @@ namespace SwewolfMediaPlayer
             }
 
             items.Add(new ToolStripSeparator());
-            items.Add(new ToolStripMenuItem("All Recordings", null, (_, _) => ShowAllRecordings()));
-            items.Add(new ToolStripMenuItem("Clear List", null, (_, _) => ClearRecordingList()));
+            items.Add(new ToolStripMenuItem("All recordings", null, (_, _) => ShowAllRecordings()));
+            items.Add(new ToolStripMenuItem("Clear list", null, (_, _) => ClearRecordingList()));
         }
 
         private void OpenRecording(RecordingEntry entry)

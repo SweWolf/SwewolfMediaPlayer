@@ -2156,8 +2156,8 @@ namespace SwewolfMediaPlayer
             {
                 using var dialog = new SaveFileDialog
                 {
-                    Title = asPreviewPicture ? "Set as Preview Picture" : "Save Frame as PNG",
-                    Filter = "PNG Image|*.png",
+                    Title = asPreviewPicture ? "Set as preview picture" : "Save frame as PNG",
+                    Filter = "PNG image|*.png",
                     DefaultExt = "png",
                     FileName = suggested,
                     InitialDirectory = asPreviewPicture ? folder : _lastSaveFolder ?? DefaultFramesFolder(createIfMissing: true) ?? (_isStream ? null : folder),
@@ -2429,8 +2429,8 @@ namespace SwewolfMediaPlayer
             {
                 using var dialog = new SaveFileDialog
                 {
-                    Title = "Save Cover Art as PNG",
-                    Filter = "PNG Image|*.png",
+                    Title = "Save cover art as PNG",
+                    Filter = "PNG image|*.png",
                     DefaultExt = "png",
                     FileName = suggested,
                     InitialDirectory = _lastSaveFolder ?? DefaultFramesFolder(createIfMissing: true) ?? Path.GetDirectoryName(Path.GetFullPath(_filePath)),
@@ -2799,7 +2799,7 @@ namespace SwewolfMediaPlayer
 
             menuVideo.Items.Clear();
 
-            ToolStripMenuItem audio = new("Audio Track");
+            ToolStripMenuItem audio = new("Audio track");
             int currentAudio = player.AudioTrack;
             foreach (TrackDescription track in player.AudioTrackDescription.Where(t => t.Id >= 0))
             {
@@ -2815,7 +2815,7 @@ namespace SwewolfMediaPlayer
             }
 
             // A file with several pictures (angles, e.g. an MKV with two video streams); the order is the one of VLC: audio, video, subtitle.
-            ToolStripMenuItem video = new("Video Track");
+            ToolStripMenuItem video = new("Video track");
             int currentVideo = player.VideoTrack;
             foreach (TrackDescription track in player.VideoTrackDescription.Where(t => t.Id >= 0))
             {
@@ -2828,7 +2828,7 @@ namespace SwewolfMediaPlayer
                 menuVideo.Items.Add(video);
             }
 
-            ToolStripMenuItem subtitles = new("Subtitle Track");
+            ToolStripMenuItem subtitles = new("Subtitle track");
             int currentSpu = player.Spu;
             subtitles.DropDownItems.Add(TrackItem("Disable", currentSpu < 0, () => ChooseSubtitle(-1)));
             foreach (TrackDescription track in player.SpuDescription.Where(t => t.Id >= 0))

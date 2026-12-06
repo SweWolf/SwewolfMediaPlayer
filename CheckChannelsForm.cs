@@ -52,7 +52,7 @@ namespace SwewolfMediaPlayer
         {
             _listUrl = listUrl;
             ListName = listName;
-            Text = "Check Channels: " + listName;
+            Text = "Check channels: " + listName;
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             MinimizeBox = false;
@@ -85,10 +85,10 @@ namespace SwewolfMediaPlayer
             barHost.Controls.Add(_bar);
             _bar.Dock = DockStyle.Fill;
 
-            _chkAgain.Text = "Check Again Channels Checked in the Last 24 Hours";
+            _chkAgain.Text = "Check again channels checked in the last 24 hours";
             _chkAgain.AutoSize = true;
             _chkAgain.Location = new Point(12, 6);
-            _chkHidden.Text = "Check the Hidden Channels Instead";
+            _chkHidden.Text = "Check the hidden channels instead";
             _chkHidden.AutoSize = true;
             _chkHidden.Location = new Point(12, 32);
             var checkHost = new Panel { Dock = DockStyle.Top, Height = 58 };
@@ -99,7 +99,7 @@ namespace SwewolfMediaPlayer
                 _chkAgain.Enabled = !_chkHidden.Checked;
                 if (!_btnHide.Enabled)
                 {
-                    _btnHide.Text = _chkHidden.Checked ? "Bring Back Channels That Work" : "Hide Channels That Failed";
+                    _btnHide.Text = _chkHidden.Checked ? "Bring back channels that work" : "Hide channels that failed";
                 }
             };
             new ToolTip().SetToolTip(_chkHidden, "Asks only the channels you have hidden.\n" +
@@ -108,8 +108,8 @@ namespace SwewolfMediaPlayer
 
             _btnStart.Text = "Start";
             _btnStop.Text = "Stop";
-            _btnHide.Text = "Hide Channels That Failed";
-            _btnLong.Text = "Hide Long-Failing Channels";
+            _btnHide.Text = "Hide channels that failed";
+            _btnLong.Text = "Hide long-failing channels";
             new ToolTip().SetToolTip(_btnLong, "Hides the channels that have not answered for 14 days or more.\n" +
                 "The checks and your own clicks have not found them working\n" +
                 "since the day they started to fail, at least 14 days ago.");
@@ -257,7 +257,7 @@ namespace SwewolfMediaPlayer
             _bar.Maximum = Math.Max(1, _todo);
             _bar.Value = 0;
             _btnHide.Enabled = false;
-            _btnHide.Text = _hiddenRun ? "Bring Back Channels That Work" : "Hide Channels That Failed";
+            _btnHide.Text = _hiddenRun ? "Bring back channels that work" : "Hide channels that failed";
             if (_todo == 0 && _hiddenRun)
             {
                 _lblStatus.Text = "None of the hidden channels can be checked here: there are none in this list, or they are geo-blocked.";
@@ -427,7 +427,7 @@ namespace SwewolfMediaPlayer
 
             public UnhideForm(List<(string Url, string Name)> items)
             {
-                Text = "Bring Back Channels";
+                Text = "Bring back channels";
                 FormBorderStyle = FormBorderStyle.Sizable;
                 MinimizeBox = false;
                 MaximizeBox = false;
@@ -450,9 +450,9 @@ namespace SwewolfMediaPlayer
                     Padding = new Padding(12, 10, 12, 0),
                     Text = $"{items.Count:N0} hidden channels answer again. Tick the ones to bring back.",
                 };
-                var all = new Button { Text = "Select All", AutoSize = true, MinimumSize = new Size(80, 28) };
-                var none = new Button { Text = "Select None", AutoSize = true, MinimumSize = new Size(80, 28) };
-                var ok = new Button { Text = "Bring Back", AutoSize = true, MinimumSize = new Size(80, 28), DialogResult = DialogResult.OK };
+                var all = new Button { Text = "Select all", AutoSize = true, MinimumSize = new Size(80, 28) };
+                var none = new Button { Text = "Select none", AutoSize = true, MinimumSize = new Size(80, 28) };
+                var ok = new Button { Text = "Bring back", AutoSize = true, MinimumSize = new Size(80, 28), DialogResult = DialogResult.OK };
                 var cancel = new Button { Text = "Cancel", AutoSize = true, MinimumSize = new Size(80, 28), DialogResult = DialogResult.Cancel };
                 all.Click += (_, _) => SetAll(true);
                 none.Click += (_, _) => SetAll(false);
@@ -510,7 +510,7 @@ namespace SwewolfMediaPlayer
                 return;
             }
             if (MessageBox.Show(this, $"Hide the {urls.Count:N0} channels that have not answered for 14 days or more?\n\n" +
-                "You can find them again in the Hidden Channels group (open channel lists show the change the next time they are opened).",
+                "You can find them again in the Hidden channels group (open channel lists show the change the next time they are opened).",
                 MainForm.AppName, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
             {
                 return;
@@ -528,7 +528,7 @@ namespace SwewolfMediaPlayer
                 return;
             }
             if (MessageBox.Show(this, $"Hide the {urls.Count:N0} channels that did not answer?\n\nSome of them may still work in the player. " +
-                "You can find them again in the Hidden Channels group (open channel lists show the change the next time they are opened).",
+                "You can find them again in the Hidden channels group (open channel lists show the change the next time they are opened).",
                 MainForm.AppName, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
             {
                 return;

@@ -36,7 +36,7 @@ namespace SwewolfMediaPlayer
             };
             var close = new CloseXButton { Dock = DockStyle.Right, Width = LogicalToDeviceUnits(46) };
             close.Click += (s, e) => Close();
-            toolTip.SetToolTip(close, "Close Player");
+            toolTip.SetToolTip(close, "Close player");
 
             _pnlTitleBar = new Panel { Height = LogicalToDeviceUnits(32), BackColor = dark, Visible = false };
             _pnlTitleBar.Controls.Add(_lblTitleBar);   // the filling control first, then the one docked to the right

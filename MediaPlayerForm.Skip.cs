@@ -51,8 +51,8 @@ namespace SwewolfMediaPlayer
             }
             bool audio = !string.IsNullOrEmpty(_filePath) && IsAudioFile(_filePath);
             string length = audio ? "30 Seconds" : "1 Minute";
-            toolTip.SetToolTip(btnSkipBack, $"Skip Back {length}.\r\n" + (audio ? "Hold down to scan back through the music." : "Hold down to rewind fast."));
-            toolTip.SetToolTip(btnSkipForward, $"Skip Ahead {length}.\r\n" + (audio ? "Hold down to scan ahead through the music." : "Hold down to play fast (10x) without sound."));
+            toolTip.SetToolTip(btnSkipBack, $"Skip back {length}.\r\n" + (audio ? "Hold down to scan back through the music." : "Hold down to rewind fast."));
+            toolTip.SetToolTip(btnSkipForward, $"Skip ahead {length}.\r\n" + (audio ? "Hold down to scan ahead through the music." : "Hold down to play fast (10x) without sound."));
         }
 
         // The same position that Save Frame uses.

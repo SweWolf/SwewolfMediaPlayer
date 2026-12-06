@@ -26,7 +26,7 @@ namespace SwewolfMediaPlayer
         public RecordingsForm(Action<string> play)
         {
             _play = play;
-            Text = "All Recordings";
+            Text = "All recordings";
             Icon = Program.LoadIcon();
             StartPosition = FormStartPosition.CenterParent;
             Size = new Size(1040, 480);
@@ -56,7 +56,7 @@ namespace SwewolfMediaPlayer
             AddColumn("Size", 80);
             AddColumn("Status", 80);
             AddColumn("Folder", 200);
-            AddColumn("Source Address", 200);
+            AddColumn("Source address", 200);
             _grid.Columns[ColFolder].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
             _grid.Columns[ColLength].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
             _grid.Columns[ColSize].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
@@ -80,10 +80,10 @@ namespace SwewolfMediaPlayer
             var bottom = new Panel { Dock = DockStyle.Bottom, Height = 52, BackColor = Color.FromArgb(43, 43, 43), Padding = new Padding(10, 10, 10, 10) };
             var left = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.LeftToRight, WrapContents = false, AutoSize = false };
             SetupButton(_btnPlay, "Play", "Play the recording in a player window (or double-click it).", PlaySelected);
-            SetupButton(_btnFolder, "Open Folder", "Show the file in Windows Explorer.", OpenFolder);
-            SetupButton(_btnFind, "Find File...", "The file is not where it was recorded: choose where it is now.", FindFile);
-            SetupButton(_btnCopy, "Copy Source Address", "Copy the address of the stream that was recorded.", CopySource);
-            SetupButton(_btnRemove, "Remove from List", "Take the recording out of this list. The file itself is not deleted.", RemoveSelected);
+            SetupButton(_btnFolder, "Open folder", "Show the file in Windows Explorer.", OpenFolder);
+            SetupButton(_btnFind, "Find file...", "The file is not where it was recorded: choose where it is now.", FindFile);
+            SetupButton(_btnCopy, "Copy source address", "Copy the address of the stream that was recorded.", CopySource);
+            SetupButton(_btnRemove, "Remove from list", "Take the recording out of this list. The file itself is not deleted.", RemoveSelected);
             foreach (Button b in new[] { _btnPlay, _btnFolder, _btnFind, _btnCopy, _btnRemove })
             {
                 left.Controls.Add(b);
@@ -234,7 +234,7 @@ namespace SwewolfMediaPlayer
             string? path = RecordingStore.Locate(entry);
             if (path == null)
             {
-                MessageBox.Show(this, $"The recording was not found:\n{entry.Path}\n\nIt may have been moved, renamed or deleted. Use Find File to point at it.", MainForm.AppName,
+                MessageBox.Show(this, $"The recording was not found:\n{entry.Path}\n\nIt may have been moved, renamed or deleted. Use Find file to point at it.", MainForm.AppName,
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
@@ -273,8 +273,8 @@ namespace SwewolfMediaPlayer
             }
             using var dialog = new OpenFileDialog
             {
-                Title = "Find the Recording",
-                Filter = "Video Files|*.mp4;*.mkv;*.ts;*.mov;*.avi;*.webm|All Files|*.*",
+                Title = "Find the recording",
+                Filter = "Video files|*.mp4;*.mkv;*.ts;*.mov;*.avi;*.webm|All files|*.*",
                 FileName = Path.GetFileName(entry.Path),
             };
             string? folder = Path.GetDirectoryName(entry.Path);

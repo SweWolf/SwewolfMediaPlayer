@@ -44,9 +44,9 @@ namespace SwewolfMediaPlayer
         private bool ShowFavoriteStars => true;
         private HashSet<string> _favoriteUrls = new(StringComparer.OrdinalIgnoreCase);   // FavoriteChannels in memory, for drawing the rows
         private HashSet<string> _hiddenUrls = new(StringComparer.OrdinalIgnoreCase);   // HiddenChannels in memory
-        private const string HiddenGroupName = "Hidden Channels";   // the last item of the group drop-down, there only while a channel is hidden
+        private const string HiddenGroupName = "Hidden channels";   // the last item of the group drop-down, there only while a channel is hidden
         private const string FavoritesGroupName = "Favorites";   // first item after "All Groups": the channels the user marked
-        private const string RecentGroupName = "Recently Watched";   // second item of the group drop-down: the last 10 channels that played
+        private const string RecentGroupName = "Recently watched";   // second item of the group drop-down: the last 10 channels that played
         private int _baseCount;                        // the entries of the list itself; the favorites of other lists come after them in _channels
         private bool _userListMode;                   // the channels come from a file of the user's (shown as a playlist, see ShowChannelList)
         private string _channelListName = "";          // the file name of that list, for the panel header
@@ -127,7 +127,7 @@ namespace SwewolfMediaPlayer
             _slowLoadHint = false;
         }
 
-        // userList: the channels come from a file on the user's disk. The panel then says "Playlist", has no Hidden Channels group, and Hide
+        // userList: the channels come from a file on the user's disk. The panel then says "Playlist", has no Hidden channels group, and Hide
         // Channel only hides the row until the file is opened again (nothing is saved). Groups and favorites work as in every list.
         // The entries after _baseCount are favorites from other lists: only the Favorites group shows them.
         private void ShowChannelList(List<M3uEntry> entries, bool userList = false, string name = "")
@@ -157,7 +157,7 @@ namespace SwewolfMediaPlayer
             _channelGroupGap!.Visible = _channelGroups.Count > 1;
             _cboChannelGroup.BeginUpdate();
             _cboChannelGroup.Items.Clear();
-            _cboChannelGroup.Items.Add("All Groups");
+            _cboChannelGroup.Items.Add("All groups");
             _cboChannelGroup.Items.Add(FavoritesGroupName);
             _cboChannelGroup.Items.Add(RecentGroupName);
             foreach (string group in _channelGroups)
@@ -605,7 +605,7 @@ namespace SwewolfMediaPlayer
             string? url = null;   // the address of the row the menu was opened on
             M3uEntry? entry = null;   // and its channel (a favorite keeps all of it)
             var menu = new ContextMenuStrip();
-            var copy = new ToolStripMenuItem("Copy Stream Address");
+            var copy = new ToolStripMenuItem("Copy stream address");
             copy.Click += (_, _) =>
             {
                 if (url == null)
@@ -621,7 +621,7 @@ namespace SwewolfMediaPlayer
                     // Another program has the clipboard just now: nothing was copied.
                 }
             };
-            var favorite = new ToolStripMenuItem("Add to Favorites");
+            var favorite = new ToolStripMenuItem("Add to favorites");
             favorite.Click += (_, _) =>
             {
                 if (url == null || entry == null)
@@ -643,7 +643,7 @@ namespace SwewolfMediaPlayer
                 }
                 _lstChannels?.Invalidate();
             };
-            var hide = new ToolStripMenuItem("Hide Channel");
+            var hide = new ToolStripMenuItem("Hide channel");
             hide.Click += (_, _) =>
             {
                 if (url != null)
@@ -668,12 +668,12 @@ namespace SwewolfMediaPlayer
                 entry = _channels[index];
                 url = entry.Url;
                 copy.ToolTipText = url;
-                favorite.Text = FavoriteChannels.Contains(url) ? "Remove from Favorites" : "Add to Favorites";
+                favorite.Text = FavoriteChannels.Contains(url) ? "Remove from favorites" : "Add to favorites";
                 bool hidden = !_userListMode && HiddenChannels.Contains(url);
-                hide.Text = hidden ? "Unhide Channel" : "Hide Channel";
+                hide.Text = hidden ? "Unhide channel" : "Hide channel";
                 favorite.Visible = !hidden && !_playlistMode;   // a hidden channel is not shown in Favorites
                 hide.Visible = !_playlistMode;
-                copy.Text = _playlistMode ? "Copy File Path" : "Copy Stream Address";
+                copy.Text = _playlistMode ? "Copy file path" : "Copy stream address";
             };
             return menu;
         }
@@ -915,7 +915,7 @@ namespace SwewolfMediaPlayer
                     && !HiddenChannels.Contains(channel.Url))
                 {
                     DialogResult answer = MessageBox.Show(this,
-                        $"{channel.Name} has failed {history.FailCount} times in a row since {history.FailingSince:yyyy-MM-dd}.\n\nHide this channel?\nYou can find it again in the Hidden Channels group.",
+                        $"{channel.Name} has failed {history.FailCount} times in a row since {history.FailingSince:yyyy-MM-dd}.\n\nHide this channel?\nYou can find it again in the Hidden channels group.",
                         AppName, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
                     if (answer == DialogResult.Yes && !IsDisposed)
                     {
@@ -985,7 +985,7 @@ namespace SwewolfMediaPlayer
                 return;
             }
             bool shown = _channelListShown;
-            ToolStripMenuItem toggle = TrackItem(_playlistMode || _userListMode ? "Show Playlist" : "Show Channel List", shown, () => SetChannelListShown(!shown));
+            ToolStripMenuItem toggle = TrackItem(_playlistMode || _userListMode ? "Show playlist" : "Show channel list", shown, () => SetChannelListShown(!shown));
             toggle.ShortcutKeyDisplayString = "F8";
             menuVideo.Items.Add(toggle);
         }

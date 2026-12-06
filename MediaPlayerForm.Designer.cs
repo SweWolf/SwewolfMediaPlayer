@@ -126,7 +126,7 @@ namespace SwewolfMediaPlayer
             btnSaveFrame.Name = "btnSaveFrame";
             btnSaveFrame.Size = new Size(40, 32);
             btnSaveFrame.TabIndex = 2;
-            toolTip.SetToolTip(btnSaveFrame, "Save Frame as PNG (S)");
+            toolTip.SetToolTip(btnSaveFrame, "Save frame as PNG (S)");
             btnSaveFrame.UseVisualStyleBackColor = false;
             btnSaveFrame.Click += btnSaveFrame_Click;
             btnSaveFrame.ContextMenuStrip = menuSaveFrame;
@@ -157,7 +157,7 @@ namespace SwewolfMediaPlayer
             btnMore.Name = "btnMore";
             btnMore.Size = new Size(40, 32);
             btnMore.TabIndex = 7;
-            toolTip.SetToolTip(btnMore, "More Options");
+            toolTip.SetToolTip(btnMore, "More options");
             btnMore.UseVisualStyleBackColor = false;
             btnMore.Click += btnMore_Click;
             // 
@@ -279,7 +279,7 @@ namespace SwewolfMediaPlayer
             btnFineTune.Name = "btnFineTune";
             btnFineTune.Size = new Size(84, 25);
             btnFineTune.TabIndex = 7;
-            btnFineTune.Text = "Fine Tune";
+            btnFineTune.Text = "Fine tune";
             toolTip.SetToolTip(btnFineTune, "Move the time in the boxes that is nearest to the seek bar to the closest scene change within 3 seconds of it. Needs FFmpeg.");
             btnFineTune.UseVisualStyleBackColor = false;
             btnFineTune.Visible = false;
@@ -295,7 +295,7 @@ namespace SwewolfMediaPlayer
             btnQuickPreview.Name = "btnQuickPreview";
             btnQuickPreview.Size = new Size(108, 25);
             btnQuickPreview.TabIndex = 14;
-            btnQuickPreview.Text = "Quick Preview";
+            btnQuickPreview.Text = "Quick preview";
             toolTip.SetToolTip(btnQuickPreview, "Play only the places where something happens, a few seconds each. The file is not changed.");
             btnQuickPreview.UseVisualStyleBackColor = false;
             btnQuickPreview.Click += btnQuickPreview_Click;
@@ -364,7 +364,7 @@ namespace SwewolfMediaPlayer
             btnCloseTrim.Name = "btnCloseTrim";
             btnCloseTrim.Size = new Size(22, 20);
             btnCloseTrim.TabIndex = 17;
-            toolTip.SetToolTip(btnCloseTrim, "Close Trim");
+            toolTip.SetToolTip(btnCloseTrim, "Close trim");
             btnCloseTrim.UseVisualStyleBackColor = false;
             btnCloseTrim.Click += btnCloseTrim_Click;
             //
@@ -375,7 +375,7 @@ namespace SwewolfMediaPlayer
             btnCloseControlPanel.Name = "btnCloseControlPanel";
             btnCloseControlPanel.Size = new Size(22, 20);
             btnCloseControlPanel.TabIndex = 2;
-            toolTip.SetToolTip(btnCloseControlPanel, "Close Control Panel");
+            toolTip.SetToolTip(btnCloseControlPanel, "Close control panel");
             btnCloseControlPanel.UseVisualStyleBackColor = false;
             btnCloseControlPanel.Click += btnCloseControlPanel_Click;
             // 
@@ -474,7 +474,7 @@ namespace SwewolfMediaPlayer
             //
             mnuSetPreviewPicture.Name = "mnuSetPreviewPicture";
             mnuSetPreviewPicture.Size = new Size(209, 22);
-            mnuSetPreviewPicture.Text = "Set as Preview Picture...";
+            mnuSetPreviewPicture.Text = "Set as preview picture...";
             mnuSetPreviewPicture.Click += mnuSetPreviewPicture_Click;
             //
             // sepSaveFrame
@@ -486,7 +486,7 @@ namespace SwewolfMediaPlayer
             //
             mnuSaveWithoutAsking.Name = "mnuSaveWithoutAsking";
             mnuSaveWithoutAsking.Size = new Size(209, 22);
-            mnuSaveWithoutAsking.Text = "Save Without Asking for a Folder";
+            mnuSaveWithoutAsking.Text = "Save without asking for a folder";
             mnuSaveWithoutAsking.Click += mnuSaveWithoutAsking_Click;
             //
             // sepOpenFolder
@@ -498,21 +498,21 @@ namespace SwewolfMediaPlayer
             //
             mnuOpenFolder.Name = "mnuOpenFolder";
             mnuOpenFolder.Size = new Size(209, 22);
-            mnuOpenFolder.Text = "Open Folder";
+            mnuOpenFolder.Text = "Open folder";
             mnuOpenFolder.Click += mnuOpenFolder_Click;
             //
             // mnuShowTrim
             // 
             mnuShowTrim.Name = "mnuShowTrim";
             mnuShowTrim.Size = new Size(177, 22);
-            mnuShowTrim.Text = "Show Trim/Remove/Split";
+            mnuShowTrim.Text = "Show trim/remove/split";
             mnuShowTrim.Click += mnuShowTrim_Click;
             // 
             // mnuShowControlPanel
             // 
             mnuShowControlPanel.Name = "mnuShowControlPanel";
             mnuShowControlPanel.Size = new Size(177, 22);
-            mnuShowControlPanel.Text = "Control Panel";
+            mnuShowControlPanel.Text = "Control panel";
             mnuShowControlPanel.Click += mnuShowControlPanel_Click;
             // 
             // grpControlPanel
@@ -530,7 +530,7 @@ namespace SwewolfMediaPlayer
             grpControlPanel.Size = new Size(1178, 62);
             grpControlPanel.TabIndex = 3;
             grpControlPanel.TabStop = false;
-            grpControlPanel.Text = "Control Panel";
+            grpControlPanel.Text = "Control panel";
             grpControlPanel.Visible = false;
             // 
             // lblWhenEnds
@@ -540,7 +540,7 @@ namespace SwewolfMediaPlayer
             lblWhenEnds.Name = "lblWhenEnds";
             lblWhenEnds.Size = new Size(106, 15);
             lblWhenEnds.TabIndex = 0;
-            lblWhenEnds.Text = "When the Media File Ends";
+            lblWhenEnds.Text = "When the media file ends";
             // 
             // cboWhenEnds
             // 
@@ -562,7 +562,7 @@ namespace SwewolfMediaPlayer
             lblFrameStepping.Name = "lblFrameStepping";
             lblFrameStepping.Size = new Size(130, 15);
             lblFrameStepping.TabIndex = 2;
-            lblFrameStepping.Text = "Frame Stepping when Paused";
+            lblFrameStepping.Text = "Frame stepping when paused";
             //
             // cboFrameStepping
             //
@@ -616,7 +616,7 @@ namespace SwewolfMediaPlayer
             grpTrim.Size = new Size(1178, 96);
             grpTrim.TabIndex = 2;
             grpTrim.TabStop = false;
-            grpTrim.Text = "Trim/Remove/Split";
+            grpTrim.Text = "Trim/remove/split";
             grpTrim.Visible = false;
             // 
             // lblStartAt
@@ -670,7 +670,7 @@ namespace SwewolfMediaPlayer
             ForeColor = Color.FromArgb(230, 230, 230);
             Name = "MediaPlayerForm";
             StartPosition = FormStartPosition.CenterParent;
-            Text = "Media Player";
+            Text = "Media player";
             DragEnter += MediaPlayerForm_DragEnter;
             DragDrop += MediaPlayerForm_DragDrop;
             WindowState = FormWindowState.Maximized;

@@ -48,7 +48,7 @@ namespace SwewolfMediaPlayer
                 return;
             }
 
-            ToolStripMenuItem menu = new("Aspect Ratio");
+            ToolStripMenuItem menu = new("Aspect ratio");
             for (int i = 0; i < AspectRatios.Length; i++)
             {
                 int index = i;

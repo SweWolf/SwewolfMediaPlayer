@@ -40,7 +40,7 @@ namespace SwewolfMediaPlayer
             grpLocation.Size = new Size(356, 107);
             grpLocation.TabIndex = 0;
             grpLocation.TabStop = false;
-            grpLocation.Text = "Create Shortcut On";
+            grpLocation.Text = "Create shortcut on";
             //
             // chkDesktop
             //
@@ -59,7 +59,7 @@ namespace SwewolfMediaPlayer
             chkStartMenu.Location = new Point(15, 53);
             chkStartMenu.Name = "chkStartMenu";
             chkStartMenu.TabIndex = 1;
-            chkStartMenu.Text = "Start Menu (Programs)";
+            chkStartMenu.Text = "Start menu (Programs)";
             chkStartMenu.UseVisualStyleBackColor = true;
             //
             // chkSendTo
@@ -68,7 +68,7 @@ namespace SwewolfMediaPlayer
             chkSendTo.Location = new Point(15, 78);
             chkSendTo.Name = "chkSendTo";
             chkSendTo.TabIndex = 2;
-            chkSendTo.Text = "Send To Menu";
+            chkSendTo.Text = "Send to menu";
             chkSendTo.UseVisualStyleBackColor = true;
             //
             // grpFor
@@ -90,7 +90,7 @@ namespace SwewolfMediaPlayer
             rdoCurrentUser.Name = "rdoCurrentUser";
             rdoCurrentUser.TabIndex = 0;
             rdoCurrentUser.TabStop = true;
-            rdoCurrentUser.Text = "Current User Only";
+            rdoCurrentUser.Text = "Current user only";
             rdoCurrentUser.UseVisualStyleBackColor = true;
             //
             // rdoAllUsers
@@ -99,7 +99,7 @@ namespace SwewolfMediaPlayer
             rdoAllUsers.Location = new Point(15, 53);
             rdoAllUsers.Name = "rdoAllUsers";
             rdoAllUsers.TabIndex = 1;
-            rdoAllUsers.Text = "All Users (May Require Administrator Privileges)";
+            rdoAllUsers.Text = "All users (may require administrator privileges)";
             rdoAllUsers.UseVisualStyleBackColor = true;
             //
             // lblNote
@@ -118,7 +118,7 @@ namespace SwewolfMediaPlayer
             lblSendToNote.Location = new Point(12, 244);
             lblSendToNote.Name = "lblSendToNote";
             lblSendToNote.TabIndex = 3;
-            lblSendToNote.Text = "A Send To shortcut is always for the current user only.";
+            lblSendToNote.Text = "A Send to shortcut is always for the current user only.";
             //
             // btnOK
             //
@@ -158,7 +158,7 @@ namespace SwewolfMediaPlayer
             MinimizeBox = false;
             Name = "CreateShortcutForm";
             StartPosition = FormStartPosition.CenterParent;
-            Text = "Create Shortcut";
+            Text = "Create shortcut";
             grpLocation.ResumeLayout(false);
             grpLocation.PerformLayout();
             grpFor.ResumeLayout(false);

@@ -51,7 +51,7 @@ namespace SwewolfMediaPlayer
         {
             lblWhenEnds.SizeChanged += (_, _) => PositionEndCombo();
             PositionEndCombo();
-            cboWhenEnds.Items.AddRange(new object[] { "Show the Last Frame", "Show a Black Screen", "Repeat", "Close Player" });
+            cboWhenEnds.Items.AddRange(new object[] { "Show the last frame", "Show a black screen", "Repeat", "Close player" });
             _whenEnds = Enum.IsDefined((EndAction)_settings.WhenVideoEnds) ? (EndAction)_settings.WhenVideoEnds : EndAction.LastFrame;
             cboWhenEnds.SelectedIndex = (int)_whenEnds;
 

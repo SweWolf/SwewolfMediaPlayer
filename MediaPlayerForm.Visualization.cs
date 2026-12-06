@@ -24,10 +24,10 @@ namespace SwewolfMediaPlayer
             ("spectrum", "Spectrum", "visual", "spectrum"),
             ("scope", "Scope", "visual", "scope"),
             ("spectrometer", "Spectrometer", "visual", "spectrometer"),
-            ("vumeter", "VU Meter", "visual", "vuMeter"),
+            ("vumeter", "VU meter", "visual", "vuMeter"),
             ("goom", "Goom", "goom", null),
             ("projectm", "projectM", "projectm", null),
-            ("glspectrum", "3D Spectrum", "glspectrum", null),
+            ("glspectrum", "3D spectrum", "glspectrum", null),
         };
 
         private string _visualization = "none";   // the key of the one that is on in this window

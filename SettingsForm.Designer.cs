@@ -116,7 +116,7 @@ namespace SwewolfMediaPlayer
             chkStartFullScreen.Name = "chkStartFullScreen";
             chkStartFullScreen.Size = new Size(280, 19);
             chkStartFullScreen.TabIndex = 0;
-            chkStartFullScreen.Text = "Start Player in &Full Screen Mode for Video Files";
+            chkStartFullScreen.Text = "Start player in &full screen mode for video files";
             toolTip.SetToolTip(chkStartFullScreen, "Open every video file in full screen mode, whether it is opened\r\nfrom the main window or from the command line.\r\nAudio files never open in full screen mode.\r\nPress Esc to leave full screen mode.");
             chkStartFullScreen.UseVisualStyleBackColor = true;
             //
@@ -127,7 +127,7 @@ namespace SwewolfMediaPlayer
             chkSeekThumbnails.Name = "chkSeekThumbnails";
             chkSeekThumbnails.Size = new Size(240, 19);
             chkSeekThumbnails.TabIndex = 1;
-            chkSeekThumbnails.Text = "Show &Thumbnail Previews on the Seek Bar";
+            chkSeekThumbnails.Text = "Show &thumbnail previews on the seek bar";
             toolTip.SetToolTip(chkSeekThumbnails, "Show a small picture of the video at the pointer\r\nwhile you point at the seek bar. Video files only.\r\nIt needs FFmpeg (ffmpeg.exe in the program folder or in the PATH);\r\nwithout it nothing is shown.");
             chkSeekThumbnails.UseVisualStyleBackColor = true;
             //
@@ -138,7 +138,7 @@ namespace SwewolfMediaPlayer
             chkChapterMarks.Name = "chkChapterMarks";
             chkChapterMarks.Size = new Size(240, 19);
             chkChapterMarks.TabIndex = 2;
-            chkChapterMarks.Text = "Show Chapter &Marks on the Seek Bar";
+            chkChapterMarks.Text = "Show chapter &marks on the seek bar";
             toolTip.SetToolTip(chkChapterMarks, "Show a small triangle under the seek bar where each chapter\r\nof a file starts (files that have chapters, such as MKV, MP4 and DVD).");
             chkChapterMarks.UseVisualStyleBackColor = true;
             //
@@ -149,7 +149,7 @@ namespace SwewolfMediaPlayer
             chkShowSubtitles.Name = "chkShowSubtitles";
             chkShowSubtitles.Size = new Size(240, 19);
             chkShowSubtitles.TabIndex = 3;
-            chkShowSubtitles.Text = "Turn On Subtitles When a &Video Opens";
+            chkShowSubtitles.Text = "Turn on subtitles when a &video opens";
             toolTip.SetToolTip(chkShowSubtitles, "Show the subtitles of a video the first time you open it.\r\nA choice you make in the right-click menu (or with the C key)\r\nis remembered for that video and used instead.");
             chkShowSubtitles.UseVisualStyleBackColor = true;
             //
@@ -160,8 +160,8 @@ namespace SwewolfMediaPlayer
             chkTrackMenus.Name = "chkTrackMenus";
             chkTrackMenus.Size = new Size(300, 19);
             chkTrackMenus.TabIndex = 4;
-            chkTrackMenus.Text = "Show Track Menus Only When There Is a &Choice";
-            toolTip.SetToolTip(chkTrackMenus, "In the right-click menu, show Audio Track and Video Track\r\nonly for a file that has more than one of them, and\r\nSubtitle Track only for a file that has at least one\r\n(subtitles can also be turned off there).\r\nWhen this is off, the three menus are always shown,\r\nand greyed out when the file has none.");
+            chkTrackMenus.Text = "Show track menus only when there is a &choice";
+            toolTip.SetToolTip(chkTrackMenus, "In the right-click menu, show Audio track and Video track\r\nonly for a file that has more than one of them, and\r\nSubtitle track only for a file that has at least one\r\n(subtitles can also be turned off there).\r\nWhen this is off, the three menus are always shown,\r\nand greyed out when the file has none.");
             chkTrackMenus.UseVisualStyleBackColor = true;
             //
             // lblCoverSize
@@ -170,7 +170,7 @@ namespace SwewolfMediaPlayer
             lblCoverSize.Location = new Point(10, 158);
             lblCoverSize.Name = "lblCoverSize";
             lblCoverSize.TabIndex = 5;
-            lblCoverSize.Text = "Cover Picture Si&ze for Music Files";
+            lblCoverSize.Text = "Cover picture si&ze for music files";
             //
             // cboCoverSize
             //
@@ -189,7 +189,7 @@ namespace SwewolfMediaPlayer
             lblButtonLook.Location = new Point(10, 212);
             lblButtonLook.Name = "lblButtonLook";
             lblButtonLook.TabIndex = 7;
-            lblButtonLook.Text = "&Look of the Previous and Next Buttons";
+            lblButtonLook.Text = "&Look of the previous and next buttons";
             //
             // cboButtonLook
             //
@@ -208,7 +208,7 @@ namespace SwewolfMediaPlayer
             lblListSide.Location = new Point(10, 266);
             lblListSide.Name = "lblListSide";
             lblListSide.TabIndex = 9;
-            lblListSide.Text = "S&ide of the Tune and Channel Lists";
+            lblListSide.Text = "S&ide of the tune and channel lists";
             //
             // cboListSide
             //
@@ -227,7 +227,7 @@ namespace SwewolfMediaPlayer
             lblNoticeSeconds.Location = new Point(10, 318);
             lblNoticeSeconds.Name = "lblNoticeSeconds";
             lblNoticeSeconds.TabIndex = 11;
-            lblNoticeSeconds.Text = "Seconds to Show a Playlist Error";
+            lblNoticeSeconds.Text = "Seconds to show a playlist error";
             //
             // nudNoticeSeconds
             //
@@ -238,7 +238,7 @@ namespace SwewolfMediaPlayer
             nudNoticeSeconds.Size = new Size(60, 23);
             nudNoticeSeconds.TabIndex = 12;
             nudNoticeSeconds.Value = new decimal(new int[] { 10, 0, 0, 0 });
-            toolTip.SetToolTip(nudNoticeSeconds, "When an item of a playlist cannot be played (missing or damaged), a message tells why.\r\nThis many seconds later the next item starts by itself. Next or Skip Now does not wait.");
+            toolTip.SetToolTip(nudNoticeSeconds, "When an item of a playlist cannot be played (missing or damaged), a message tells why.\r\nThis many seconds later the next item starts by itself. Next or Skip now does not wait.");
             //
             // grpFade
             //
@@ -266,7 +266,7 @@ namespace SwewolfMediaPlayer
             chkFadeEnabled.Size = new Size(240, 19);
             chkFadeEnabled.TabIndex = 0;
             chkFadeEnabled.Text = "Fade on pause, stop and resume";
-            toolTip.SetToolTip(chkFadeEnabled, "A short fade-out when you pause or stop, and a short fade-in\r\nwhen you resume after a pause, so the sound does not\r\nstop with a hard cut. Starting a new file never fades in.\r\nThe same check box is in the Control Panel of the player.");
+            toolTip.SetToolTip(chkFadeEnabled, "A short fade-out when you pause or stop, and a short fade-in\r\nwhen you resume after a pause, so the sound does not\r\nstop with a hard cut. Starting a new file never fades in.\r\nThe same check box is in the Control panel of the player.");
             chkFadeEnabled.UseVisualStyleBackColor = true;
             chkFadeEnabled.CheckedChanged += chkFadeEnabled_CheckedChanged;
             //
@@ -367,7 +367,7 @@ namespace SwewolfMediaPlayer
             grpOpen.Size = new Size(360, 194);
             grpOpen.TabIndex = 2;
             grpOpen.TabStop = false;
-            grpOpen.Text = "Open a Media File";
+            grpOpen.Text = "Open a media file";
             //
             // lblOpenFolder
             //
@@ -375,7 +375,7 @@ namespace SwewolfMediaPlayer
             lblOpenFolder.Location = new Point(10, 28);
             lblOpenFolder.Name = "lblOpenFolder";
             lblOpenFolder.TabIndex = 0;
-            lblOpenFolder.Text = "Default Start Fol&der for Browsing";
+            lblOpenFolder.Text = "Default start fol&der for browsing";
             //
             // txtOpenFolder
             //
@@ -410,7 +410,7 @@ namespace SwewolfMediaPlayer
             lblPlaylistFolder.Location = new Point(10, 114);
             lblPlaylistFolder.Name = "lblPlaylistFolder";
             lblPlaylistFolder.TabIndex = 4;
-            lblPlaylistFolder.Text = "Folder for Saved I&PTV Lists";
+            lblPlaylistFolder.Text = "Folder for saved I&PTV lists";
             //
             // txtPlaylistFolder
             //
@@ -465,7 +465,7 @@ namespace SwewolfMediaPlayer
             lblResumeMode.Location = new Point(10, 28);
             lblResumeMode.Name = "lblResumeMode";
             lblResumeMode.TabIndex = 0;
-            lblResumeMode.Text = "&Resume Video Files";
+            lblResumeMode.Text = "&Resume video files";
             //
             // cboResumeMode
             //
@@ -485,7 +485,7 @@ namespace SwewolfMediaPlayer
             lblRewind.Location = new Point(10, 92);
             lblRewind.Name = "lblRewind";
             lblRewind.TabIndex = 2;
-            lblRewind.Text = "Move the Resume Point &Back by";
+            lblRewind.Text = "Move the resume point &back by";
             //
             // nudRewind
             //
@@ -511,7 +511,7 @@ namespace SwewolfMediaPlayer
             chkResumeAudio.Location = new Point(10, 130);
             chkResumeAudio.Name = "chkResumeAudio";
             chkResumeAudio.TabIndex = 5;
-            chkResumeAudio.Text = "Resume &Audio Files";
+            chkResumeAudio.Text = "Resume &audio files";
             chkResumeAudio.UseVisualStyleBackColor = true;
             chkResumeAudio.CheckedChanged += chkResumeAudio_CheckedChanged;
             toolTip.SetToolTip(chkResumeAudio, "Also remember where you stopped in audio files (songs, podcasts, audio books),\r\nbut only in files at least as long as the number of minutes below.\r\nVideo files are always remembered.\r\nThe position is kept in the library database\r\nthat SweWolf File Explorer uses too.");
@@ -522,7 +522,7 @@ namespace SwewolfMediaPlayer
             lblAudioMode.Location = new Point(28, 164);
             lblAudioMode.Name = "lblAudioMode";
             lblAudioMode.TabIndex = 6;
-            lblAudioMode.Text = "When Opening an Audio File";
+            lblAudioMode.Text = "When opening an audio file";
             //
             // cboAudioMode
             //
@@ -541,7 +541,7 @@ namespace SwewolfMediaPlayer
             lblAudioMinutes.Location = new Point(28, 194);
             lblAudioMinutes.Name = "lblAudioMinutes";
             lblAudioMinutes.TabIndex = 8;
-            lblAudioMinutes.Text = "Only if the File Is at Least";
+            lblAudioMinutes.Text = "Only if the file is at least";
             //
             // nudAudioMinutes
             //
@@ -573,7 +573,7 @@ namespace SwewolfMediaPlayer
             grpFrames.Size = new Size(360, 116);
             grpFrames.TabIndex = 4;
             grpFrames.TabStop = false;
-            grpFrames.Text = "Saved Frames";
+            grpFrames.Text = "Saved frames";
             //
             // lblFramesFolder
             //
@@ -581,7 +581,7 @@ namespace SwewolfMediaPlayer
             lblFramesFolder.Location = new Point(10, 28);
             lblFramesFolder.Name = "lblFramesFolder";
             lblFramesFolder.TabIndex = 0;
-            lblFramesFolder.Text = "Default &Folder for Saved Frames";
+            lblFramesFolder.Text = "Default &folder for saved frames";
             //
             // txtFramesFolder
             //
@@ -589,7 +589,7 @@ namespace SwewolfMediaPlayer
             txtFramesFolder.Name = "txtFramesFolder";
             txtFramesFolder.Size = new Size(260, 23);
             txtFramesFolder.TabIndex = 1;
-            toolTip.SetToolTip(txtFramesFolder, "The folder where the Save Frame dialog starts.\r\nThe Pictures folder of Windows is the default.\r\nLeave it blank to start in the folder of the video file.\r\nA folder you choose in the dialog is used for that player window until it is closed.");
+            toolTip.SetToolTip(txtFramesFolder, "The folder where the Save frame dialog starts.\r\nThe Pictures folder of Windows is the default.\r\nLeave it blank to start in the folder of the video file.\r\nA folder you choose in the dialog is used for that player window until it is closed.");
             //
             // btnBrowseFrames
             //
@@ -637,7 +637,7 @@ namespace SwewolfMediaPlayer
             lblNewVersionCheck.Location = new Point(10, 28);
             lblNewVersionCheck.Name = "lblNewVersionCheck";
             lblNewVersionCheck.TabIndex = 0;
-            lblNewVersionCheck.Text = "Check for &New Version at Startup";
+            lblNewVersionCheck.Text = "Check for &new version at startup";
             //
             // btnOK
             //

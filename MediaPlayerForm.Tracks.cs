@@ -336,7 +336,7 @@ namespace SwewolfMediaPlayer
 
         private void AddDefaultTracksMenuItem()
         {
-            ToolStripMenuItem item = new("Use Default Tracks") { Enabled = TracksSaveable && _savedTracks != null };
+            ToolStripMenuItem item = new("Use default tracks") { Enabled = TracksSaveable && _savedTracks != null };
             item.ToolTipText = "Forget the audio and subtitle tracks chosen for this video.";
             item.Click += (_, _) => UseDefaultTracks();
             menuVideo.Items.Add(item);

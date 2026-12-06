@@ -57,7 +57,7 @@ namespace SwewolfMediaPlayer
             files.Sort((a, b) => string.Compare(Path.GetFileNameWithoutExtension(a), Path.GetFileNameWithoutExtension(b), StringComparison.CurrentCultureIgnoreCase));
 
             _localPlaylistsSeparator = new ToolStripSeparator();
-            _menuLocalPlaylists = new ToolStripMenuItem("Local Lists")
+            _menuLocalPlaylists = new ToolStripMenuItem("Local lists")
             {
                 ToolTipText = "The lists in your folder for saved IPTV lists (Tools > Settings).",
                 Enabled = files.Count > 0,

@@ -153,8 +153,8 @@ namespace SwewolfMediaPlayer
         {
             using var dialog = new SaveFileDialog
             {
-                Title = "Save Recording As",
-                Filter = "MP4 Video|*.mp4",
+                Title = "Save recording as",
+                Filter = "MP4 video|*.mp4",
                 DefaultExt = "mp4",
                 AddExtension = true,
                 OverwritePrompt = true,

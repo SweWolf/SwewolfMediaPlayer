@@ -39,8 +39,8 @@ namespace SwewolfMediaPlayer
 
             // Modern look (the default) draws the same one-triangle icons as the chapter buttons; Classic has two triangles.
             bool classic = _settings.ClassicTrackButtons;
-            btnPrevTune = NewTuneButton(classic ? IconKind.PreviousTune : IconKind.PreviousChapter, "Previous Tune (Page Up)", () => NavButton(-1));
-            btnNextTune = NewTuneButton(classic ? IconKind.NextTune : IconKind.NextChapter, "Next Tune (Page Down)", () => NavButton(+1));
+            btnPrevTune = NewTuneButton(classic ? IconKind.PreviousTune : IconKind.PreviousChapter, "Previous tune (Page Up)", () => NavButton(-1));
+            btnNextTune = NewTuneButton(classic ? IconKind.NextTune : IconKind.NextChapter, "Next tune (Page Down)", () => NavButton(+1));
         }
 
         // The two buttons: tunes of a SID file, or tracks of the explorer's playlist.
@@ -76,8 +76,8 @@ namespace SwewolfMediaPlayer
             if (btnPrevTune == null || btnNextTune == null) return;
 
             ShowTuneControls(_tuneCount > 1);
-            toolTip.SetToolTip(btnPrevTune, _playlistMode ? "Previous Item (Page Up)" : TrackSkipping ? "Previous Track" : "Previous Tune (Page Up)");
-            toolTip.SetToolTip(btnNextTune, _playlistMode ? "Next Item (Page Down)" : TrackSkipping ? "Next Track" : "Next Tune (Page Down)");
+            toolTip.SetToolTip(btnPrevTune, _playlistMode ? "Previous item (Page Up)" : TrackSkipping ? "Previous track" : "Previous tune (Page Up)");
+            toolTip.SetToolTip(btnNextTune, _playlistMode ? "Next item (Page Down)" : TrackSkipping ? "Next track" : "Next tune (Page Down)");
             if (_playlistMode)
             {
                 btnPrevTune.Enabled = true;   // on the first item it plays the item again
@@ -370,7 +370,7 @@ namespace SwewolfMediaPlayer
 
             ToolStripMenuItem tunes = new("Tune");
             bool listShown = _settings.ShowTuneList;
-            tunes.DropDownItems.Add(TrackItem("Show Tune List", listShown, () => SetTuneListShown(!listShown)));
+            tunes.DropDownItems.Add(TrackItem("Show tune list", listShown, () => SetTuneListShown(!listShown)));
             tunes.DropDownItems.Add(new ToolStripSeparator());
             for (int i = 0; i < _tuneCount; i++)
             {

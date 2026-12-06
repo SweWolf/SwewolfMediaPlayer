@@ -22,7 +22,7 @@ namespace SwewolfMediaPlayer
             {
                 Dock = DockStyle.Bottom,
                 Height = LogicalToDeviceUnits(32),
-                Text = "Continuous Play",
+                Text = "Continuous play",
                 Checked = _continuousPlay,
                 BackColor = Color.FromArgb(32, 32, 32),
                 ForeColor = Color.FromArgb(230, 230, 230),

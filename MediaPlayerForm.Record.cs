@@ -77,7 +77,7 @@ namespace SwewolfMediaPlayer
             btnRecord.Visible = _recordShown;
             btnRecord.Icon = _recorder != null ? IconKind.RecordStop : IconKind.Record;
             btnRecord.BackColor = _recorder != null ? Color.FromArgb(110, 30, 30) : btnStop.BackColor;
-            toolTip.SetToolTip(btnRecord, _recorder != null ? "Stop Recording and Save" : "Record (saves the stream to a file)");
+            toolTip.SetToolTip(btnRecord, _recorder != null ? "Stop recording and save" : "Record (saves the stream to a file)");
         }
 
         private async Task RecordClickAsync()
@@ -326,8 +326,8 @@ namespace SwewolfMediaPlayer
         {
             using var dialog = new SaveFileDialog
             {
-                Title = "Save Recording As",
-                Filter = "MP4 Video|*.mp4",
+                Title = "Save recording as",
+                Filter = "MP4 video|*.mp4",
                 DefaultExt = "mp4",
                 AddExtension = true,
                 OverwritePrompt = true,
@@ -670,7 +670,7 @@ namespace SwewolfMediaPlayer
                     SizeBytes = size,
                 });
                 LibraryStore.SetItemInfo(target, url, _channelListSource, create: false);
-                RecLog($"Remembered in My Recordings: {target}");
+                RecLog($"Remembered in My recordings: {target}");
             }
             catch (Exception ex)
             {

@@ -117,7 +117,7 @@ namespace SwewolfMediaPlayer
             lblBuiltWithHeader.Location = new Point(20, 220);
             lblBuiltWithHeader.Name = "lblBuiltWithHeader";
             lblBuiltWithHeader.TabIndex = 4;
-            lblBuiltWithHeader.Text = "Built With";
+            lblBuiltWithHeader.Text = "Built with";
             //
             // lblBuiltWith
             //

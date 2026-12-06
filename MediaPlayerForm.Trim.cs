@@ -3,7 +3,7 @@
 // The group box is hidden at start and is never remembered: the right-click menu on the control bar
 // shows it. A drop-down list at its start chooses what to do:
 //   Trim    keeps the part between "Start at" and "End at" (fades in and out).
-//   Remove  cuts the part between "Remove From" and "Remove To" out and joins what is left (both times are
+//   Remove  cuts the part between "Remove from" and "Remove to" out and joins what is left (both times are
 //           required; the fade out ends the part before the cut, the fade in starts the part after it).
 //   Split   cuts the file at one or two times into two or three files (no fades).
 // The user types the times (or takes the player's position with the "Now" buttons). "Preview" plays the
@@ -138,13 +138,13 @@ namespace SwewolfMediaPlayer
             switch (mode)
             {
                 case TrimMode.Remove:
-                    lblStartAt.Text = "Remove From";
-                    lblEndAt.Text = "Remove To";
+                    lblStartAt.Text = "Remove from";
+                    lblEndAt.Text = "Remove to";
                     toolTip.SetToolTip(txtStartAt, $"Where the part that is removed starts, {forms}. The part before it is kept. Required.");
                     toolTip.SetToolTip(txtEndAt, $"Where the part that is removed ends, {forms}. The part after it is kept. Required.");
                     toolTip.SetToolTip(txtFadeIn, "Length of the fade in at the start of the part after the removed part, in seconds. 0 means no fade.");
                     toolTip.SetToolTip(txtFadeOut, "Length of the fade out at the end of the part before the removed part, in seconds. 0 means no fade.");
-                    toolTip.SetToolTip(btnTrim, "Remove the part between Remove From and Remove To with SplitMediaFiles.");
+                    toolTip.SetToolTip(btnTrim, "Remove the part between Remove from and Remove to with SplitMediaFiles.");
                     toolTip.SetToolTip(btnPreview, "Play from the seek bar. The removed part is skipped, with the fades. The file is not changed.");
                     break;
                 case TrimMode.Split:
@@ -212,8 +212,8 @@ namespace SwewolfMediaPlayer
 
             // How wide the first row is in its widest mode.
             int MeasureLabel(string text) => TextRenderer.MeasureText(text, lblStartAt.Font, Size.Empty, TextFormatFlags.NoPadding).Width + 2;
-            int startLabel = Math.Max(MeasureLabel("Remove From"), Math.Max(MeasureLabel("Start at"), MeasureLabel("Split at")));
-            int endLabel = Math.Max(MeasureLabel("Remove To"), Math.Max(MeasureLabel("End at"), MeasureLabel("and at")));
+            int startLabel = Math.Max(MeasureLabel("Remove from"), Math.Max(MeasureLabel("Start at"), MeasureLabel("Split at")));
+            int endLabel = Math.Max(MeasureLabel("Remove to"), Math.Max(MeasureLabel("End at"), MeasureLabel("and at")));
             int timeFixed = space + txtStartAt.Width + nowGap + btnStartNow.Width;
             int fadesWidth = lblFadeIn.PreferredSize.Width + space + txtFadeIn.Width + gap + lblFadeOut.PreferredSize.Width + space + txtFadeOut.Width;
             int fineTuneWidth = _fineTuneShown ? btnFineTune.Width + gap : 0;
@@ -764,12 +764,12 @@ namespace SwewolfMediaPlayer
                 {
                     if (!hasStart || !hasEnd)
                     {
-                        ShowTrimProblem("Fill in both Remove From and Remove To.", hasStart ? txtEndAt : txtStartAt);
+                        ShowTrimProblem("Fill in both Remove from and Remove to.", hasStart ? txtEndAt : txtStartAt);
                         return false;
                     }
                     if (end <= start)
                     {
-                        ShowTrimProblem("Remove To must be later than Remove From.", txtEndAt);
+                        ShowTrimProblem("Remove to must be later than Remove from.", txtEndAt);
                         return false;
                     }
                     if (start < 0.05)
@@ -1140,7 +1140,7 @@ namespace SwewolfMediaPlayer
             _previewWaiting = false;
             _previewTimer?.Stop();
             btnPreview.Text = "Preview";
-            btnQuickPreview.Text = "Quick Preview";
+            btnQuickPreview.Text = "Quick preview";
             btnPreview.Enabled = btnQuickPreview.Enabled = true;
 
             MediaPlayer? player = _player;
@@ -1185,20 +1185,20 @@ namespace SwewolfMediaPlayer
                 return;
             }
 
-            const string replaceNote = "Replace the File: the trimmed file takes the place of this file. The untrimmed original is moved "
+            const string replaceNote = "Replace the file: the trimmed file takes the place of this file. The untrimmed original is moved "
                 + "to a subfolder named \"_old\", inside the folder where this file is (the name can be changed in the SplitMediaFiles settings). "
                 + "That subfolder is hidden by default, so you only see it in Windows Explorer if Show Hidden Items is turned on. "
                 + "The player closes the file meanwhile and opens it again afterwards.\n\n"
-                + "Save as a New File: SplitMediaFiles opens with these values filled in. You choose the name and "
+                + "Save as a new file: SplitMediaFiles opens with these values filled in. You choose the name and "
                 + "the folder there, and start it yourself. The original file is not changed.";
             string fileName = Path.GetFileName(_filePath);
             string time(double seconds) => FormatTime((long)(seconds * 1000), true);
             string fadeText(double seconds) => seconds > 0 ? FormatSeconds(seconds) + " s" : "none";
 
             // The question, for the mode.
-            TaskDialogButton replaceButton = new("Replace the File");
-            TaskDialogButton newFileButton = new("Save as a New File");
-            TaskDialogButton splitNowButton = new("Split Now");
+            TaskDialogButton replaceButton = new("Replace the file");
+            TaskDialogButton newFileButton = new("Save as a new file");
+            TaskDialogButton splitNowButton = new("Split now");
             TaskDialogButton openButton = new("Open in SplitMediaFiles");
             TaskDialogPage choicePage;
             if (request.Mode == TrimMode.Split)
@@ -1212,7 +1212,7 @@ namespace SwewolfMediaPlayer
                     Caption = AppName,
                     Heading = $"Split \"{fileName}\"?",
                     Text = $"Cut at: {cutTimes}\nThis makes {cuts + 1} files.\n\n"
-                        + $"Split Now: SplitMediaFiles makes the files by itself, named \"{baseName} - part1\", \"{baseName} - part2\" and so on, "
+                        + $"Split now: SplitMediaFiles makes the files by itself, named \"{baseName} - part1\", \"{baseName} - part2\" and so on, "
                         + "in the same folder as the original. The original file is not changed, and no file is overwritten.\n\n"
                         + "Open in SplitMediaFiles: it opens with these times filled in. You choose the folder and the names there, and start it yourself.",
                     Icon = TaskDialogIcon.Information,

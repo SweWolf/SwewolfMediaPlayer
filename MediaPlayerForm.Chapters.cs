@@ -25,8 +25,8 @@ namespace SwewolfMediaPlayer
 
         private void InitChapterControls()
         {
-            btnPrevChapter = NewTuneButton(IconKind.PreviousChapter, "Previous Chapter (P)", () => GoToChapter(-1));
-            btnNextChapter = NewTuneButton(IconKind.NextChapter, "Next Chapter (N)", () => GoToChapter(+1));
+            btnPrevChapter = NewTuneButton(IconKind.PreviousChapter, "Previous chapter (P)", () => GoToChapter(-1));
+            btnNextChapter = NewTuneButton(IconKind.NextChapter, "Next chapter (N)", () => GoToChapter(+1));
         }
 
         // Forget the chapters of the previous file (called whenever a file is opened).

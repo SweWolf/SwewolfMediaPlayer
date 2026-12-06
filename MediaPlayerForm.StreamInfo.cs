@@ -31,7 +31,7 @@ namespace SwewolfMediaPlayer
 
         private void InitStreamInfo()
         {
-            _mnuShowStreamInfo = new ToolStripMenuItem("Stream Info");
+            _mnuShowStreamInfo = new ToolStripMenuItem("Stream info");
             _mnuShowStreamInfo.Click += (_, _) => SetStreamInfoVisible(!_streamInfoVisible);
             menuControls.Items.Add(_mnuShowStreamInfo);
         }
@@ -45,7 +45,7 @@ namespace SwewolfMediaPlayer
 
             var close = new CloseXButton { Anchor = AnchorStyles.Top | AnchorStyles.Right, Size = btnCloseControlPanel.Size };
             close.Click += (_, _) => SetStreamInfoVisible(false);
-            toolTip.SetToolTip(close, "Close Stream Info");
+            toolTip.SetToolTip(close, "Close stream info");
 
             _txtStreamInfo = new TextBox
             {
@@ -62,7 +62,7 @@ namespace SwewolfMediaPlayer
 
             _grpStreamInfo = new GroupBox
             {
-                Text = "Stream Info",
+                Text = "Stream info",
                 Dock = DockStyle.Bottom,
                 Height = LogicalToDeviceUnits(190),
                 TabStop = false,

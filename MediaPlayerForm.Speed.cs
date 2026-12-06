@@ -33,7 +33,7 @@ namespace SwewolfMediaPlayer
                 Top = btnStop.Top,
             };
             speedBox.Left = lblTime.Left - 6 - speedBox.Width;
-            toolTip.SetToolTip(speedBox, "Playback Speed (+ and - keys, Backspace for normal speed)");
+            toolTip.SetToolTip(speedBox, "Playback speed (+ and - keys, Backspace for normal speed)");
             speedBox.Step += (_, direction) => StepSpeed(direction);
             speedBox.ResetRequested += (_, _) => ResetSpeed();
             pnlControls.Controls.Add(speedBox);

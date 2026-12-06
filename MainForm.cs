@@ -174,13 +174,13 @@ namespace SwewolfMediaPlayer
         {
             using var dialog = new OpenFileDialog
             {
-                Title = "Select a Media File",
-                Filter = "Media Files|*.mp4;*.mkv;*.avi;*.mov;*.wmv;*.webm;*.mp3;*.wav;*.flac;*.m4a;*.ogg;*.sid;*.gif;*.webp;*.m3u;*.m3u8;*.cda"
-                    + "|Video Files|*.mp4;*.mkv;*.avi;*.mov;*.wmv;*.webm"
-                    + "|Audio Files|*.mp3;*.wav;*.flac;*.m4a;*.ogg;*.sid;*.cda"
-                    + "|Animated Images|*.gif;*.webp"
+                Title = "Select a media file",
+                Filter = "Media files|*.mp4;*.mkv;*.avi;*.mov;*.wmv;*.webm;*.mp3;*.wav;*.flac;*.m4a;*.ogg;*.sid;*.gif;*.webp;*.m3u;*.m3u8;*.cda"
+                    + "|Video files|*.mp4;*.mkv;*.avi;*.mov;*.wmv;*.webm"
+                    + "|Audio files|*.mp3;*.wav;*.flac;*.m4a;*.ogg;*.sid;*.cda"
+                    + "|Animated images|*.gif;*.webp"
                     + "|Playlists|*.m3u;*.m3u8"
-                    + "|All Files|*.*"
+                    + "|All files|*.*"
             };
 
             // Where the dialog starts: the folder of the file in the box, or the folder typed there; else the folder last browsed in this run; else the
@@ -299,10 +299,10 @@ namespace SwewolfMediaPlayer
                 menuRecent.DropDownItems.Add(item);
             }
             menuRecent.DropDownItems.Add(new ToolStripSeparator());
-            var clear = new ToolStripMenuItem("Clear List") { ToolTipText = "Remove all files from this list." };
+            var clear = new ToolStripMenuItem("Clear list") { ToolTipText = "Remove all files from this list." };
             clear.Click += (_, _) =>
             {
-                if (MessageBox.Show(this, "Do you want to clear the list of recent media files?", "Confirm Clear List",
+                if (MessageBox.Show(this, "Do you want to clear the list of recent media files?", "Confirm clear list",
                         MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
                 {
                     RecentFiles.Clear();

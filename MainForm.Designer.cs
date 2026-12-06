@@ -83,7 +83,7 @@
             //
             menuRecent.Name = "menuRecent";
             menuRecent.Size = new Size(180, 22);
-            menuRecent.Text = "Recent Media Files";
+            menuRecent.Text = "Recent media files";
             menuRecent.ToolTipText = "The media files you opened most recently.";
             //
             // menuSepQuick
@@ -96,7 +96,7 @@
             menuPlayAutomatically.CheckOnClick = true;
             menuPlayAutomatically.Name = "menuPlayAutomatically";
             menuPlayAutomatically.Size = new Size(180, 22);
-            menuPlayAutomatically.Text = "Play Media Files Automatically";
+            menuPlayAutomatically.Text = "Play media files automatically";
             menuPlayAutomatically.ToolTipText = "A file you open here starts to play by itself. Without the check mark it stops on its first picture until you press Play (handy for trimming).\r\nThis setting does not apply when a file is started from another program or with command-line arguments. Such a file always plays, unless you add --start-paused.";
             menuPlayAutomatically.Click += menuPlayAutomatically_Click;
             //
@@ -105,7 +105,7 @@
             menuAlwaysFromStart.CheckOnClick = true;
             menuAlwaysFromStart.Name = "menuAlwaysFromStart";
             menuAlwaysFromStart.Size = new Size(180, 22);
-            menuAlwaysFromStart.Text = "Always Play from Start";
+            menuAlwaysFromStart.Text = "Always play from start";
             menuAlwaysFromStart.ToolTipText = "A file you open here always starts from the beginning, without the question about continuing where you stopped. Where you stop is still remembered. A file started from another program, or with arguments, still asks.";
             menuAlwaysFromStart.Click += menuAlwaysFromStart_Click;
             //
@@ -120,7 +120,7 @@
             //
             menuCreateShortcut.Name = "menuCreateShortcut";
             menuCreateShortcut.Size = new Size(180, 22);
-            menuCreateShortcut.Text = "Create Shortcut...";
+            menuCreateShortcut.Text = "Create shortcut...";
             menuCreateShortcut.Click += menuCreateShortcut_Click;
             //
             // menuSettings
@@ -141,7 +141,7 @@
             //
             menuManageLists.Name = "menuManageLists";
             menuManageLists.Size = new Size(180, 22);
-            menuManageLists.Text = "List Manager";
+            menuManageLists.Text = "List manager";
             menuManageLists.ToolTipText = "Open, check, reset, add, change or remove the channel lists in this menu.";
             menuManageLists.Click += menuManageLists_Click;
             //
@@ -149,7 +149,7 @@
             //
             menuMyRecordings.Name = "menuMyRecordings";
             menuMyRecordings.Size = new Size(95, 20);
-            menuMyRecordings.Text = "My Recordings";
+            menuMyRecordings.Text = "My recordings";
             menuMyRecordings.Visible = false;
             menuMyRecordings.DropDownOpening += menuMyRecordings_DropDownOpening;
             // 
@@ -157,7 +157,7 @@
             // 
             menuUnfinished.Name = "menuUnfinished";
             menuUnfinished.Size = new Size(130, 20);
-            menuUnfinished.Text = "Unfinished Recordings";
+            menuUnfinished.Text = "Unfinished recordings";
             menuUnfinished.Visible = false;
             //
             // menuHelp
@@ -194,7 +194,7 @@
             menuNewVersion.ForeColor = Color.FromArgb(120, 210, 120);
             menuNewVersion.Name = "menuNewVersion";
             menuNewVersion.Size = new Size(142, 20);
-            menuNewVersion.Text = "New Version Available";
+            menuNewVersion.Text = "New version available";
             menuNewVersion.Visible = false;
             menuNewVersion.Click += menuNewVersion_Click;
             //
@@ -205,7 +205,7 @@
             lblFile.Name = "lblFile";
             lblFile.Size = new Size(64, 15);
             lblFile.TabIndex = 0;
-            lblFile.Text = "&Media File";
+            lblFile.Text = "&Media file";
             //
             // txtFile
             //

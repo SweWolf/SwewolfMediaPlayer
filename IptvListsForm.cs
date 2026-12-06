@@ -31,7 +31,7 @@ namespace SwewolfMediaPlayer
         {
             _check = check;
             _lists = IptvLists.Load();
-            Text = "IPTV List Manager";
+            Text = "IPTV list manager";
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             MinimizeBox = false;
@@ -50,7 +50,7 @@ namespace SwewolfMediaPlayer
 
             var info = new Label
             {
-                Text = "The channel lists in the IPTV menu. Favorites, hidden channels and the results of Check Channels are shared by all lists.",
+                Text = "The channel lists in the IPTV menu. Favorites, hidden channels and the results of Check channels are shared by all lists.",
                 AutoSize = true, MaximumSize = new Size(760, 0), Margin = new Padding(0, 0, 0, 8),
             };
             table.Controls.Add(info, 0, 0);
@@ -70,8 +70,8 @@ namespace SwewolfMediaPlayer
             table.SetColumnSpan(_view, 2);
 
             _btnOpen.Text = "Open";
-            _btnCheck.Text = "Check Channels";
-            _btnReset.Text = "Reset Channel List...";
+            _btnCheck.Text = "Check channels";
+            _btnReset.Text = "Reset channel list...";
             var tips = new ToolTip();
             tips.SetToolTip(_btnOpen, "Open the selected list in the player.");
             tips.SetToolTip(_btnCheck, "Find out which channels of the selected list answer, in the background. The result is shown when you point at a channel.");
@@ -88,7 +88,7 @@ namespace SwewolfMediaPlayer
             _btnAdd.Text = "Add";
             _btnChange.Text = "Change";
             _btnRemove.Text = "Remove";
-            _btnDefaults.Text = "Restore Public Lists";
+            _btnDefaults.Text = "Restore public lists";
             tips.SetToolTip(_btnDefaults, "Adds iptv-org and Free-TV again if you have removed them.");
             _btnClose.Text = "Close";
             _btnClose.DialogResult = DialogResult.Cancel;

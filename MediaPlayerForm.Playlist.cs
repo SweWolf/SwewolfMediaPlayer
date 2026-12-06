@@ -74,7 +74,7 @@ namespace SwewolfMediaPlayer
         {
             if (_closeListButton != null)
             {
-                toolTip.SetToolTip(_closeListButton, _playlistMode || _userListMode ? "Hide the Playlist (F8)" : "Hide the Channel List (F8)");
+                toolTip.SetToolTip(_closeListButton, _playlistMode || _userListMode ? "Hide the playlist (F8)" : "Hide the channel list (F8)");
             }
         }
 
@@ -125,7 +125,7 @@ namespace SwewolfMediaPlayer
         // The drop-down of the Control Panel is about the file, or about the whole playlist.
         private void UpdateEndLabel()
         {
-            lblWhenEnds.Text = _playlistMode ? "When the Playlist Ends" : "When the Media File Ends";
+            lblWhenEnds.Text = _playlistMode ? "When the playlist ends" : "When the media file ends";
             if (_continuousBoxChannels != null)
             {
                 _continuousBoxChannels.Visible = _playlistMode;
@@ -361,7 +361,7 @@ namespace SwewolfMediaPlayer
             };
             _btnNoticeSkip = new Button
             {
-                Text = "Skip Now",
+                Text = "Skip now",
                 AutoSize = true,
                 FlatStyle = FlatStyle.Flat,
                 BackColor = Color.FromArgb(64, 64, 64),
