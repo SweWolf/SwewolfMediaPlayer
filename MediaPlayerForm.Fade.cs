@@ -314,6 +314,9 @@ namespace SwewolfMediaPlayer
                 if (my == _transportId && _player != null)
                 {
                     SetFadeLevel(1.0);
+                    // LibVLC ignores a volume set while the player is stopped (the fade left it at zero): it is set again when the next
+                    // start plays (ApplyAudioState). Play after Stop also does this itself (RestartPlayback).
+                    _audioStateApplied = 0;
                 }
             }
             finally

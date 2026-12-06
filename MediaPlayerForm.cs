@@ -996,8 +996,7 @@ namespace SwewolfMediaPlayer
             }
 
             _audioStateApplied++;
-            _player.Volume = FadedVolume();   // (the slider value, unless a fade has the sound down)
-            if (_audioKick)
+            _player.Volume = FadedVolume();   // (the slider value, unless a fade has the sound down)            if (_audioKick)
             {
                 // After the restart that shows the last frame (OnEndReached) the sound stayed off until the user pressed Mute and
                 // then Unmute: setting the same state again does nothing, so flip it first, as that does.
@@ -1990,6 +1989,11 @@ namespace SwewolfMediaPlayer
             }
 
             EnsureCleanMedia(player);
+
+            // Play after Stop is a new start: the sound is never left down by a fade. LibVLC ignores a volume set while the player is stopped,
+            // so the volume is set again once the file plays (ApplyAudioState): found 2026-12-06, Play after a faded Stop was silent.
+            ResetFade();
+            _audioStateApplied = 0;
 
             // The position the user dragged the seek bar to while the video was stopped.
             long seekTo = _pendingSeekMs;
