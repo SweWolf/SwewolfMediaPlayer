@@ -1886,6 +1886,39 @@ namespace SwewolfMediaPlayer
 
         private void RefreshTimeLabel() => UpdateTime(_labelTimeMs);
 
+        // The label is as wide as the designer made it, and wider only for a long file (3 hours with decimals do not fit). The width follows
+        // the length of the file, not the decimals, so nothing moves when the decimals come and go. The right edge stays; the speed box
+        // and the stream quality label, which sit left of the label, move with its left edge.
+        private int _timeBaseWidth;
+
+        private void AdaptTimeWidth(string sample)
+        {
+            if (!IsHandleCreated)
+            {
+                return;
+            }
+            if (_timeBaseWidth == 0)
+            {
+                _timeBaseWidth = lblTime.Width;
+            }
+            int need = sample.Length == 0 ? 0 : TextRenderer.MeasureText(sample, lblTime.Font).Width + LogicalToDeviceUnits(10);
+            int width = Math.Max(_timeBaseWidth, need);
+            int delta = width - lblTime.Width;
+            if (delta == 0)
+            {
+                return;
+            }
+            lblTime.SetBounds(lblTime.Right - width, lblTime.Top, width, lblTime.Height);
+            if (speedBox != null)
+            {
+                speedBox.Left -= delta;
+            }
+            if (lblStreamQuality != null)
+            {
+                lblStreamQuality.Left -= delta;
+            }
+        }
+
         private void UpdateTime(long timeMs)
         {
             _labelTimeMs = timeMs;
@@ -1905,6 +1938,7 @@ namespace SwewolfMediaPlayer
             {
                 _recLastTimeMs = timeMs;
             }
+            AdaptTimeWidth(!_isStream && length > 0 ? (IsRecordingPlayback ? "REC  " : "") + FormatTime(length, 3) + " / " + FormatTime(length, 1) : "");
             lblTime.Text = _isStream ? (_recorder is { InPlayer: true } ? "REC  " : "LIVE  ") + FormatTime(timeMs, decimals)
                 : IsRecordingPlayback ? "REC  " + FormatTime(timeMs, decimals) + (length > 0 ? " / " + FormatTime(length, lengthDecimals) : "")   // the length is what has been recorded so far
                 : length <= 0 ? FormatTime(timeMs, decimals)
