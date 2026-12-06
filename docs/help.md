@@ -172,11 +172,14 @@ It works the same from the buttons, the keyboard and the media keys. If you pres
 playback goes on.
 
 The **Control Panel** has a check box, **Fade on pause, stop and resume**, to turn it all on or off. It is on by
-default. The same check box is in **Tools > Settings** (group **Fade**), which also lets you choose
+default. The same check box is in **Tools > Settings** (tab **Fade**), which also lets you choose
 when the fade is used: when closing the window, when switching tracks (Next, Previous, or another
 file from a playlist or SweWolf File Explorer), when switching channels, and for video, and how long
 the fade-out and the fade-in take (**Short**, **Medium** or **Long**). Moving the volume slider
 during a fade ends it, and the slider decides. There is no fade while the sound is muted.
+
+Right-click the check box and choose **Settings** to open the Fade settings at once. Only the **Fade**
+tab can be used then; the other tabs are greyed out.
 
 ## Frame Stepping and Saving Frames
 
@@ -370,7 +373,7 @@ too.
 
 *(New in version 1.1.0.)* **IPTV > Local Lists** is the last item of the menu. It lists the channel lists you have saved as
 `.m3u` or `.m3u8` files in your own folder, in alphabetical order. Choose the folder in **Tools >
-Settings > Open a Media File > Folder for Saved IPTV Lists**. The item only appears when a folder is
+Settings > Folders > Folder for Saved IPTV Lists**. The item only appears when a folder is
 chosen, and it is greyed out when the folder has no lists. The folder is read when the program
 starts and again when the settings are closed with OK.
 
@@ -448,7 +451,7 @@ bookmark of a video opens the video from the beginning.
 
 ## Settings
 
-**Tools > Settings** has these groups.
+**Tools > Settings** has five tabs: **Player**, **Resume**, **Fade**, **Folders** and **Updates**.
 
 ### Player
 
@@ -461,6 +464,10 @@ bookmark of a video opens the video from the beginning.
   **Side of the Tune and Channel Lists**: see [Music](#music). A player that is already open keeps
   its old look until it is opened again.
 - **Seconds to Show a Playlist Error**: see [Playlists](#playlists).
+
+### Resume
+
+See [Resuming Where You Stopped](#resuming-where-you-stopped).
 
 ### Fade
 
@@ -477,7 +484,9 @@ bookmark of a video opens the video from the beginning.
   Fading out takes 0.25, 0.6 or 1 second; fading in takes 0.15, 0.5 or 1 second. The
   default is **Medium** for both.
 
-### Open a Media File
+### Folders
+
+**Open a Media File**
 
 - **Default Start Folder for Browsing**: the folder where **Browse...** starts. The Windows
   Videos folder is the default. Leave it blank to start in the last folder you used, also after
@@ -485,11 +494,7 @@ bookmark of a video opens the video from the beginning.
 - **Folder for Saved IPTV Lists** (new in version 1.1.0): the folder with your own channel lists, shown in **IPTV >
   Local Lists**. Leave it blank if you have none.
 
-### Resume
-
-See [Resuming Where You Stopped](#resuming-where-you-stopped).
-
-### Saved Frames
+**Saved Frames**
 
 - **Default Folder for Saved Frames**: where the Save Frame window starts. The Windows Pictures
   folder is the default. Leave it blank to start in the folder of the video.

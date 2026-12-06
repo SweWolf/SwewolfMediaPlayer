@@ -19,12 +19,14 @@
 //   2026-10-26  "Turn On Subtitles When a Video Opens" (the default for videos with no choice of their own) in the Player group.
 //   2026-12-06  Fade group: the master switch (also in the player's Control Panel), closing the window, switching tracks, switching channels, video too.
 //   2026-12-06  Fade-out length and Fade-in length (Short / Medium / Long).
+//   2026-12-06  Tabs (DarkTabControl); new SettingsForm(fadeOnly: true) opens on the Fade tab with the other tabs disabled.
 
 namespace SwewolfMediaPlayer
 {
     internal partial class SettingsForm : Form
     {
-        public SettingsForm()
+        // fadeOnly: opened from the Control Panel (right-click the fade check box): the Fade tab is shown and the other tabs are disabled.
+        public SettingsForm(bool fadeOnly = false)
         {
             InitializeComponent();
             Icon = Program.LoadIcon();
@@ -32,18 +34,50 @@ namespace SwewolfMediaPlayer
             TextBoxStyle.Apply(txtOpenFolder);
             TextBoxStyle.Apply(txtPlaylistFolder);
 
-            // The groups sit in a panel that scrolls when they do not fit on the screen; OK and Cancel stay at the bottom.
-            _scroll = new Panel { AutoScroll = true, Location = Point.Empty };
+            // The groups sit on tabs; OK and Cancel stay at the bottom, below all of them.
+            // To move a group to another tab, change the AddTab lines (nothing else depends on the grouping).
+            // DarkTabControl: the native tab control stays light in the dark color mode.
+            _tabs = new DarkTabControl { Name = "tabs", Location = new Point(12, 12), TabIndex = 0, PageColor = BackColor };
             SuspendLayout();
-            foreach (Control group in new Control[] { grpPlayer, grpFade, grpOpen, grpResume, grpFrames, grpUpdate })
-            {
-                _scroll.Controls.Add(group);
-            }
-            Controls.Add(_scroll);
+            AddTab("Player", grpPlayer);
+            AddTab("Resume", grpResume);
+            AddTab("Fade", grpFade);
+            AddTab("Folders", grpOpen, grpFrames);
+            AddTab("Updates", grpUpdate);
+            Controls.Add(_tabs);
             ResumeLayout(false);
 
             ApplyLayout();
+            SizeWindow();
+
+            if (fadeOnly)
+            {
+                TabPage fade = (TabPage)grpFade.Parent!;
+                _tabs.SelectedTab = fade;
+                foreach (TabPage page in _tabs.TabPages)
+                {
+                    page.Enabled = page == fade;
+                }
+            }
         }
+
+        private TabControl _tabs = null!;
+
+        // One tab with its groups stacked from the top. (The numbers are the 96 dpi ones of the Designer; the window scales them.)
+        private void AddTab(string title, params GroupBox[] groups)
+        {
+            var page = new TabPage(title) { UseVisualStyleBackColor = false, BackColor = BackColor, AutoScroll = true };
+            int y = TabMargin;
+            foreach (GroupBox group in groups)
+            {
+                group.Location = new Point(TabMargin, y);
+                page.Controls.Add(group);
+                y = group.Bottom + 12;
+            }
+            _tabs.TabPages.Add(page);
+        }
+
+        private const int TabMargin = 8;
 
         // Browse for the folder; it starts where the box points now, when that folder exists.
         private void btnBrowseFrames_Click(object? sender, EventArgs e)
@@ -78,11 +112,11 @@ namespace SwewolfMediaPlayer
         // The Designer sets ClientSize before ControlBox = false / FixedDialog, and changing
         // those keeps the window size, so the client area ends up ~33 px too short and the
         // bottom-anchored OK/Cancel slide up over the last group. Size it from the layout instead.
-        // Also used when the Resume group grows or shrinks (the length box is only there for "Video Files and Long Audio Files").
+        // ApplyLayout is also used when the Resume group grows or shrinks (the length box is only there for "Video Files and Long Audio Files").
         private void ApplyLayout()
         {
             // Video and audio files have their own settings. The rewind row is only there when something is saved at all;
-            // the audio rows only when Resume Audio Files is checked. Everything below moves up as rows disappear.
+            // the audio rows only when Resume Audio Files is checked.
             bool videoOn = cboResumeMode.SelectedIndex != 2;
             bool audioOn = chkResumeAudio.Checked;
             bool rewindOn = videoOn || audioOn;
@@ -109,30 +143,31 @@ namespace SwewolfMediaPlayer
                 y += 30;
             }
 
-            grpFade.Top = grpPlayer.Bottom + 12;
-            grpOpen.Top = grpFade.Bottom + 12;
-            grpResume.Top = grpOpen.Bottom + 12;
             grpResume.Height = y + 6;
-            grpFrames.Top = grpResume.Bottom + 12;
-            grpUpdate.Top = grpFrames.Bottom + 12;
-
-            // The window is as tall as the groups, but never taller than the screen: then the panel scrolls.
-            // (k: how much the form is scaled; the numbers above are the 96 dpi ones of the Designer.)
-            float k = grpOpen.Width / 360f;
-            int content = grpUpdate.Bottom + 12;
-            int buttonRow = 12 + btnOK.Height + 12;
-            // The screen in the same units as the layout: before the window is scaled the layout is in 96 dpi units, after it in pixels.
-            int screenHeight = (int)(Screen.FromControl(this).WorkingArea.Height * k / (DeviceDpi / 96f));
-            int titleAndBorders = (int)(90 * k);   // title bar, frame and some air; the exact size is not known before the window is shown
-            int panelHeight = Math.Min(content, Math.Max(buttonRow * 3, screenHeight - titleAndBorders - buttonRow));
-            int bar = panelHeight < content ? SystemInformation.VerticalScrollBarWidth : 0;
-            int width = grpUpdate.Right + 12 + bar;
-            _scroll.Size = new Size(width, panelHeight);
-            ClientSize = new Size(width, panelHeight + buttonRow);
-            btnOK.Top = btnCancel.Top = ClientSize.Height - 12 - btnOK.Height;
         }
 
-        private Panel _scroll = null!;
+        // The window is as large as the biggest tab; OK and Cancel sit below the tabs.
+        // Called once, from the constructor, so the numbers are the 96 dpi ones of the Designer (the window scales them).
+        private void SizeWindow()
+        {
+            int pageHeight = 0;
+            foreach (TabPage page in _tabs.TabPages)
+            {
+                foreach (Control group in page.Controls)
+                {
+                    pageHeight = Math.Max(pageHeight, group.Bottom + TabMargin);
+                }
+            }
+            const int tabHeader = 30;   // the tab buttons plus the frame; the page sits below them
+            int pageWidth = grpPlayer.Width + 2 * TabMargin;
+            _tabs.Size = new Size(pageWidth + 8, pageHeight + tabHeader);
+            int buttonRow = 12 + btnOK.Height + 12;
+            ClientSize = new Size(_tabs.Right + 12, _tabs.Bottom + buttonRow);
+            btnOK.Top = btnCancel.Top = ClientSize.Height - 12 - btnOK.Height;
+            btnCancel.Left = ClientSize.Width - 12 - btnCancel.Width;
+            btnOK.Left = btnCancel.Left - 6 - btnOK.Width;
+        }
+
 
         private void SettingsForm_Load(object? sender, EventArgs e)
         {

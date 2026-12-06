@@ -585,7 +585,7 @@ namespace SwewolfMediaPlayer
             chkFade.Size = new Size(190, 19);
             chkFade.TabIndex = 4;
             chkFade.Text = "Fade on pause, stop and resume";
-            toolTip.SetToolTip(chkFade, "A short fade-out when you pause or stop (and when you close the window), and a short fade-in when you resume after a pause. Tools > Settings has more options for it.");
+            toolTip.SetToolTip(chkFade, "A short fade-out when you pause or stop,\r\nand when you close the window.\r\nA short fade-in when you resume after a pause.\r\nTools > Settings has more options for it.\r\nRight-click for the fade settings.");
             chkFade.UseVisualStyleBackColor = true;
             chkFade.CheckedChanged += chkFade_CheckedChanged;
             // 

@@ -66,6 +66,18 @@ namespace SwewolfMediaPlayer
             SyncFadeCheckBox();
             chkFade.SizeChanged += (_, _) => PositionFade();
             PositionFade();
+
+            // Right-click the check box: the fade settings, in the Settings window with only the Fade tab open.
+            var menu = new ContextMenuStrip();
+            menu.Items.Add("Settings").Click += (_, _) => ShowFadeSettings();
+            chkFade.ContextMenuStrip = menu;
+        }
+
+        private void ShowFadeSettings()
+        {
+            using var form = new SettingsForm(fadeOnly: true);
+            form.ShowDialog(this);
+            SyncFadeCheckBox();   // the master switch may have been changed there
         }
 
         // Right of the frame stepping drop-down (or of "When the media file ends" when there is none).
