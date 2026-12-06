@@ -644,7 +644,7 @@ namespace SwewolfMediaPlayer
             btnOK.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             btnOK.Location = new Point(216, 442);
             btnOK.Name = "btnOK";
-            btnOK.Size = new Size(75, 27);
+            btnOK.Size = new Size(90, 27);
             btnOK.TabIndex = 6;
             btnOK.Text = "OK";
             btnOK.UseVisualStyleBackColor = true;
@@ -656,7 +656,7 @@ namespace SwewolfMediaPlayer
             btnCancel.DialogResult = DialogResult.Cancel;
             btnCancel.Location = new Point(297, 442);
             btnCancel.Name = "btnCancel";
-            btnCancel.Size = new Size(75, 27);
+            btnCancel.Size = new Size(90, 27);
             btnCancel.TabIndex = 7;
             btnCancel.Text = "Cancel";
             btnCancel.UseVisualStyleBackColor = true;

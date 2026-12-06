@@ -37,7 +37,7 @@ namespace SwewolfMediaPlayer
             // The groups sit on tabs; OK and Cancel stay at the bottom, below all of them.
             // To move a group to another tab, change the AddTab lines (nothing else depends on the grouping).
             // DarkTabControl: the native tab control stays light in the dark color mode.
-            _tabs = new DarkTabControl { Name = "tabs", Location = new Point(12, 12), TabIndex = 0, PageColor = BackColor };
+            _tabs = new DarkTabControl { Name = "tabs", Location = new Point(12, 12), TabIndex = 0, PageColor = BackColor, Padding = new Point(9, 5) };
             SuspendLayout();
             AddTab("Player", grpPlayer);
             AddTab("Resume", grpResume);
