@@ -181,7 +181,7 @@ during a fade ends it, and the slider decides. There is no fade while the sound 
 ## Frame Stepping and Saving Frames
 
 While a video is **paused**, press **Right** to go one frame forward and **Left** to go one frame
-back.
+back. While a music file is paused, a step (Left, Right or the mouse wheel) is half a second: the first step goes to the next whole half second.
 
 **Save Frame** (S, or the camera button) saves the picture you see as a PNG file. A Save As window
 asks for the file name; it starts in the folder you chose in **Tools > Settings** (the Windows

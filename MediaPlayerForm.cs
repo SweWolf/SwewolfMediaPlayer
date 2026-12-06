@@ -655,6 +655,10 @@ namespace SwewolfMediaPlayer
             });
             _player.LengthChanged += (s, a) => Post(() =>
             {
+                if (_paused && _stepTimeMs >= 0 && _lengthMs > 0 && !IsRecordingPlayback)
+                {
+                    return;   // stepping a paused MP3 without a seek table: LibVLC's length estimate changes with every seek, the length shown stays
+                }
                 _lengthMs = IsRecordingPlayback ? RecordedMs() : a.Length;   // the growing .ts file: LibVLC only knows its length from when it was opened
                 if (!_restoringEnd)
                 {
@@ -1329,6 +1333,8 @@ namespace SwewolfMediaPlayer
             StepFrameNormal(direction);
         }
 
+        private const double AudioStepMs = 500;   // one step of the wheel / Left / Right while an audio file is paused
+
         private void StepFrameNormal(int direction)
         {
             if (_player == null || !CanSeek)
@@ -1341,7 +1347,8 @@ namespace SwewolfMediaPlayer
                 _stepTimeMs = _player.Time;
             }
 
-            double frameMs = GetFrameMs();
+            // An audio file has no frames: a step is half a second.
+            double frameMs = IsAudioFile(_filePath) ? AudioStepMs : GetFrameMs();
             // A seek into the last frames of a GIF ends playback in LibVLC, and a stopped player ignores every further seek
             // (the wheel then seemed dead until Stop and Play). So stepping a GIF forward stops three frames before the end.
             long lastMs = Math.Max(_lengthMs - 1, 0);
@@ -1349,7 +1356,17 @@ namespace SwewolfMediaPlayer
             {
                 lastMs = Math.Max(_lengthMs - (long)(frameMs * 3) - 1, 0);
             }
-            long newStep = (long)Math.Clamp(_stepTimeMs + direction * frameMs, 0, lastMs);
+            double target = _stepTimeMs + direction * frameMs;
+            if (IsAudioFile(_filePath))
+            {
+                // The first step goes to the next (or previous) whole half second, so it can be anything from 1 ms to 0.5 s; every step after
+                // that is a whole half second. (A position from the seek bar is off the grid too: the next step lands on it.)
+                long half = (long)AudioStepMs;
+                target = direction > 0
+                    ? (Math.DivRem(_stepTimeMs, half, out _) + 1) * half + (direction - 1) * half
+                    : (Math.DivRem(_stepTimeMs + half - 1, half, out _) - 1) * half + (direction + 1) * half;
+            }
+            long newStep = (long)Math.Clamp(target, 0, lastMs);
             if (newStep == _stepTimeMs && (IsGifFile || IsWebpFile))
             {
                 return;   // already at the first or last picture: a fast wheel kept seeking to the same spot, and LibVLC then ended the playback
