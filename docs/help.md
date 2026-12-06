@@ -183,6 +183,8 @@ during a fade ends it, and the slider decides. There is no fade while the sound 
 While a video is **paused**, press **Right** to go one frame forward and **Left** to go one frame
 back. While a music file is paused, a step (Left, Right or the mouse wheel) is half a second: the first step goes to the next whole half second.
 
+While the player is paused, the time next to the seek bar shows decimals when you point at it, after a step or a jump (until you press Play), and while the Trim group box is open. A video shows three decimals for the position and a music file one; the length then shows one decimal.
+
 **Save Frame** (S, or the camera button) saves the picture you see as a PNG file. A Save As window
 asks for the file name; it starts in the folder you chose in **Tools > Settings** (the Windows
 Pictures folder by default). Right-click the button and choose **Save Without Asking for a

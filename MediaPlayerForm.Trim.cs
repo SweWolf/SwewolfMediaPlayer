@@ -316,6 +316,7 @@ namespace SwewolfMediaPlayer
             }
             UpdateMinimumSize();
             RefreshSeekMarks();
+            RefreshTimeLabel();   // decimals show while the Trim group box is open
 
             // Keep the video as large as it was: the window grows and shrinks with the group box.
             if (!_fullScreen && WindowState == FormWindowState.Normal)

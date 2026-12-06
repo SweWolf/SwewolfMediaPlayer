@@ -211,6 +211,8 @@ namespace SwewolfMediaPlayer
                     ((HandledMouseEventArgs)e).Handled = true;
                 }
             };
+            lblTime.MouseEnter += (_, _) => { _timeHover = true; RefreshTimeLabel(); };
+            lblTime.MouseLeave += (_, _) => { _timeHover = false; RefreshTimeLabel(); };
             InitControlPanel();
             InitFrameStepping();
             InitStreamInfo();
@@ -1873,8 +1875,22 @@ namespace SwewolfMediaPlayer
         // number (hours since 1970, ...), so "LIVE 498720:52:26" showed: the time shown is what has passed since the stream began here.
         private long _liveBaseMs = -1;
 
+        // Decimals in the time label (only while paused): when the pointer is over the label, after a step or a jump (until Play), and while
+        // the Trim group box is open. Video shows 3 decimals for the position, audio 1 (no frames); the length then shows 1 decimal for both.
+        private bool _timeHover;
+        private long _labelTimeMs;   // the position the label shows (raw from LibVLC), to draw it again when the rule above changes
+
+        private int TimeDecimals => _paused && (_timeHover || _stepTimeMs >= 0 || _trimVisible)
+            ? (!string.IsNullOrEmpty(_filePath) && IsAudioFile(_filePath) ? 1 : 3)
+            : 0;
+
+        private void RefreshTimeLabel() => UpdateTime(_labelTimeMs);
+
         private void UpdateTime(long timeMs)
         {
+            _labelTimeMs = timeMs;
+            int decimals = TimeDecimals;
+            int lengthDecimals = decimals > 0 ? 1 : 0;
             if (_isStream && !(_recorder is { InPlayer: true }) && !IsRecordingPlayback)
             {
                 if (timeMs > 0 && (_liveBaseMs < 0 || timeMs < _liveBaseMs))
@@ -1889,10 +1905,10 @@ namespace SwewolfMediaPlayer
             {
                 _recLastTimeMs = timeMs;
             }
-            lblTime.Text = _isStream ? (_recorder is { InPlayer: true } ? "REC  " : "LIVE  ") + FormatTime(timeMs, _paused)
-                : IsRecordingPlayback ? "REC  " + FormatTime(timeMs, _paused) + (length > 0 ? " / " + FormatTime(length, false) : "")   // the length is what has been recorded so far
-                : length <= 0 ? FormatTime(timeMs, _paused)
-                : $"{FormatTime(timeMs, _paused)} / {FormatTime(length, false)}";
+            lblTime.Text = _isStream ? (_recorder is { InPlayer: true } ? "REC  " : "LIVE  ") + FormatTime(timeMs, decimals)
+                : IsRecordingPlayback ? "REC  " + FormatTime(timeMs, decimals) + (length > 0 ? " / " + FormatTime(length, lengthDecimals) : "")   // the length is what has been recorded so far
+                : length <= 0 ? FormatTime(timeMs, decimals)
+                : $"{FormatTime(timeMs, decimals)} / {FormatTime(length, lengthDecimals)}";
             if (!_seeking && !_isStream && length > 0)
             {
                 // Rounded, not cut off (the thumb was up to a pixel left of the true position), and the bar has far more
@@ -1912,6 +1928,14 @@ namespace SwewolfMediaPlayer
                     trkSeek.LargeChange = Math.Max(500, small * 5);
                 }
             }
+        }
+
+        // decimals: 0, 1 or 3 (cut off, not rounded, like the whole seconds).
+        private static string FormatTime(long ms, int decimals)
+        {
+            TimeSpan t = TimeSpan.FromMilliseconds(Math.Max(ms, 0));
+            string text = t.TotalHours >= 1 ? $"{(int)t.TotalHours}:{t.Minutes:00}:{t.Seconds:00}" : $"{t.Minutes}:{t.Seconds:00}";
+            return decimals >= 3 ? $"{text}.{t.Milliseconds:000}" : decimals > 0 ? $"{text}.{t.Milliseconds / 100}" : text;
         }
 
         private static string FormatTime(long ms, bool withFraction)
