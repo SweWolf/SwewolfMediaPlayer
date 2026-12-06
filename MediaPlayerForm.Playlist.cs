@@ -233,7 +233,7 @@ namespace SwewolfMediaPlayer
             switch (EffectiveEndAction)
             {
                 case EndAction.ClosePlayer:
-                    BeginInvoke(Close);   // not from inside the LibVLC event
+                    BeginInvoke(CloseWhenEnded);   // not from inside the LibVLC event
                     return true;
                 case EndAction.Repeat:
                     if (_playlistFailsInRow >= _channels.Count)

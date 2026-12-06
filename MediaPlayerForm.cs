@@ -1605,7 +1605,7 @@ namespace SwewolfMediaPlayer
             if (player != null && !_previewing && !_isStream && EffectiveEndAction == EndAction.ClosePlayer)
             {
                 // Closed from the message loop, not from inside the LibVLC event.
-                BeginInvoke(Close);
+                BeginInvoke(CloseWhenEnded);
                 return;
             }
 
@@ -3017,10 +3017,39 @@ namespace SwewolfMediaPlayer
             UpdateTime(timeMs);
         }
 
+        // "Close player" when the media file ends. While a dialog is open (the Settings window, a message box) the window is disabled
+        // by Windows (Control.Enabled does not show it, so IsWindowEnabled is asked): closing it then would close the dialog too,
+        // so the close waits until the dialog is gone (WM_ENABLE in WndProc).
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        private static extern bool IsWindowEnabled(IntPtr hWnd);
+
+        private bool _closeWhenEnabled;
+
+        private void CloseWhenEnded()
+        {
+            if (IsDisposed)
+            {
+                return;
+            }
+            if (IsHandleCreated && !IsWindowEnabled(Handle))
+            {
+                _closeWhenEnabled = true;
+                return;
+            }
+            Close();
+        }
+
         // The media keys on some keyboards arrive as WM_APPCOMMAND, not as key presses.
         // Previous/Next track jump to the beginning/end of the video (there are no chapters).
         protected override void WndProc(ref Message m)
         {
+            const int WM_ENABLE = 0x000A;
+            if (m.Msg == WM_ENABLE && m.WParam != IntPtr.Zero && _closeWhenEnabled)
+            {
+                _closeWhenEnabled = false;
+                BeginInvoke(Close);
+            }
+
             const int WM_APPCOMMAND = 0x0319;
             const int APPCOMMAND_MEDIA_NEXTTRACK = 11;
             const int APPCOMMAND_MEDIA_PREVIOUSTRACK = 12;

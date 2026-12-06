@@ -942,7 +942,7 @@ namespace SwewolfMediaPlayer
                     return true;
                 }
             }
-            BeginInvoke(Close);   // the last item: now the window closes (not from inside the LibVLC event)
+            BeginInvoke(CloseWhenEnded);   // the last item: now the window closes (not from inside the LibVLC event)
             return true;
         }
 

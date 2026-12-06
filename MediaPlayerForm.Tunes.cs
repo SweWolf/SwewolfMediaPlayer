@@ -347,7 +347,7 @@ namespace SwewolfMediaPlayer
                 if (ReportEnded()) return;   // the explorer's playlist goes on: it sends the next file
                 if (EffectiveEndAction == EndAction.ClosePlayer)
                 {
-                    Close();
+                    CloseWhenEnded();
                     return;
                 }
                 if (EffectiveEndAction != EndAction.Repeat)
