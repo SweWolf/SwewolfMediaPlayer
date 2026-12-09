@@ -162,7 +162,7 @@ Explorer) always closes at the end, and does not save that choice.
 
 ### Fading the sound
 
-(new in version 1.2.0) So that the sound does not stop with a hard cut, the player fades it for a
+(new in version 1.1.0) So that the sound does not stop with a hard cut, the player fades it for a
 very short time:
 
 - **Pause**, **Stop** and closing the window fade the sound out (about a quarter of a second).
@@ -474,7 +474,7 @@ See [Resuming where you stopped](#resuming-where-you-stopped).
 
 ### Fade
 
-(new in version 1.2.0) See [Fading the sound](#fading-the-sound).
+(new in version 1.1.0) See [Fading the sound](#fading-the-sound).
 
 - **Fade on pause, stop and resume**: the master switch. It is the same check box as in the
   **Playback options**. The four options below only count while it is on.

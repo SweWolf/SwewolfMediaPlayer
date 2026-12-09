@@ -19,6 +19,7 @@ It is built on the VLC engine (LibVLC), so it plays nearly every format. It work
 - **Resume**: video files continue where you stopped (you can choose to be asked first, or to just continue). Audio files, such as audio books and podcasts, can do the same when they are long enough
 - **Trim, Remove and Split**: cut a video or audio file from the right-click menu, with fades, previews and **Fine tune** to the nearest scene change. It needs the sibling program SweWolf Split Media Files, which does the cutting
 - **Aspect ratio**: force a shape for a stretched picture (**A** key or right-click menu)
+- **Fade**: a short fade of the sound on pause, stop, close and resume, so it does not stop with a click. On by default, with choices in **Tools > Settings** (tab **Fade**)
 - **Playback speed**: from slow motion to fast, with a box next to the time, the `+` and `-` keys, or the mouse wheel. **Backspace** goes back to normal speed. Every new file starts at normal speed
 - **Chapters**: **N** and **P** jump to the next and previous chapter of files that have them
 - **Audio, video and subtitle tracks**: pick them in the right-click menu or press **C** to turn subtitles on or off. Your choice is remembered for each file
