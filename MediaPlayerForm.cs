@@ -1765,7 +1765,10 @@ namespace SwewolfMediaPlayer
                 StartVariantsLookup(path);   // the qualities for the Quality menu (MediaPlayerForm.Quality.cs)
                 AddQualityOptions(media);
             }
-            if (!isStream && (webpVideo != null || string.Equals(Path.GetExtension(path), ".gif", StringComparison.OrdinalIgnoreCase) || IsGrowingTransportStream(path)))
+            // An MP3 file is read by FFmpeg too: VLC's own MP3 reader seeks by byte position (it ignores the Xing table of contents), so in a
+            // variable bitrate MP3 a seek lands 0.4-1.2 s (up to many seconds) away from the time it reports. The Trim panel's Now buttons
+            // then give times that do not match the sound. FFmpeg seeks exactly (measured: within 25 ms).
+            if (!isStream && (webpVideo != null || string.Equals(Path.GetExtension(path), ".gif", StringComparison.OrdinalIgnoreCase) || string.Equals(Path.GetExtension(path), ".mp3", StringComparison.OrdinalIgnoreCase) || IsGrowingTransportStream(path)))
             {
                 media.AddOption(":demux=avformat");
             }
