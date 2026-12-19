@@ -213,6 +213,7 @@ namespace SwewolfMediaPlayer
             };
             lblTime.MouseEnter += (_, _) => { _timeHover = true; RefreshTimeLabel(); };
             lblTime.MouseLeave += (_, _) => { _timeHover = false; RefreshTimeLabel(); };
+            InitJumpToTime();
             InitControlPanel();
             InitFrameStepping();
             InitStreamInfo();

@@ -110,7 +110,9 @@ From left to right, the buttons you will normally use:
 - **Add bookmark** (Ctrl+D): see [Bookmarks](#bookmarks).
 - **Mute** (M) and the **volume** slider.
 - The **seek bar**, with the time. Click or drag it to jump. Point at it to see a small picture of
-  that moment (needs FFmpeg; turn it off in the settings).
+  that moment (needs FFmpeg; turn it off in the settings). Double-click the time to open **Jump to
+  time**: type a time such as `1:23:45`, `2:07`, `90`, `7.5` or `45%` and press Enter. A time past the
+  end goes to the end. It works for files you can jump around in, not for streams.
 - The **speed box**: see [Playback speed](#playback-speed).
 - The **...** button at the right end: opens the menu with **Trim/remove/split**, **Playback options** and
   **Stream info**, the same menu as the right-click menu of the control bar.
