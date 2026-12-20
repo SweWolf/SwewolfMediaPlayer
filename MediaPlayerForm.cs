@@ -1727,6 +1727,8 @@ namespace SwewolfMediaPlayer
 
         private bool IsWebpFile => !_isStream && string.Equals(Path.GetExtension(_filePath), ".webp", StringComparison.OrdinalIgnoreCase);
 
+        private static readonly HashSet<string> FfmpegSeekExtensions = new(StringComparer.OrdinalIgnoreCase) { ".mp3", ".aac", ".ogg", ".oga", ".ac3", ".flac" };
+
         private Media CreateMedia(LibVLC lib, string path, bool isStream)
         {
             if (!isStream && TryGetCdTrack(path, out string? cdLocation, out int cdTrack))
@@ -1765,10 +1767,12 @@ namespace SwewolfMediaPlayer
                 StartVariantsLookup(path);   // the qualities for the Quality menu (MediaPlayerForm.Quality.cs)
                 AddQualityOptions(media);
             }
-            // An MP3 file is read by FFmpeg too: VLC's own MP3 reader seeks by byte position (it ignores the Xing table of contents), so in a
-            // variable bitrate MP3 a seek lands 0.4-1.2 s (up to many seconds) away from the time it reports. The Trim panel's Now buttons
-            // then give times that do not match the sound. FFmpeg seeks exactly (measured: within 25 ms).
-            if (!isStream && (webpVideo != null || string.Equals(Path.GetExtension(path), ".gif", StringComparison.OrdinalIgnoreCase) || string.Equals(Path.GetExtension(path), ".mp3", StringComparison.OrdinalIgnoreCase) || IsGrowingTransportStream(path)))
+            // These audio files are read by FFmpeg too: VLC's own reader seeks by byte position (an MP3 ignores even the Xing table of
+            // contents), so in a variable bitrate file a seek lands away from the time it reports (MP3 0.4-1.2 s, raw AAC up to 23 s, OGG
+            // 29 s, AC3 gave no sound). The Trim panel's Now buttons then give times that do not match the sound. FFmpeg seeks exactly
+            // (measured: within 40 ms). FLAC is fine in most files but off by seconds in one without a seek table. WAV, M4A, Opus, MP2 and WMA
+            // seek exactly in VLC already.
+            if (!isStream && (webpVideo != null || string.Equals(Path.GetExtension(path), ".gif", StringComparison.OrdinalIgnoreCase) || FfmpegSeekExtensions.Contains(Path.GetExtension(path)) || IsGrowingTransportStream(path)))
             {
                 media.AddOption(":demux=avformat");
             }
