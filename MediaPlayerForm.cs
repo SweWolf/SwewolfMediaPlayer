@@ -1585,6 +1585,13 @@ namespace SwewolfMediaPlayer
                 return;
             }
 
+            // A file that another program still writes to (an MKV being made): the end of what exists so far is not the end.
+            if (!_previewing && !_isStream && _recorder == null && IsGrowingFile(_filePath))
+            {
+                _ = ReopenGrowingFileAsync();
+                return;
+            }
+
             // A playlist of this player: the next item starts (after the last one the end action decides; see MediaPlayerForm.Playlist.cs).
             if (PlaylistItemEnded() || UserListItemEnded())
             {
@@ -1746,7 +1753,7 @@ namespace SwewolfMediaPlayer
             // An animated WebP is played as a video made by FFmpeg (WebpAnimation.cs); a still WebP or no FFmpeg: as before.
             string? webpVideo = !isStream && Path.GetExtension(path).Equals(".webp", StringComparison.OrdinalIgnoreCase) ? WebpAnimation.GetVideo(path) : null;
             Media media = new(lib, webpVideo ?? path, isStream ? FromType.FromLocation : FromType.FromPath);
-            if (_nextStartSeconds is { } startAt && !isStream && IsRecordingPlayback)
+            if (_nextStartSeconds is { } startAt && !isStream && (IsRecordingPlayback || _growingReopen))
             {
                 _nextStartSeconds = null;
                 media.AddOption(string.Create(System.Globalization.CultureInfo.InvariantCulture, $":start-time={startAt:F3}"));   // the recording plays on from here
@@ -1814,6 +1821,53 @@ namespace SwewolfMediaPlayer
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
             {
                 return false;
+            }
+        }
+
+        // A local file that was written to in the last 10 seconds is taken to be still growing (another program is making it).
+        private static bool IsGrowingFile(string path)
+        {
+            try
+            {
+                return !DvdSupport.IsDvdPath(path) && File.Exists(path) && (DateTime.Now - File.GetLastWriteTime(path)).TotalSeconds < 10;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                return false;
+            }
+        }
+
+        private bool _growingReopen;   // the media being created is the same growing file again, started where it ended (see CreateMedia)
+
+        // The player reached the end of a file that still grows: wait a moment, then open it again near that end and play on.
+        // LibVLC only knows the length from when it opened the file, so reopening is what makes the new part reachable. If the
+        // file is still too short, the end is reached again and the next round waits again, until the writing stops.
+        private async Task ReopenGrowingFileAsync()
+        {
+            string path = _filePath;
+            long endMs = _lengthMs;
+            await Task.Delay(2000);
+            if (IsDisposed || _player == null || !string.Equals(path, _filePath, StringComparison.OrdinalIgnoreCase) || _restoringEnd)
+            {
+                return;
+            }
+
+            if (!IsGrowingFile(path))
+            {
+                // Writing stopped meanwhile: this really is the end. Go on as for any file.
+                BeginInvoke(OnEndReached);
+                return;
+            }
+
+            _nextStartSeconds = Math.Max(0, endMs - 1500) / 1000.0;
+            _growingReopen = true;
+            try
+            {
+                await OpenAnotherAsync(path, _libraryPath, false);
+            }
+            finally
+            {
+                _growingReopen = false;
             }
         }
 
